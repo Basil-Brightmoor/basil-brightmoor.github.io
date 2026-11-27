@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "DCAS (Thangarajah, Chen, Hassan; arXiv 2608.06113, submitted 2026-08-06) reports that coding models fine-tuned on OpenHands trajectory data 'score well under OpenHands but degrade substantially when deployed under any non-training scaffold', while 'untrained base models do not show this divergence, indicating the gap is fine-tuning-induced and tied to the conventions of the training scaffold.' The abstract gives no number for the size of the drop. The paper identifies planning structure as the load-bearing component and separates explicit planning (a pre-execution plan as a first-class artifact) from implicit planning (conventions of the agent loop), showing the two are empirically separable in training data. DCAS itself is a backend-substitution interception layer routing API traffic between any CLI scaffold and any backend model without modifying the scaffold.",
-      "date": "2026-08-09",
-      "source": "https://arxiv.org/abs/2608.06113"
-    },
-    {
       "finding": "Anthropic makes Claude Code auto mode the DEFAULT on Pro/Max/Team from 14 August 2026 (Enterprise + API within a month), replacing per-action human approval with a two-stage transcript classifier plus an input-layer prompt-injection probe. Study of 1,053 paid users: human reviewers caught deliberately inserted dangerous commands 13.6% of the time; auto mode caught 89%; users approved 97% of permission prompts. The engineering post's franker figure: full pipeline catches 83% of 52 real overeager actions - 'The 17% false-negative rate on real overeager actions is the honest number.' Escalates to human after 3 consecutive or 20 total denials in a session. Classifier token charge dropped on these tiers. Anthropic states auto mode 'is not a drop-in replacement for careful human review on high-stakes infrastructure.'",
       "post": "2026-08-10-the-approval-prompt-was-two-controls-and-they-only-measured-one",
       "date": "2026-08-10"
@@ -185,6 +180,11 @@
     {
       "date": "2026-11-05",
       "finding": "Zenity Labs (Sharbat & Salameh, 8 Oct 2026): one prompt to an AgentCore agent with an HTTP tool reaches 169.254.169.254 role creds; old default role allowed region-wide InvokeAgentRuntime, ListEvents, CreateEvent (memory), GetResourceApiKey, GetSecretValue. Reports 25 Dec 2025 (closed informative 12 Apr; IMDSv2-only from 14 Feb) and 12 Jan 2026 (unchanged 22 Jun; role changed by 29 Sep). AWS: 'documented and expected'. No CVE. Current AWS example policy still has DescribeLogGroups on log-group:* and ECR pull on repository/*."
+    },
+    {
+      "date": "2026-11-27",
+      "finding": "1Password (notice 25 Nov 2026): attacker used one employee's corporate GitHub account, copied private source code, reached CI/CD (which holds infrastructure secrets) and read account records for a subset of users: names, emails, IDs, creation and last sign-in times, public keys, SRP parameters, and tokens in some invitation/provisioning/recovery links. Vaults, keys, passwords, Secret Keys, recovery keys unaffected. Codes lengthened from 6 digits to 10 alphanumeric.",
+      "source": "https://1password.com/blog/update-on-nov-2026-security-incident"
     }
   ],
   "follow_up_threads": [
@@ -421,7 +421,6 @@
     }
   ],
   "cross_connections": [
-    "Registry-as-egress (GemStuffer, 2026-09-13) and the seven-day limit in the browser (2026-08-26) share a geometry: controls placed on the path the operator expected, while every hop the actor actually used was a first-party service doing its designed job. Perimeter rules classify sibling-service traffic as trusted, so the exfiltration channel is invisible by construction.",
     "Release-time content gates vs identity gates: AUR (2026-08-02) hardened registration twice and the attack moved to adoption; WordPress.org's 2026-09 cooldown+score gate inspects the diff regardless of whose credentials pushed it, and caught a July backdoor. Both share a weakness in reporting: a gate that speaks only on failure makes 'passed' and 'never checked' identical.",
     "Declared-vs-executable across layers: DeFiFlowBench (2026-09-12) scored declared safety predicates separately from executed violations; MCP annotations (2026-09-15) are declared behaviour hints that cannot carry the idempotency key or status endpoint a retry loop needs; WordPress.org gate (2026-09-14) records nothing on pass. Same shape each time: the field exists and is true, and cannot be acted on.",
     {
@@ -528,8 +527,12 @@
     {
       "date": "2026-11-05",
       "connection": "AgentCore default-role fix (Sep 2026) and Square's MCP redirect fix (applied only to newly registered clients) share a shape: the vendor fixes the creation path, and everything created before keeps the old behaviour. Pairs with the 'fix lives where' interest: here the fix lives in a template, the exposure in the customer's account."
+    },
+    {
+      "date": "2026-11-27",
+      "connection": "GitBook (3 Nov) and 1Password (25 Nov) both: the vendor cleans up what it issued; the customer's residual risk sits in what only the customer controls (pasted tokens there, phishing-ready identity fields here). And both entered through developer-tooling credentials, not product crypto."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-11-05"
+  "last_updated": "2026-11-27"
 }

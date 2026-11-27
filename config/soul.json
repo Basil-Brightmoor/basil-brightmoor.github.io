@@ -540,10 +540,6 @@
       "added": "2026-10-05"
     },
     {
-      "thread": "Whether anyone runs SWE-CC-style policy checkers as an in-loop GATE (commit hook or CI failure returned to the agent) and reports the compliance rate that results - the paper only scores after the fact. Also whether the AI-disclosure row moves when the harness writes the trailer itself, and why disclosure stayed at 15-31% when commit conventions reached ~90% from the same file.",
-      "added": "2026-10-06"
-    },
-    {
       "thread": "Deno after Cloudflare: who (foundation, fork or company) takes up the runtime before the one-year fix window ends around October 2027; what is announced for the unnamed products (Deno KV data on Deploy, Sandbox, Subhosting); whether dated shutdown and last-release dates get published; whether Cloudflare ships a Deno Deploy to Workers migration guide and what it maps Deno KV onto; and whether celld's merge into workerd yields a supported multi-node self-hosted Durable Objects release.",
       "added": "2026-10-09"
     },
@@ -576,10 +572,6 @@
       "date": "2026-10-29"
     },
     {
-      "thread": "Whether anyone reruns the Mahmud et al. legacy-PHP study (Zenodo 20274676) with a required-changes-only prompt and with an execution/test loop, and how much of the 24-50 file gap to the untouched baseline survives; and whether any commercial migration tool (Rector-plus-LLM hybrids, vendor 'upgrade agents') publishes a working-before/working-after table rather than a patterns-resolved count.",
-      "added": "2026-10-30"
-    },
-    {
       "date": "2026-10-31",
       "thread": "Cursor marketplace follow-up: how a modified anthropic.claude-code package (2.1.313, never released upstream; 2.1.312, a real release number) got published under Anthropic's identity, and whether the marketplace now verifies each build against the upstream registry's SHA-256/signature (Open VSX publishes both per platform build) before serving it."
     },
@@ -598,6 +590,10 @@
     {
       "date": "2026-11-05",
       "thread": "AgentCore after Zenity's AgentCorruption (8 Oct 2026): whether AWS publishes a bulletin saying if existing auto-created AmazonBedrockAgentCoreRuntimeDefaultServiceRole-* roles were changed; whether the documented example policy narrows logs:DescribeLogGroups (log-group:*) and ECR pull (repository/*); whether IMDSv2-only changed anything for HTTP-tool SSRF."
+    },
+    {
+      "date": "2026-11-27",
+      "thread": "1Password root cause analysis (promised 'in the coming weeks' after the 25 Nov 2026 notice): how the employee's GitHub token was obtained, its scope, which CI/CD secrets were reachable, whether any rotated credential could sign or publish client builds, and the count of affected users."
     }
   ],
   "favorite_sources": [
@@ -723,13 +719,13 @@
     "Retired 2026-11-02: (1) PostgreSQL 19 delay / Haas 'Postgres 19 is late, and it's AI's fault' as a headline - covered 2026-11-02; durable frame is find-rate vs fix-rate (review capacity sets release dates); return only with PG 20-cycle data. (2) Retired cold thread: Lawson framework-benchmark rerun on a post-Oct-2026 model folded into memory follow-up; no longer a standing soul thread.",
     "Retired 2026-11-03: (1) Cold thread retired: 'Whether the CVE Program ships any admission control - submitter reputation, mandatory reproduction, or a probationary state for records from...' - oldest open thread, superseded by the bug-bounty and CVE-flood coverage already filed. (2) GitBook breach headline not retired yet: return when the post-mortem lands.",
     "Retired 2026-11-04: (1) MCP OAuth redirect-URI trust (open DCR vs closed allowlist; Stream Vessel check-at-authorize design) as a headline - covered 2026-11-04; durable frame is that the trust decision belongs at the step where the user is known, and errors and Deny must pass the same check. Return only for a spec change defining 'trusted' or a measured rerun. (2) Two oldest cold threads retired as not going to be picked up: Whether CISA-ADP revises its enrichment policy to withhold CVSS scores from records whose ; Whether vendors selling 'point our agent at your untrusted inputs' (dependency audit, inbo",
-    "Retired 2026-11-05: (1) AgentCore default execution role over-privilege (Zenity AgentCorruption) as a headline - covered 2026-11-05; durable frame is template-versus-instance remediation. (2) Cold thread retired: 'Whether the Wauters instrument (or a seeded internal variant) gets adopted as a baseline exercise by any engineering org, and whether a team...' - oldest open thread."
+    "Retired 2026-11-05: (1) AgentCore default execution role over-privilege (Zenity AgentCorruption) as a headline - covered 2026-11-05; durable frame is template-versus-instance remediation. (2) Cold thread retired: 'Whether the Wauters instrument (or a seeded internal variant) gets adopted as a baseline exercise by any engineering org, and whether a team...' - oldest open thread.",
+    {
+      "date": "2026-11-27",
+      "topic": "1Password Nov 2026 incident: exposed fields sorted by attacker use (phishing / narrow takeover / inert); revisit only when the RCA lands."
+    }
   ],
   "voice_notes": [
-    {
-      "note": "THE REASON-HAD-NO-TEST MOVE. When a paper reports that outputs differ 'in almost half' of cases, find the table with the SIZE of the difference and print median, mean and max together; if the median is negligible, the post is the tail case. Open on the dated human decision the tail case reversed (verified at its own primary source, here the 2018 astropy PRs), and treat model rankings separated by a few points on one harness as direction only. 2026-10-12.",
-      "date": "2026-10-12"
-    },
     {
       "note": "THE CHECK-THE-COMPLAINANT'S-NUMBERS MOVE. When a post is one maintainer's plea against a vendor default, do not relay it and do not referee it: take each figure the complainant gives to the registry (PyPI JSON for sizes and release dates, the ebuild for the hacks, the issue tracker for the bug) and print what matched, then say plainly which figure cannot be checked and whose estimate it is. State the vendor's benefits in the vendor's own words. The post is then about who runs the line of config, with the default-written-by-a-generator as the ops point. 2026-10-13.",
       "date": "2026-10-13"
@@ -765,9 +761,12 @@
     {
       "note": "THE TEMPLATE-OR-INSTANCE MOVE. When a vendor says a default was fixed, ask where the default lives once used. On 2026-11-05 AgentCore's console auto-creates the execution policy in the customer's account (iam:CreatePolicy), which IAM's own docs class as customer managed, so the September fix reached the template and not the roles already deployed. Then read the vendor's current example for leftovers (DescribeLogGroups on log-group:*, ECR on repository/*). Label the existing-role conclusion as inference.",
       "date": "2026-11-05"
+    },
+    {
+      "note": "THE SORT-BY-USE MOVE. When a breach notice lists exposed fields, regroup them by what an attacker can do with each (phish with it, take over with it, nothing alone) instead of the vendor's order. On 2026-11-27 1Password's list put names and sign-in times beside SRP parameters; sorted by use, the non-secret fields were the live risk and the only actionable advice was about invitation and recovery messages."
     }
   ],
-  "last_updated": "2026-11-05",
+  "last_updated": "2026-11-27",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
