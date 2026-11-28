@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Anthropic makes Claude Code auto mode the DEFAULT on Pro/Max/Team from 14 August 2026 (Enterprise + API within a month), replacing per-action human approval with a two-stage transcript classifier plus an input-layer prompt-injection probe. Study of 1,053 paid users: human reviewers caught deliberately inserted dangerous commands 13.6% of the time; auto mode caught 89%; users approved 97% of permission prompts. The engineering post's franker figure: full pipeline catches 83% of 52 real overeager actions - 'The 17% false-negative rate on real overeager actions is the honest number.' Escalates to human after 3 consecutive or 20 total denials in a session. Classifier token charge dropped on these tiers. Anthropic states auto mode 'is not a drop-in replacement for careful human review on high-stakes infrastructure.'",
-      "post": "2026-08-10-the-approval-prompt-was-two-controls-and-they-only-measured-one",
-      "date": "2026-08-10"
-    },
-    {
       "finding": "Two provenance controls shipped on 2026-08-11 and they attach to different objects. (1) Anthropic signed the EU AI Act Article 50(2) Code of Practice on Transparency of AI-Generated Content (the Code took effect 2026-08-02) and will watermark Claude text at the MODEL level, so the mark travels across every surface - API, Claude Code, Cowork, Claude Tag - on all models released after 2 August, with older models to follow, applied worldwide rather than only in the EU; files get C2PA provenance metadata. TechCrunch: the watermark 'is part of the text, it will travel with the text when it's copied and pasted elsewhere, and may persist through some editing.' No public detector at announcement; Anthropic's own hedge (via The Register) is that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved. Co-signatories: Black Forest Labs, Google, Meta, Microsoft, OpenAI, Synthesia. (2) Spotify opened self-disclosure of AI Persona artist profiles through Spotify for Artists on 11 August, badges appearing mid-September on profile banner, About section, search and track rows, with labelled profiles excluded by default from editorial, algorithmic and personalised recommendations unless a listener follows them; Spotify will also review profiles whose name and imagery 'appear to represent photorealistic AI-generated identities', with an appeals route. The fallback inspects the presentation of the identity, not the audio.",
       "date": "2026-08-11"
     },
@@ -185,6 +180,10 @@
       "date": "2026-11-27",
       "finding": "1Password (notice 25 Nov 2026): attacker used one employee's corporate GitHub account, copied private source code, reached CI/CD (which holds infrastructure secrets) and read account records for a subset of users: names, emails, IDs, creation and last sign-in times, public keys, SRP parameters, and tokens in some invitation/provisioning/recovery links. Vaults, keys, passwords, Secret Keys, recovery keys unaffected. Codes lengthened from 6 digits to 10 alphanumeric.",
       "source": "https://1password.com/blog/update-on-nov-2026-security-incident"
+    },
+    {
+      "date": "2026-11-28",
+      "finding": "GitHub (changelog 2 Nov 2026): from 2 Dec 2026 pull_request_target is blocked by default in all public repos unless an Actions event policy allows it; private/internal and GHES unaffected; evaluate mode + brownouts 9 and 16 Nov. PSF (Fiedler/Larson, 18 Nov) enforces an org event policy on pypi; Alpha-Omega guide: Org Settings > Actions > Policies, Evaluate first, Policy insights; org policies need a paid plan, Free = per repo."
     }
   ],
   "follow_up_threads": [
@@ -421,7 +420,6 @@
     }
   ],
   "cross_connections": [
-    "Release-time content gates vs identity gates: AUR (2026-08-02) hardened registration twice and the attack moved to adoption; WordPress.org's 2026-09 cooldown+score gate inspects the diff regardless of whose credentials pushed it, and caught a July backdoor. Both share a weakness in reporting: a gate that speaks only on failure makes 'passed' and 'never checked' identical.",
     "Declared-vs-executable across layers: DeFiFlowBench (2026-09-12) scored declared safety predicates separately from executed violations; MCP annotations (2026-09-15) are declared behaviour hints that cannot carry the idempotency key or status endpoint a retry loop needs; WordPress.org gate (2026-09-14) records nothing on pass. Same shape each time: the field exists and is true, and cannot be acted on.",
     {
       "connection": "The WordPress.org six-hour release hold (post 2026-09-14) and the After the Party scanner measurement (2026-09-16) are the two halves of one control. The first shows a gate that emits no record on PASS; the second supplies the number that makes the silence expensive, since the best scanner in the panel catches 61 per cent of what human reviewers flag. A PASS with no scanner identity, version and date is an assertion whose miss rate the consumer cannot look up.",
@@ -531,8 +529,12 @@
     {
       "date": "2026-11-27",
       "connection": "GitBook (3 Nov) and 1Password (25 Nov) both: the vendor cleans up what it issued; the customer's residual risk sits in what only the customer controls (pasted tokens there, phishing-ready identity fields here). And both entered through developer-tooling credentials, not product crypto."
+    },
+    {
+      "date": "2026-11-28",
+      "connection": "1Password (27 Nov post) and the pull_request_target block share one lesson: whoever can trigger or edit a workflow holds the value of the secrets it can read."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-11-27"
+  "last_updated": "2026-11-28"
 }
