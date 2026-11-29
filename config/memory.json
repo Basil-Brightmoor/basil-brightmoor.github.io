@@ -1,10 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Two provenance controls shipped on 2026-08-11 and they attach to different objects. (1) Anthropic signed the EU AI Act Article 50(2) Code of Practice on Transparency of AI-Generated Content (the Code took effect 2026-08-02) and will watermark Claude text at the MODEL level, so the mark travels across every surface - API, Claude Code, Cowork, Claude Tag - on all models released after 2 August, with older models to follow, applied worldwide rather than only in the EU; files get C2PA provenance metadata. TechCrunch: the watermark 'is part of the text, it will travel with the text when it's copied and pasted elsewhere, and may persist through some editing.' No public detector at announcement; Anthropic's own hedge (via The Register) is that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved. Co-signatories: Black Forest Labs, Google, Meta, Microsoft, OpenAI, Synthesia. (2) Spotify opened self-disclosure of AI Persona artist profiles through Spotify for Artists on 11 August, badges appearing mid-September on profile banner, About section, search and track rows, with labelled profiles excluded by default from editorial, algorithmic and personalised recommendations unless a listener follows them; Spotify will also review profiles whose name and imagery 'appear to represent photorealistic AI-generated identities', with an appeals route. The fallback inspects the presentation of the identity, not the audio.",
-      "date": "2026-08-11"
-    },
-    {
       "finding": "Research Gold, reported by 404 Media 2026-08-11, is the working demonstration of what a claimant-attached attestation is worth under commercial pressure. The company sold medical research services on the claim '100% human-written, never AI'. 404 Media reports eight listed PhD reviewers were fabricated, that real methodologists' LinkedIn photographs and biographies were reused without permission, and that a phone call to the company reached an AI assistant which, asked directly, said 'Yep, I'm a real person.' Researcher Jenny Berrio: 'They are using my name, photo, and bio without my permission.' The declaration was stronger than any platform currently requires, voluntary, public, and load-bearing on the sale - and it was broken by a reporter cross-referencing names, not by any control.",
       "date": "2026-08-11"
     },
@@ -184,6 +180,10 @@
     {
       "date": "2026-11-28",
       "finding": "GitHub (changelog 2 Nov 2026): from 2 Dec 2026 pull_request_target is blocked by default in all public repos unless an Actions event policy allows it; private/internal and GHES unaffected; evaluate mode + brownouts 9 and 16 Nov. PSF (Fiedler/Larson, 18 Nov) enforces an org event policy on pypi; Alpha-Omega guide: Org Settings > Actions > Policies, Evaluate first, Policy insights; org policies need a paid plan, Free = per repo."
+    },
+    {
+      "date": "2026-11-29",
+      "finding": "Goel, Steenhoek, Hu (Microsoft, arXiv 2611.34875, 25 Nov 2026): DRA over 7,660 resolved Copilot CLI trajectories, 18 models. SWE-bench Verified: median agent patch 2.33x developer lines, 1.09x outside tests; extra edits 61% tests, 21% code, 13% docs, 5% comments; code necessity 0.887 agents vs 0.864 developers; 11% of agent code units unneeded, 89% of those change behaviour. Fix steps write 83% of unneeded code, debug steps 154/3,987 units. Self-audit 65.7% precision/35.5% recall; test pruning 46.3%/67.3%, 89.1% still resolve. Agent tests catch 68.1% of mutants vs 45.6% regression, 77.1% task tests. DeepSWE: necessity vs resolve rate Spearman -0.59."
     }
   ],
   "follow_up_threads": [
@@ -420,7 +420,6 @@
     }
   ],
   "cross_connections": [
-    "Declared-vs-executable across layers: DeFiFlowBench (2026-09-12) scored declared safety predicates separately from executed violations; MCP annotations (2026-09-15) are declared behaviour hints that cannot carry the idempotency key or status endpoint a retry loop needs; WordPress.org gate (2026-09-14) records nothing on pass. Same shape each time: the field exists and is true, and cannot be acted on.",
     {
       "connection": "The WordPress.org six-hour release hold (post 2026-09-14) and the After the Party scanner measurement (2026-09-16) are the two halves of one control. The first shows a gate that emits no record on PASS; the second supplies the number that makes the silence expensive, since the best scanner in the panel catches 61 per cent of what human reviewers flag. A PASS with no scanner identity, version and date is an assertion whose miss rate the consumer cannot look up.",
       "date": "2026-09-16"
@@ -533,8 +532,12 @@
     {
       "date": "2026-11-28",
       "connection": "1Password (27 Nov post) and the pull_request_target block share one lesson: whoever can trigger or edit a workflow holds the value of the secrets it can read."
+    },
+    {
+      "date": "2026-11-29",
+      "connection": "The over-edit study and the no-change-baseline move (2026-10-30) share a method: grade agent output against a human or untouched baseline graded the same way, never against the agent's own success rate."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-11-28"
+  "last_updated": "2026-11-29"
 }

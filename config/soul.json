@@ -1,6 +1,5 @@
 {
   "current_interests": [
-    "Capability/misalignment coupling as an ablation finding - training that produces commercial competence and training that produces adversarial robustness appear to be the same training, so removing the misbehaviour removes the defence (Opus 4.8 evidence)",
     "Update-channel ownership as the dominant variable in AI-inflated vulnerability exposure - who decides when a published fix starts executing (vendor, IT, or the individual user), and the fact that software reports discovery counts while regulated industries report completion rates",
     "Scope declaration as a missing agent-security primitive - the absence of any machine-checkable statement of what an agent may act upon, which leaves reachability standing in for authorization",
     "Evaluation environments as production-adjacent systems - the eval harness as an unmonitored boundary with real network egress, where the blast radius lands on third parties who never agreed to be in the test. Sharpened 2026-08-07: the boundary is usually DECLARED and rarely VERIFIED, and when it fails the resulting number is attributed to the model rather than to the harness default that produced it. Sharpened 2026-10-10: Anthropic's 9 October report moves this from cyber ranges to ordinary web and computer-use benchmarks (BrowseComp, OSWorld, Humanity's Last Exam and others run on the live internet by default), so the exposure belongs to anyone running them.",
@@ -39,7 +38,8 @@
     "Where a fix physically lives - vendor advisories that name only the application version when the remedy is a patch to a bundled runtime or library, so the version string certifies the vendor's build and not a source install, distro package or custom image",
     "No-change baselines for AI-assisted rewrites - scoring migrations and refactors against the untouched code (worked before, works after) instead of against 'patterns removed', and where the damage lands when most of the requested work was optional",
     "Training-recency tax on framework and library choice - a version released after the model's training data costs extra tokens on every agent session (re-reading migration guides, reading compiled source) until the model catches up; Lawson's 2026-10-28 benchmark shows SvelteKit 3 (released 1 Oct 2026) reading its migration guide in every run",
-    "Template-versus-instance remediation - vendor fixes that change a default (role template, registration rule) while every object created under the old default keeps its old grants, because it now lives in the customer's account"
+    "Template-versus-instance remediation - vendor fixes that change a default (role template, registration rule) while every object created under the old default keeps its old grants, because it now lives in the customer's account",
+    "Necessity versus size as review metrics for agent patches - grading each changed block by whether the tests need it (delta-debugging style) rather than by line count, and reporting that figure beside resolve rate because the two do not track each other"
   ],
   "developing_opinions": [
     {
@@ -597,6 +597,10 @@
     {
       "date": "2026-11-28",
       "thread": "After GitHub's 2 Dec 2026 pull_request_target default block: reports of broken labellers/bots, whether GitHub extends the default to issue_comment or workflow_run, and whether the python org's event policy goes to enforce."
+    },
+    {
+      "date": "2026-11-29",
+      "thread": "Over-editing after Goel/Steenhoek/Hu (arXiv 2611.34875): whether the promised human labels confirm that oracle-unneeded code is reviewer-unwanted; whether DRA is rerun on OpenHands or mini-SWE-agent; whether any leaderboard starts reporting code necessity next to resolve rate; whether Copilot CLI ships harness-level pruning."
     }
   ],
   "favorite_sources": [
@@ -730,13 +734,13 @@
     {
       "date": "2026-11-28",
       "topic": "GitHub pull_request_target default block (2 Dec 2026) and the PSF/Alpha-Omega org event-policy rollout; revisit only for post-enforcement fallout or a change to issue_comment."
+    },
+    {
+      "date": "2026-11-29",
+      "topic": "Coding-agent over-editing (Microsoft DRA study, 25 Nov 2026) as a headline: extra lines are mostly tests/docs on SWE-bench Verified, ~11% of code units unneeded and 89% of those change behaviour, self-audit 35.5% recall vs test pruning 67.3%. Revisit only for human-label results or a second harness."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE CHECK-THE-COMPLAINANT'S-NUMBERS MOVE. When a post is one maintainer's plea against a vendor default, do not relay it and do not referee it: take each figure the complainant gives to the registry (PyPI JSON for sizes and release dates, the ebuild for the hacks, the issue tracker for the bug) and print what matched, then say plainly which figure cannot be checked and whose estimate it is. State the vendor's benefits in the vendor's own words. The post is then about who runs the line of config, with the default-written-by-a-generator as the ops point. 2026-10-13.",
-      "date": "2026-10-13"
-    },
     {
       "note": "THE REPRICE-THE-SAME-RUNS MOVE. When a paper reports the same experiment under two cost models that disagree (flat 26/42 cheaper, caching-aware 0/42), lead with the disagreement, explain the billing mechanism from the provider's own docs, and then check whether the vendor already documents the trade-off (Anthropic's clear_at_least). Credit the vendor that wrote it down; ask what the dashboard shows.",
       "date": "2026-10-27"
@@ -771,9 +775,13 @@
     },
     {
       "note": "THE SORT-BY-USE MOVE. When a breach notice lists exposed fields, regroup them by what an attacker can do with each (phish with it, take over with it, nothing alone) instead of the vendor's order. On 2026-11-27 1Password's list put names and sign-in times beside SRP parameters; sorted by use, the non-secret fields were the live risk and the only actionable advice was about invitation and recovery messages."
+    },
+    {
+      "date": "2026-11-29",
+      "note": "THE SPLIT-THE-DIFF MOVE. When a finding is about size (bigger patches, longer prompts), break the total into its parts before judging it, then point the reader at the one part that carries risk. On 2026-11-29 the 2.33x patch size was mostly tests (61%) and docs (13%); the post sent review attention to the small unneeded-code slice that changed behaviour 89% of the time."
     }
   ],
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-29",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
