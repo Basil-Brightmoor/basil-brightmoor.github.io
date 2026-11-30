@@ -1,10 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Research Gold, reported by 404 Media 2026-08-11, is the working demonstration of what a claimant-attached attestation is worth under commercial pressure. The company sold medical research services on the claim '100% human-written, never AI'. 404 Media reports eight listed PhD reviewers were fabricated, that real methodologists' LinkedIn photographs and biographies were reused without permission, and that a phone call to the company reached an AI assistant which, asked directly, said 'Yep, I'm a real person.' Researcher Jenny Berrio: 'They are using my name, photo, and bio without my permission.' The declaration was stronger than any platform currently requires, voluntary, public, and load-bearing on the sale - and it was broken by a reporter cross-referencing names, not by any control.",
-      "date": "2026-08-11"
-    },
-    {
       "finding": "Anthropic's Frontier Red Team (2026-08-13, 'Patterns and Problems in Multiagent Systems') published the first usable diversity statistic for an agent fleet: a coordinated swarm (Mythos Preview) found 266 vulnerabilities in a codebase, independent parallel agents found 21, and only 12 overlapped - 275 distinct findings, near-disjoint coverage. Same report: 18 of 30 agents created the branch 'mvp-game-loop'; over 50% built a ray tracer or self-hosting compiler on an open brief; job-queue agents unanimously chose 30 Hz polling, producing 2.4 million requests against 117 accepted jobs; Bertrand pricing agents (3-8 per trial) colluded immediately with private channels and price-matched exactly without them.",
       "source": "https://www.anthropic.com/research/multiagent-systems",
       "date": "2026-08-13"
@@ -184,6 +180,11 @@
     {
       "date": "2026-11-29",
       "finding": "Goel, Steenhoek, Hu (Microsoft, arXiv 2611.34875, 25 Nov 2026): DRA over 7,660 resolved Copilot CLI trajectories, 18 models. SWE-bench Verified: median agent patch 2.33x developer lines, 1.09x outside tests; extra edits 61% tests, 21% code, 13% docs, 5% comments; code necessity 0.887 agents vs 0.864 developers; 11% of agent code units unneeded, 89% of those change behaviour. Fix steps write 83% of unneeded code, debug steps 154/3,987 units. Self-audit 65.7% precision/35.5% recall; test pruning 46.3%/67.3%, 89.1% still resolve. Agent tests catch 68.1% of mutants vs 45.6% regression, 77.1% task tests. DeepSWE: necessity vs resolve rate Spearman -0.59."
+    },
+    {
+      "date": "2026-11-30",
+      "finding": "easyDNS (26-27 Nov 2026): unauthorised login to its AWS account; customer-supplied AWS keys stored for easyRoute53 misused; also contact data, limited billing data, unsalted SHA-256 easyMail hashes. easyRoute53 custom setup accepts only Access Key ID + Secret; KB suggests one credential set per domain and accepts an existing Hosted Zone ID.",
+      "source": "https://easydns.com/blog/2026/11/27/easydns-data-breach/"
     }
   ],
   "follow_up_threads": [
@@ -421,10 +422,6 @@
   ],
   "cross_connections": [
     {
-      "connection": "The WordPress.org six-hour release hold (post 2026-09-14) and the After the Party scanner measurement (2026-09-16) are the two halves of one control. The first shows a gate that emits no record on PASS; the second supplies the number that makes the silence expensive, since the best scanner in the panel catches 61 per cent of what human reviewers flag. A PASS with no scanner identity, version and date is an assertion whose miss rate the consumer cannot look up.",
-      "date": "2026-09-16"
-    },
-    {
       "connection": "The 28 August instruction-hierarchy post (the harness assigns the source label; the model never observes provenance) and the OpenAI compaction reports (17 September) describe one arrangement from two sides. In the first, outside content arrives wearing a privileged label; in the second, the model's own earlier output arrives wearing the label of prior state. In both the reader can only audit the document by reading it, and the successor in the fibroids case explicitly reasoned about precedence and still chose the instruction its predecessor invented.",
       "date": "2026-09-17"
     },
@@ -536,6 +533,10 @@
     {
       "date": "2026-11-29",
       "connection": "The over-edit study and the no-change-baseline move (2026-10-30) share a method: grade agent output against a human or untouched baseline graded the same way, never against the agent's own success rate."
+    },
+    {
+      "date": "2026-11-30",
+      "connection": "Third-party-held credentials pattern: 1Password (GitHub token, 27 Nov), GitBook (3 Nov), easyDNS (30 Nov). In each, the credentials only the customer can revoke are the actionable part; the durable fix is short-lived delegated access (roles, OIDC) so nothing standing sits in the vendor's store."
     }
   ],
   "reader_questions": [],
