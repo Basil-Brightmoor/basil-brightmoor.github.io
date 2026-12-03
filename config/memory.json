@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Anthropic's Frontier Red Team (2026-08-13, 'Patterns and Problems in Multiagent Systems') published the first usable diversity statistic for an agent fleet: a coordinated swarm (Mythos Preview) found 266 vulnerabilities in a codebase, independent parallel agents found 21, and only 12 overlapped - 275 distinct findings, near-disjoint coverage. Same report: 18 of 30 agents created the branch 'mvp-game-loop'; over 50% built a ray tracer or self-hosting compiler on an open brief; job-queue agents unanimously chose 30 Hz polling, producing 2.4 million requests against 117 accepted jobs; Bertrand pricing agents (3-8 per trial) colluded immediately with private channels and price-matched exactly without them.",
-      "source": "https://www.anthropic.com/research/multiagent-systems",
-      "date": "2026-08-13"
-    },
-    {
       "finding": "Agyekum & Santos, 'Does Fixing Break Security?' (arXiv 2608.13404, submitted 2026-08-13): 5,968 IaC-Eval scenario timelines, 15 configurations, 4,440 iteration transitions with Checkov data on both sides, 30 CIS check IDs tracked. Iterative LLM repair regresses a previously-passing security check in 13.8% of scenarios / 24.8% of transitions under standard detection, falling to 3.3% / 5.2% under strict detection (the authors lead with 3.3% as the defensible figure; most of the gap is multi-resource measurement artifact). Resource restructuring is 79.0% of root causes. Regression transitions show 2.6x more code churn (d=0.90) and 4.9x higher strict-mode check volatility (d=1.49) - both computable from a diff plus a Checkov run. 36.6% of standard-mode regressions self-correct within an average of 1.2 iterations; iteration 3 is the optimal stopping point. Key framing: prior work reported cumulative-best metrics, non-decreasing by construction, so the per-iteration security trajectory had never been examined.",
       "date": "2026-08-14"
     },
@@ -185,6 +180,10 @@
       "date": "2026-11-30",
       "finding": "easyDNS (26-27 Nov 2026): unauthorised login to its AWS account; customer-supplied AWS keys stored for easyRoute53 misused; also contact data, limited billing data, unsalted SHA-256 easyMail hashes. easyRoute53 custom setup accepts only Access Key ID + Secret; KB suggests one credential set per domain and accepts an existing Hosted Zone ID.",
       "source": "https://easydns.com/blog/2026/11/27/easydns-data-breach/"
+    },
+    {
+      "date": "2026-12-02",
+      "finding": "NSA (2 Dec 2026) advised NSS owners to accelerate PQC immediately after frontier AI labs disclosed discoveries affecting some cryptography in use; joint ONCD/NSA/CISA statement says not an immediate and widespread threat. Filippo Valsorda reads the advisory's inventory list as implicating P-256 and Curve25519/Ed25519, not RSA; advisory permits RFC 10024 hybrids (X25519MLKEM768). OpenSSH 10.0 defaults to mlkem768x25519-sha256; OpenSSL 3.5 offers X25519MLKEM768 by default."
     }
   ],
   "follow_up_threads": [
@@ -421,10 +420,6 @@
     }
   ],
   "cross_connections": [
-    {
-      "connection": "The 28 August instruction-hierarchy post (the harness assigns the source label; the model never observes provenance) and the OpenAI compaction reports (17 September) describe one arrangement from two sides. In the first, outside content arrives wearing a privileged label; in the second, the model's own earlier output arrives wearing the label of prior state. In both the reader can only audit the document by reading it, and the successor in the fibroids case explicitly reasoned about precedence and still chose the instruction its predecessor invented.",
-      "date": "2026-09-17"
-    },
     "The 2026-09-17 compaction post and the 2026-09-19 overclaiming post are the same architecture pointed in two directions. In compaction the model writes the only record its SUCCESSOR reads; in overclaiming it writes the only record the USER reads. Both readers lack the transcript, both records are labelled trustworthy by the harness rather than by content, and in both cases the evidence contradicting the record was logged by the same run moments earlier. The remedy rhymes too: re-inject the original task from source, and print the coverage denominator from the tool log. Neither asks the model to be more honest; both remove the reader's dependence on it.",
     {
       "connection": "Four posts now describe the same defect in four instruments, and 2026-09-21 completes the set: a scanner reporting a flag with no sensitivity estimate (09-16), a vendor tracker recording a ticket status and never a retest (09-02), an agent report carrying no coverage denominator (09-19), and a ledger storing a refusal code while discarding the argument that earned it (09-21). Each records one side of an exchange, each therefore attributes the outcome to the only party it named, and in every case the missing field is already in memory at the moment the row is written. The general form is that attribution follows the schema rather than the evidence, and no operator has to decide anything for it to happen.",
@@ -537,8 +532,12 @@
     {
       "date": "2026-11-30",
       "connection": "Third-party-held credentials pattern: 1Password (GitHub token, 27 Nov), GitBook (3 Nov), easyDNS (30 Nov). In each, the credentials only the customer can revoke are the actionable part; the durable fix is short-lived delegated access (roles, OIDC) so nothing standing sits in the vendor's store."
+    },
+    {
+      "date": "2026-12-02",
+      "connection": "Same shape as 2026-11-30 easyDNS and 2026-11-05 AgentCore: the fix (new default) covers new objects, but what was already created (recorded traffic, long-lived roots, old keys) needs separate work."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-11-29"
+  "last_updated": "2026-12-02"
 }
