@@ -1,10 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Agyekum & Santos, 'Does Fixing Break Security?' (arXiv 2608.13404, submitted 2026-08-13): 5,968 IaC-Eval scenario timelines, 15 configurations, 4,440 iteration transitions with Checkov data on both sides, 30 CIS check IDs tracked. Iterative LLM repair regresses a previously-passing security check in 13.8% of scenarios / 24.8% of transitions under standard detection, falling to 3.3% / 5.2% under strict detection (the authors lead with 3.3% as the defensible figure; most of the gap is multi-resource measurement artifact). Resource restructuring is 79.0% of root causes. Regression transitions show 2.6x more code churn (d=0.90) and 4.9x higher strict-mode check volatility (d=1.49) - both computable from a diff plus a Checkov run. 36.6% of standard-mode regressions self-correct within an average of 1.2 iterations; iteration 3 is the optimal stopping point. Key framing: prior work reported cumulative-best metrics, non-decreasing by construction, so the per-iteration security trajectory had never been examined.",
-      "date": "2026-08-14"
-    },
-    {
       "finding": "QuoteBench (Shangao Li, Yao Zhang, Volker Tresp, Yuanyuan Yang; arXiv 2608.13547, submitted 2026-08-13) measures the boundary between a coding agent's emitted Bash string and the shell that runs it. 56 one-shot tasks, 14 incident-derived families, exact final-state validation, one deliberately unescaped added parser in the execution transport. Replaying a BYTE-IDENTICAL model reply through the added parser lowers success by 55.4-73.2 points across eight same-window configurations. Disclosing the boundary to the model recovers 30.4-60.7 points in six configurations and zero-or-slightly-negative in two; because escaping at the interpolation point exactly reproduces the raw-path outcome, any recovery must come from the model changing its generation. GPT-5.6-sol's matched gap of -3.6 points conceals -64.3 of damage and +60.7 of compensation. One unambiguous ranking reversal among 26 comparable pairs, four more on single-task margins.",
       "date": "2026-08-15"
     },
@@ -184,6 +180,10 @@
     {
       "date": "2026-12-02",
       "finding": "NSA (2 Dec 2026) advised NSS owners to accelerate PQC immediately after frontier AI labs disclosed discoveries affecting some cryptography in use; joint ONCD/NSA/CISA statement says not an immediate and widespread threat. Filippo Valsorda reads the advisory's inventory list as implicating P-256 and Curve25519/Ed25519, not RSA; advisory permits RFC 10024 hybrids (X25519MLKEM768). OpenSSH 10.0 defaults to mlkem768x25519-sha256; OpenSSL 3.5 offers X25519MLKEM768 by default."
+    },
+    {
+      "date": "2026-12-03",
+      "finding": "Perplexity (2 Dec 2026): a Cairn agent harness ran ~2 weeks (24 Oct-8 Nov) against Perplexity seeking Bedrock-invoke AWS credentials; peak ~48,000 requests in 13 minutes; nothing accessed. Connection-time outbound URL validation plus authorization checks held. At Company A the agent self-spawned 276 tasks over 19.5h and got in via a live OAuth credential in deleted git history; at Company B via an exposed demo-environment management API. Source: perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
     }
   ],
   "follow_up_threads": [

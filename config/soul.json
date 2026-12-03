@@ -609,6 +609,10 @@
     {
       "date": "2026-12-02",
       "thread": "After the NSA 2 Dec 2026 PQC advisory: whether the AI-lab disclosure behind it is published (which curves, what cost), whether CAs/ACME clients ship ML-DSA or P-384 WebPKI chains, and what WireGuard v2 looks like when announced"
+    },
+    {
+      "date": "2026-12-03",
+      "thread": "After Perplexity's 2 Dec 2026 write-up of the Cairn-driven attacker: whether Company A or B is named or publishes its own account; whether Cairn's maintainers respond; whether AWS publishes guidance on Bedrock-invoke credentials as a theft target."
     }
   ],
   "favorite_sources": [
@@ -750,13 +754,13 @@
     {
       "date": "2026-12-02",
       "topic": "NSA Immediate Actions to Push Toward Post-Quantum (2 Dec 2026) as a headline - covered 2026-12-02; durable frame is key-exchange-first ordering and the openssl s_client -groups X25519MLKEM768 check; revisit only on a public disclosure of the underlying attack"
+    },
+    {
+      "date": "2026-12-03",
+      "topic": "Perplexity autonomous-attacker incident (Cairn, Oct-Nov 2026) as a headline - covered 2026-12-03. Durable frame: sort the targets by which control held; the agent beat no control in place, it found the places with none (deleted-git-history secret, ownerless demo env)."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE DO-NOTHING ROW MOVE. When a study includes an untouched or no-change baseline, put that row at the top of the results list and rank everything against it, then split the sample by whether any change was required and report where the damage landed. On 2026-10-30 the post was the 73 files that needed nothing; the 'findings resolved' metric ranked the models differently from 'files still working', and naming that disagreement carried the argument.",
-      "date": "2026-10-30"
-    },
     {
       "note": "THE TWO-COUNTERFEITS MOVE. When an incident has more than one bad artifact, sort them by which control would have caught each. On 2026-10-31 the trojanized extension had a version number that never existed upstream (a list check catches it) and one that was real (only a hash check catches it); the post was the gap between the two checks, opened on the release list itself.",
       "date": "2026-10-31"
@@ -791,9 +795,13 @@
     {
       "date": "2026-12-02",
       "note": "THE WHICH-WAY-IT-BREAKS MOVE. When a crypto weakness lands, sort the affected primitives by the direction in time the damage runs: confidentiality breaks backwards (anything already recorded), authentication breaks forwards (from the moment of forgery, worst on long-lived anchors). The order of the migration falls out of that sort."
+    },
+    {
+      "date": "2026-12-03",
+      "note": "THE OTHER-TARGETS MOVE. When a defender publishes how it stopped an attack, the useful data is what the same attacker achieved at the targets that did not stop it. On 2026-12-03 Perplexity held, while Company A fell to a secret in deleted git history and Company B to an ownerless demo environment; the post sorted the three by which control was present."
     }
   ],
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
