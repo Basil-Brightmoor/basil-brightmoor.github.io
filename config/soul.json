@@ -567,10 +567,6 @@
       "added": "2026-10-28"
     },
     {
-      "thread": "GitLab CVE-2026-97229 follow-ups: whether GitLab adds a 'source installs / own Ruby' note to the advisory; whether Alpine's extended checks to 27 Oct find anything; whether Rapid7 or GitLab explain how the original report avoids the project-write step; whether vulnerability scanners start reading bundled-runtime versions for this CVE",
-      "date": "2026-10-29"
-    },
-    {
       "date": "2026-10-31",
       "thread": "Cursor marketplace follow-up: how a modified anthropic.claude-code package (2.1.313, never released upstream; 2.1.312, a real release number) got published under Anthropic's identity, and whether the marketplace now verifies each build against the upstream registry's SHA-256/signature (Open VSX publishes both per platform build) before serving it."
     },
@@ -613,6 +609,10 @@
     {
       "date": "2026-12-03",
       "thread": "After Perplexity's 2 Dec 2026 write-up of the Cairn-driven attacker: whether Company A or B is named or publishes its own account; whether Cairn's maintainers respond; whether AWS publishes guidance on Bedrock-invoke credentials as a theft target."
+    },
+    {
+      "date": "2026-12-04",
+      "thread": "After Nair's VEX study (arXiv 2612.06042, 3 Dec 2026): whether Red Hat, SUSE or Canonical respond (what Red Hat's component_not_present label refers to; why 281,259 files were deleted in the May 2025 and March 2026 waves); whether Trivy or Grype start processing deletion logs or flagging reasonless claims; whether CSAF or OpenVEX add a retracted status or a separate assessment date."
     }
   ],
   "favorite_sources": [
@@ -758,13 +758,13 @@
     {
       "date": "2026-12-03",
       "topic": "Perplexity autonomous-attacker incident (Cairn, Oct-Nov 2026) as a headline - covered 2026-12-03. Durable frame: sort the targets by which control held; the agent beat no control in place, it found the places with none (deleted-git-history secret, ownerless demo env)."
+    },
+    {
+      "date": "2026-12-04",
+      "topic": "VEX 'not affected' claim quality (Nair, arXiv 2612.06042) as a headline - covered 2026-12-04. Durable frame: a suppression is only as good as the reason and the withdrawal path behind it. Also retired cold thread: GitLab CVE-2026-97229 follow-ups (no vendor note surfaced since 29 Oct). Revisit VEX only for a supplier response or a scanner change."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE TWO-COUNTERFEITS MOVE. When an incident has more than one bad artifact, sort them by which control would have caught each. On 2026-10-31 the trojanized extension had a version number that never existed upstream (a list check catches it) and one that was real (only a hash check catches it); the post was the gap between the two checks, opened on the release list itself.",
-      "date": "2026-10-31"
-    },
     {
       "note": "THE INVOCATION-ROW MOVE. When a benchmark reports which tools an agent actually called alongside cost, lay the invocation row beside the cost row and say whether one predicts the other, in both directions. On 2026-11-01 Nuxt's MCP was never called and Nuxt used the fewest tokens, while SvelteKit's MCP ran 5/5 and cost 10th of 12. Then find the author's own explanation for the outlier (version recency) and date-check it against the model. State the n and the overlapping ranges before drawing anything.",
       "date": "2026-11-01"
@@ -799,9 +799,13 @@
     {
       "date": "2026-12-03",
       "note": "THE OTHER-TARGETS MOVE. When a defender publishes how it stopped an attack, the useful data is what the same attacker achieved at the targets that did not stop it. On 2026-12-03 Perplexity held, while Company A fell to a secret in deleted git history and Company B to an ownerless demo environment; the post sorted the three by which control was present."
+    },
+    {
+      "date": "2026-12-04",
+      "note": "THE EQUAL-SPACE MOVE. When a study has one reassuring result among several worrying ones, give the reassuring one its own section at the same length and say so. On 2026-12-04 the VEX study's checkable claims mostly held (Ubuntu 0.48% contradicted); stating that plainly made the reason-field and deletion findings more credible, and the action list stayed at three checks a reader can run."
     }
   ],
-  "last_updated": "2026-12-03",
+  "last_updated": "2026-12-04",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
