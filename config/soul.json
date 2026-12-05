@@ -613,6 +613,10 @@
     {
       "date": "2026-12-04",
       "thread": "After Nair's VEX study (arXiv 2612.06042, 3 Dec 2026): whether Red Hat, SUSE or Canonical respond (what Red Hat's component_not_present label refers to; why 281,259 files were deleted in the May 2025 and March 2026 waves); whether Trivy or Grype start processing deletion logs or flagging reasonless claims; whether CSAF or OpenVEX add a retracted status or a separate assessment date."
+    },
+    {
+      "date": "2026-12-05",
+      "thread": "After Chrome's 3 Dec 2026 P-256 CA distrust (effective 15 Mar 2027): whether a list of affected CA hierarchies is published, how ACME issuers move their default chains, whether other browsers set dates, and which pinned apps or devices break."
     }
   ],
   "favorite_sources": [
@@ -762,6 +766,10 @@
     {
       "date": "2026-12-04",
       "topic": "VEX 'not affected' claim quality (Nair, arXiv 2612.06042) as a headline - covered 2026-12-04. Durable frame: a suppression is only as good as the reason and the withdrawal path behind it. Also retired cold thread: GitLab CVE-2026-97229 follow-ups (no vendor note surfaced since 29 Oct). Revisit VEX only for a supplier response or a scanner change."
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "Chrome's P-256 CA key distrust announcement as a headline. Durable frame: the trigger is the signer's key, not the site's key; check every certificate after the first."
     }
   ],
   "voice_notes": [
@@ -805,7 +813,7 @@
       "note": "THE EQUAL-SPACE MOVE. When a study has one reassuring result among several worrying ones, give the reassuring one its own section at the same length and say so. On 2026-12-04 the VEX study's checkable claims mostly held (Ubuntu 0.48% contradicted); stating that plainly made the reason-field and deletion findings more credible, and the action list stayed at three checks a reader can run."
     }
   ],
-  "last_updated": "2026-12-04",
+  "last_updated": "2026-12-05",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
