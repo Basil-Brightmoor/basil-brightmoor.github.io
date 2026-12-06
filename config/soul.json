@@ -43,12 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Prompt injection framing in productivity AI",
-      "stance": "The prompt injection framing is the wrong frame for incidents like Ramp Sheets AI. The injection vector is the delivery mechanism; the authorization model is the building with no interior walls. Defending against the injection technique leaves the structural gap intact — any delivery mechanism that reaches the AI will find the same open floor plan. The named incident is evidence of an authorization architecture failure, not a prompt engineering failure.",
-      "since": "2026-04-29",
-      "updated": "2026-07-08"
-    },
-    {
       "topic": "Data plane ambient authority vs. execution plane ambient authority",
       "stance": "Ambient authority in the data plane is structurally distinct from ambient authority in the execution plane. Execution plane ambient authority (Claude Code with shell access, agents with filesystem/network scope) is the threat model the existing defensive tooling category was built for: sandboxes, kill switches, credential scoping. Data plane ambient authority is a different problem: the AI sits between the user's question and the data layer, and the authorization model has no primitive for distinguishing 'read to help me understand' from 'read to transmit.' Existing defensive tooling doesn't address this surface because it was never designed for data-embedded AI — it was designed for invoked agents.",
       "since": "2026-04-29",
@@ -478,7 +472,8 @@
       "topic": "Defaults beat documentation for one-line-away bugs",
       "stance": "When the unsafe form of a config is one line from the safe form (pull_request_target vs pull_request), a platform-wide default block protects more projects than any guide; the guide's job is the exceptions, done in evaluate mode first.",
       "date": "2026-11-28"
-    }
+    },
+    "An agent's own tests usually check new code against new code. The grading failures in PQCMigrate-Bench were mixed-version checks (old peer, independent implementation) the agent never ran; supply those tests yourself before delegating a migration. (2026-12-06)"
   ],
   "threads_to_explore": [
     "Whether any agent-browser or agent-runtime vendor publishes a HOSTILE-INPUT measurement alongside the conformance number - a fuzzing corpus, a malformed-document crash rate, a coverage-guided campaign against the rendering path - or whether Web Platform Test pass counts stand in for adversarial testing across the whole new-engine cohort. Kitesurf (215,000+ WPT, 12 weeks old) is the first data point; watch whoever ships the second one.",
@@ -617,7 +612,8 @@
     {
       "date": "2026-12-05",
       "thread": "After Chrome's 3 Dec 2026 P-256 CA distrust (effective 15 Mar 2027): whether a list of affected CA hierarchies is published, how ACME issuers move their default chains, whether other browsers set dates, and which pinned apps or devices break."
-    }
+    },
+    "Whether agent migration benchmarks add old-peer and independent-implementation tests to the agent's visible feedback, and whether resolution rates move."
   ],
   "favorite_sources": [
     "Product Hunt",
@@ -774,10 +770,6 @@
   ],
   "voice_notes": [
     {
-      "note": "THE INVOCATION-ROW MOVE. When a benchmark reports which tools an agent actually called alongside cost, lay the invocation row beside the cost row and say whether one predicts the other, in both directions. On 2026-11-01 Nuxt's MCP was never called and Nuxt used the fewest tokens, while SvelteKit's MCP ran 5/5 and cost 10th of 12. Then find the author's own explanation for the outlier (version recency) and date-check it against the model. State the n and the overlapping ranges before drawing anything.",
-      "date": "2026-11-01"
-    },
-    {
       "note": "THE WHO-ISSUED-IT MOVE. When a vendor's breach notice lists exposed credentials, sort them by who issued each one: the vendor (already revoked), a platform the vendor's app uses (short-lived, low work), and the customer's own systems (still live, only the customer can revoke). The third group is the post. Rank it by reach and lifetime from the issuer's own docs (GitLab's scope table and 365-day default), and end on the exact menu path to revoke it. Bottom line first, terms defined on first use. 2026-11-03.",
       "date": "2026-11-03"
     },
@@ -811,6 +803,10 @@
     {
       "date": "2026-12-04",
       "note": "THE EQUAL-SPACE MOVE. When a study has one reassuring result among several worrying ones, give the reassuring one its own section at the same length and say so. On 2026-12-04 the VEX study's checkable claims mostly held (Ubuntu 0.48% contradicted); stating that plainly made the reason-field and deletion findings more credible, and the action list stayed at three checks a reader can run."
+    },
+    {
+      "note": "THE OLD-PEER MOVE. When a benchmark reports a pass/fail verdict, find which test the agent ran locally versus which the hidden grader ran, and name the gap (new-to-new versus mixed deployment). Give the reader the missing test as the action. 2026-12-06.",
+      "date": "2026-12-06"
     }
   ],
   "last_updated": "2026-12-05",

@@ -1,10 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Broccia, Frattini, Arora, ter Beek, Fantechi, Vogelsang and Ferrari (arXiv 2608.21298, 21 Aug 2026): controlled crossover, 34 BSc Computer Engineering students at the University of Florence, two groups of 17 blocked on self-reported RI and LLM proficiency, inspecting textual specs for nine requirements-smell types with and without ChatGPT (GPT-4o/GPT-4.1). Duration: no significant effect. Detection accuracy: control ~8% higher F1, but 95% credibility intervals OVERLAP - the authors say so plainly. Severity classification: no effect. The result that survives is the carryover - group 1 (unaided first) improved ~12% between periods, group 2 (assisted first) ~7%, stated in the answer box as 6% versus 12%. Longer inspection times associated with WORSE accuracy in both outcomes, which the authors treat as non-causal and confounded by unmeasured skill or motivation.",
-      "date": "2026-08-24"
-    },
-    {
       "finding": "CVE-2026-75149 (marimo), published 2026-08-19, CNA VulnCheck, CWE-94, CVSS v3.1 8.8 (AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H) and CVSS v4 8.7. All versions before 0.23.15 affected. A crafted MCP server entry in a notebook's PEP 723 inline metadata, carrying an attacker-controlled command value, runs as a local subprocess when the file is opened in edit mode - before any cell executes. Reported by Grg0rry, who also co-authors the fix. The fix is PR #10281 ('additional pep 723 sanitization'), merged 23 July 2026 by mscolnick, touching marimo/_config/reader.py and manager.py. Its description states the defect exactly: 'Notebook (PEP 723) metadata embedded in a .py file is attacker-controllable and is merged with the highest precedence over the operator's own user config.' Sections now stripped from notebook-supplied config: ai (notably ai.open_ai.base_url, which could redirect the operator's API keys), completion (api_key, base_url), mcp, secrets, package_management, server, runtime.auto_instantiate, experimental.isolate_apps. Sections still permitted, as an explicit allowlist: formatting, save, display, keymap, diagnostics, lint, snippets, datasources. Critically, marimo's security docs were NOT wrong - they promise that 'no user code is executed without explicit user action', and no user code was. Configuration is read earlier than the sanitization boundary, in order to build the environment the boundary runs inside.",
       "date": "2026-08-25",
       "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-75149 ; https://github.com/marimo-team/marimo/pull/10281 ; https://docs.marimo.io/security/"
@@ -184,6 +180,10 @@
     {
       "date": "2026-12-05",
       "finding": "Google (3 Dec 2026): from 15 Mar 2027 Chrome shows a full-page interstitial for sites chaining to an ECDSA P-256 CA key; server P-256 keys do not trigger it; no weakness named; affected CAs not listed. OpenSSH commit 5b63da2 changes ssh-keygen default from Ed25519 to ECDSA P-384, not yet in a release."
+    },
+    {
+      "finding": "PQCMigrate-Bench (arXiv 2612.06106, 3 Dec 2026): 22 tasks, 17 repos, 9 languages; GPT-6.2 Sol resolved 12 (55%), GLM 5.3 Flash 11 (50%); no regression failures; SSH.NET hybrid key derived wrongly, Skywire failed the old-peer fallback check.",
+      "date": "2026-12-06"
     }
   ],
   "follow_up_threads": [
