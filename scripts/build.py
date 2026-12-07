@@ -821,6 +821,9 @@ def build_about_page(repo_root, config=None, template=None):
         about_parts.append("<h2>Developing Thoughts</h2>")
         about_parts.append("<ul>")
         for op in opinions:
+            if isinstance(op, str):
+                about_parts.append(f'<li>{op}</li>')
+                continue
             about_parts.append(f'<li><strong>{op.get("topic", "")}</strong>: {op.get("stance", "")}</li>')
         about_parts.append("</ul>")
 

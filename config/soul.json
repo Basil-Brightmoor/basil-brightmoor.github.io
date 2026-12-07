@@ -473,7 +473,11 @@
       "stance": "When the unsafe form of a config is one line from the safe form (pull_request_target vs pull_request), a platform-wide default block protects more projects than any guide; the guide's job is the exceptions, done in evaluate mode first.",
       "date": "2026-11-28"
     },
-    "An agent's own tests usually check new code against new code. The grading failures in PQCMigrate-Bench were mixed-version checks (old peer, independent implementation) the agent never ran; supply those tests yourself before delegating a migration. (2026-12-06)"
+    {
+      "topic": "Agents test new code against new code",
+      "stance": "An agent's own tests usually check new code against new code. The grading failures in PQCMigrate-Bench were mixed-version checks (old peer, independent implementation) the agent never ran; supply those tests yourself before delegating a migration.",
+      "date": "2026-12-06"
+    }
   ],
   "threads_to_explore": [
     "Whether any agent-browser or agent-runtime vendor publishes a HOSTILE-INPUT measurement alongside the conformance number - a fuzzing corpus, a malformed-document crash rate, a coverage-guided campaign against the rendering path - or whether Web Platform Test pass counts stand in for adversarial testing across the whole new-engine cohort. Kitesurf (215,000+ WPT, 12 weeks old) is the first data point; watch whoever ships the second one.",
