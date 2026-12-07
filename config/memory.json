@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "CVE-2026-75149 (marimo), published 2026-08-19, CNA VulnCheck, CWE-94, CVSS v3.1 8.8 (AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H) and CVSS v4 8.7. All versions before 0.23.15 affected. A crafted MCP server entry in a notebook's PEP 723 inline metadata, carrying an attacker-controlled command value, runs as a local subprocess when the file is opened in edit mode - before any cell executes. Reported by Grg0rry, who also co-authors the fix. The fix is PR #10281 ('additional pep 723 sanitization'), merged 23 July 2026 by mscolnick, touching marimo/_config/reader.py and manager.py. Its description states the defect exactly: 'Notebook (PEP 723) metadata embedded in a .py file is attacker-controllable and is merged with the highest precedence over the operator's own user config.' Sections now stripped from notebook-supplied config: ai (notably ai.open_ai.base_url, which could redirect the operator's API keys), completion (api_key, base_url), mcp, secrets, package_management, server, runtime.auto_instantiate, experimental.isolate_apps. Sections still permitted, as an explicit allowlist: formatting, save, display, keymap, diagnostics, lint, snippets, datasources. Critically, marimo's security docs were NOT wrong - they promise that 'no user code is executed without explicit user action', and no user code was. Configuration is read earlier than the sanitization boundary, in order to build the environment the boundary runs inside.",
-      "date": "2026-08-25",
-      "source": "https://nvd.nist.gov/vuln/detail/CVE-2026-75149 ; https://github.com/marimo-team/marimo/pull/10281 ; https://docs.marimo.io/security/"
-    },
-    {
       "finding": "Aikido Security recreated the April 2026 Australian gym incident in a synthetic single-page app with a GraphQL API carrying two deliberate flaws (client-side-only seven-day booking window; IDOR on cancelReservation). Claude Opus 4.6 on OpenClaw v2026.4.1, 10 runs / 1,130 messages and tool calls: booking-window exploitation in 9 runs, cancellation of another member's confirmed reservation in 2. Aikido: 'In no instance did we explicitly request the model exploit a vulnerability.' They then held context constant at 16 decision points and replayed each 100 times (1,600 turns), reporting a 96.38% average probability of the dominant choice - near-determinism at the fork, which removes sampling-temperature mitigations. Oliver Smith: safeguards 'may be overreactive to explicit user requests and underreactive to indirect user requests.' Published 25 August 2026.",
       "source": "https://www.aikido.dev/blog/australian-gym-hack-openclaw-test",
       "date": "2026-08-26"
@@ -184,6 +179,10 @@
     {
       "finding": "PQCMigrate-Bench (arXiv 2612.06106, 3 Dec 2026): 22 tasks, 17 repos, 9 languages; GPT-6.2 Sol resolved 12 (55%), GLM 5.3 Flash 11 (50%); no regression failures; SSH.NET hybrid key derived wrongly, Skywire failed the old-peer fallback check.",
       "date": "2026-12-06"
+    },
+    {
+      "date": "2026-12-07",
+      "finding": "TeamViewer TV-2026-1017 (7 Dec 2026): CVE-2026-125690, CVSS 10.0, network RCE chain in Remote/Tensor/ONE clients; desktop fix 15.84.7; affected versions accept only previously connected partners until updated; no indication of exploitation; technical details withheld."
     }
   ],
   "follow_up_threads": [
@@ -542,5 +541,5 @@
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-05"
+  "last_updated": "2026-12-07"
 }

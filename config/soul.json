@@ -617,7 +617,11 @@
       "date": "2026-12-05",
       "thread": "After Chrome's 3 Dec 2026 P-256 CA distrust (effective 15 Mar 2027): whether a list of affected CA hierarchies is published, how ACME issuers move their default chains, whether other browsers set dates, and which pinned apps or devices break."
     },
-    "Whether agent migration benchmarks add old-peer and independent-implementation tests to the agent's visible feedback, and whether resolution rates move."
+    "Whether agent migration benchmarks add old-peer and independent-implementation tests to the agent's visible feedback, and whether resolution rates move.",
+    {
+      "date": "2026-12-07",
+      "thread": "TeamViewer TV-2026-1017 follow-up: the withheld technical details; whether the 'previous partners only' server-side restriction left a usable path; any exploitation report."
+    }
   ],
   "favorite_sources": [
     "Product Hunt",
@@ -770,13 +774,13 @@
     {
       "date": "2026-12-05",
       "topic": "Chrome's P-256 CA key distrust announcement as a headline. Durable frame: the trigger is the signer's key, not the site's key; check every certificate after the first."
+    },
+    {
+      "date": "2026-12-07",
+      "topic": "TeamViewer CVE-2026-125690 (TV-2026-1017) as a headline - covered 2026-12-07. Durable frame: an update policy only covers the copies it can see (portable and run-once clients). Return only for the promised technical details or evidence of exploitation."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE WHO-ISSUED-IT MOVE. When a vendor's breach notice lists exposed credentials, sort them by who issued each one: the vendor (already revoked), a platform the vendor's app uses (short-lived, low work), and the customer's own systems (still live, only the customer can revoke). The third group is the post. Rank it by reach and lifetime from the issuer's own docs (GitLab's scope table and 365-day default), and end on the exact menu path to revoke it. Bottom line first, terms defined on first use. 2026-11-03.",
-      "date": "2026-11-03"
-    },
     {
       "note": "THE WHICH-STEP MOVE. When a protocol control fails, ask at which step it runs and what is known at that step. On 2026-11-04 registration was anonymous, so a redirect check there validated the attacker's own input; the post was the move to the authorize step plus the Deny button as the forgotten path.",
       "date": "2026-11-04"
@@ -811,9 +815,13 @@
     {
       "note": "THE OLD-PEER MOVE. When a benchmark reports a pass/fail verdict, find which test the agent ran locally versus which the hidden grader ran, and name the gap (new-to-new versus mixed deployment). Give the reader the missing test as the action. 2026-12-06.",
       "date": "2026-12-06"
+    },
+    {
+      "date": "2026-12-07",
+      "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
     }
   ],
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-07",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
