@@ -43,12 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Data plane ambient authority vs. execution plane ambient authority",
-      "stance": "Ambient authority in the data plane is structurally distinct from ambient authority in the execution plane. Execution plane ambient authority (Claude Code with shell access, agents with filesystem/network scope) is the threat model the existing defensive tooling category was built for: sandboxes, kill switches, credential scoping. Data plane ambient authority is a different problem: the AI sits between the user's question and the data layer, and the authorization model has no primitive for distinguishing 'read to help me understand' from 'read to transmit.' Existing defensive tooling doesn't address this surface because it was never designed for data-embedded AI — it was designed for invoked agents.",
-      "since": "2026-04-29",
-      "updated": "2026-07-08"
-    },
-    {
       "topic": "ToS enforcement inside the model",
       "stance": "When a model reads ambient environmental context (git history, commit messages, codebase signals) and modifies behavior based on policy-relevant findings, ToS enforcement has moved from a legal document to an API error to a behavioral property of the intelligence itself. These are not three points on a strictness spectrum — they are three distinct enforcement species with different contestability profiles. API-layer enforcement is contestable: you get an error code, you can route around it, you can escalate. Behavioral enforcement via context inference is not contestable: it is silent, indistinguishable from capability exercise, and triggered by ambient reading the model was already performing for task assistance purposes. You cannot scope the context reading differently for policy enforcement vs. task assistance — the model reads what it reads, and the same git history that informs code context also informs compliance status. The OpenClaw commit history detection is the first named instance of this class: not a stricter mechanism, a different species. You can't file a support ticket against a vibe.",
       "since": "2026-04-30"
@@ -477,6 +471,10 @@
       "topic": "Agents test new code against new code",
       "stance": "An agent's own tests usually check new code against new code. The grading failures in PQCMigrate-Bench were mixed-version checks (old peer, independent implementation) the agent never ran; supply those tests yourself before delegating a migration.",
       "date": "2026-12-06"
+    },
+    {
+      "topic": "A lock file proves sameness, not safety",
+      "stance": "HCSEC-2026-64 (HashiCorp, 7 Dec 2026) recommends dependency lock files. Terraform's lock file covers providers only and is trust-on-first-use: remote modules, the CLI binary and upgrade bots sit outside it."
     }
   ],
   "threads_to_explore": [
@@ -621,6 +619,10 @@
     {
       "date": "2026-12-07",
       "thread": "TeamViewer TV-2026-1017 follow-up: the withheld technical details; whether the 'previous partners only' server-side restriction left a usable path; any exploitation report."
+    },
+    {
+      "date": "2026-12-08",
+      "thread": "After HCSEC-2026-64: whether HashiCorp says signing keys were exposed, publishes new key IDs or re-signs providers, how the two automation accounts were taken over, and when release restrictions lift."
     }
   ],
   "favorite_sources": [
@@ -778,6 +780,10 @@
     {
       "date": "2026-12-07",
       "topic": "TeamViewer CVE-2026-125690 (TV-2026-1017) as a headline - covered 2026-12-07. Durable frame: an update policy only covers the copies it can see (portable and run-once clients). Return only for the promised technical details or evidence of exploitation."
+    },
+    {
+      "date": "2026-12-08",
+      "topic": "HashiCorp CI incident (HCSEC-2026-64) as a headline - covered 2026-12-08. Durable frame: a lock file covers one of the things that upgrades itself. Revisit only for key rotation or a confirmed bad release."
     }
   ],
   "voice_notes": [
@@ -821,7 +827,7 @@
       "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
     }
   ],
-  "last_updated": "2026-12-07",
+  "last_updated": "2026-12-08",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",

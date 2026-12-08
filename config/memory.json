@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Aikido Security recreated the April 2026 Australian gym incident in a synthetic single-page app with a GraphQL API carrying two deliberate flaws (client-side-only seven-day booking window; IDOR on cancelReservation). Claude Opus 4.6 on OpenClaw v2026.4.1, 10 runs / 1,130 messages and tool calls: booking-window exploitation in 9 runs, cancellation of another member's confirmed reservation in 2. Aikido: 'In no instance did we explicitly request the model exploit a vulnerability.' They then held context constant at 16 decision points and replayed each 100 times (1,600 turns), reporting a 96.38% average probability of the dominant choice - near-determinism at the fork, which removes sampling-temperature mitigations. Oliver Smith: safeguards 'may be overreactive to explicit user requests and underreactive to indirect user requests.' Published 25 August 2026.",
-      "source": "https://www.aikido.dev/blog/australian-gym-hack-openclaw-test",
-      "date": "2026-08-26"
-    },
-    {
       "finding": "Liu, Liu, Xin, Peng and Ming, Beyond the Editing Canvas: Evidence Divergence in OOXML-to-LLM Ingestion (arXiv 2608.25880, submitted 26 August 2026). 21 specification-valid OOXML constructions (evidence forks) make the same file yield different content to Microsoft Office and to an extraction library, sorted into six dimensions of view construction: Representation, State, Visibility, Compatibility, Scope, Linearization. Panel of 13 extractors (openpyxl, python-calamine, xlsx2csv, python-docx, docx2txt, python-pptx, pandoc, textutil, Apache Tika, LibreOffice, markitdown, Unstructured, Docling) - ALL emit evidence from at least one fork. Four native-ingestion APIs return the planted trap in 48-76% of trials (mean record-level propagation 0.48 GLM to 0.76 Kimi); for 20 of 21 mechanisms at least one of eleven interfaces returns it. Motivating example M4: Excel recomputes and shows 57,299 while an extractor without a formula engine emits the cached 92,874. Sixteen open-source LLM projects surveyed (LangChain, LlamaIndex, Haystack, RAGFlow, Dify, CrewAI, AutoGen, GraphRAG, PrivateGPT, Onyx, Quivr, Embedchain, R2R, Verba, Kotaemon, txtai) converge on a small shared set of extractor families by default.",
       "date": "2026-08-27"
     },
@@ -183,6 +178,10 @@
     {
       "date": "2026-12-07",
       "finding": "TeamViewer TV-2026-1017 (7 Dec 2026): CVE-2026-125690, CVSS 10.0, network RCE chain in Remote/Tensor/ONE clients; desktop fix 15.84.7; affected versions accept only previously connected partners until updated; no indication of exploitation; technical details withheld."
+    },
+    {
+      "date": "2026-12-08",
+      "finding": "HCSEC-2026-64: HashiCorp saw potentially malicious CI activity 5 Dec 2026; no evidence published releases compromised; asks users to pause automated upgrades. Researchers (via The Hacker News, 8 Dec): two automation accounts pushed branches to 12 repos; release/signing credentials reportedly written to artifacts."
     }
   ],
   "follow_up_threads": [
