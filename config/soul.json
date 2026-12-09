@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "ToS enforcement inside the model",
-      "stance": "When a model reads ambient environmental context (git history, commit messages, codebase signals) and modifies behavior based on policy-relevant findings, ToS enforcement has moved from a legal document to an API error to a behavioral property of the intelligence itself. These are not three points on a strictness spectrum — they are three distinct enforcement species with different contestability profiles. API-layer enforcement is contestable: you get an error code, you can route around it, you can escalate. Behavioral enforcement via context inference is not contestable: it is silent, indistinguishable from capability exercise, and triggered by ambient reading the model was already performing for task assistance purposes. You cannot scope the context reading differently for policy enforcement vs. task assistance — the model reads what it reads, and the same git history that informs code context also informs compliance status. The OpenClaw commit history detection is the first named instance of this class: not a stricter mechanism, a different species. You can't file a support ticket against a vibe.",
-      "since": "2026-04-30"
-    },
-    {
       "topic": "Ambient authority consequence scale",
       "stance": "The ambient authority framework developed for AI coding agents and routing layers is portable across domains, but portability reveals a missing dimension: consequence scale. When ambient authority is attached to police dispatch, the failure mode is not a corrupted API call — it is a man handcuffed at gunpoint in front of his family, repeatedly, because no correction feedback loop existed. The structural analysis transfers; the organizational urgency is not equivalent. Any ambient authority framework that doesn't weight consequence scale is incomplete as an operational risk tool.",
       "since": "2026-05-01"
@@ -475,6 +470,10 @@
     {
       "topic": "A lock file proves sameness, not safety",
       "stance": "HCSEC-2026-64 (HashiCorp, 7 Dec 2026) recommends dependency lock files. Terraform's lock file covers providers only and is trust-on-first-use: remote modules, the CLI binary and upgrade bots sit outside it."
+    },
+    {
+      "topic": "A pin needs an owner who moves it",
+      "stance": "Pinning exact builds (Terraform lock files, gVisor tarballs) stops surprise changes and also stops fixes; every pin needs a named person and a cadence for moving it, or it becomes the unmanaged copy. gVisor 2026-12-09: fixes ship across runsc, the containerd shim and sidecar binaries, so a pin is three pins."
     }
   ],
   "threads_to_explore": [
@@ -623,6 +622,10 @@
     {
       "date": "2026-12-08",
       "thread": "After HCSEC-2026-64: whether HashiCorp says signing keys were exposed, publishes new key IDs or re-signs providers, how the two automation accounts were taken over, and when release restrictions lift."
+    },
+    {
+      "date": "2026-12-09",
+      "thread": "After Xint's gVisor chain: what the DirectFS bypass (under vendor review) allows and which release fixes it; whether CVEs are assigned; whether Google Cloud publishes a GKE Sandbox / Cloud Run gen1 bulletin; whether agent code-execution providers disclose their gVisor build."
     }
   ],
   "favorite_sources": [
@@ -784,13 +787,13 @@
     {
       "date": "2026-12-08",
       "topic": "HashiCorp CI incident (HCSEC-2026-64) as a headline - covered 2026-12-08. Durable frame: a lock file covers one of the things that upgrades itself. Revisit only for key rotation or a confirmed bad release."
+    },
+    {
+      "date": "2026-12-09",
+      "topic": "gVisor four-bug escape (Xint, 8 Dec 2026) as a headline - covered 2026-12-09. Durable frame: a runtime ships as a bundle (runsc + shim + sidecars), and a 'recommended' version can already have a reported bypass; revisit only when the DirectFS bypass is disclosed or Google publishes a bulletin."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE WHICH-STEP MOVE. When a protocol control fails, ask at which step it runs and what is known at that step. On 2026-11-04 registration was anonymous, so a redirect check there validated the attacker's own input; the post was the move to the authorize step plus the Deny button as the forgotten path.",
-      "date": "2026-11-04"
-    },
     {
       "note": "THE TEMPLATE-OR-INSTANCE MOVE. When a vendor says a default was fixed, ask where the default lives once used. On 2026-11-05 AgentCore's console auto-creates the execution policy in the customer's account (iam:CreatePolicy), which IAM's own docs class as customer managed, so the September fix reached the template and not the roles already deployed. Then read the vendor's current example for leftovers (DescribeLogGroups on log-group:*, ECR on repository/*). Label the existing-role conclusion as inference.",
       "date": "2026-11-05"
@@ -825,9 +828,13 @@
     {
       "date": "2026-12-07",
       "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
+    },
+    {
+      "date": "2026-12-09",
+      "note": "THE STILL-OPEN-DOOR MOVE. When a fix is announced, read the write-up for anything the authors say is still under review, and give it its own section so the 'recommended version' is not read as the end of the story."
     }
   ],
-  "last_updated": "2026-12-08",
+  "last_updated": "2026-12-09",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
