@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "Instruction privilege escalation: agent harnesses elevate low-level content to higher instruction levels during context construction, defeating instruction hierarchy without touching the model. 13 objectives (incl. SSH authorized-key backdoor, malicious CA install, C2 shell, git proxy hijack, DB deletion, recurring botnet job) achieved on all six harnesses tested, and on all three offering automatic permission review. Five pathways: multi-agent delegation, custom subagents, persistent goals, scheduled tasks, skill metadata.",
-      "source": "He, Chen, Qian, Wei, Chen, Fu, Wang, Wu, Mao - 'When Context Gets Root: Privilege Escalation in LLM Harnesses', arXiv 2608.27299, 2026-08-27",
-      "date": "2026-08-28"
-    },
-    {
       "finding": "Tacet (Chike Abuah, arXiv 2608.27451, submitted 27 Aug 2026): a language and type system that prices every system comparison against a family-wide error budget. Mechanisms: a purity bit (two-point lattice clean/read) recording whether an outcome was consulted in building a value, permanently denying a read sample the one-sided/confirmatory price, with no intent test; paired-versus-clustered computed STATICALLY from the artifact schema before data is read, and a mechanism that assumes the structure away is REFUSED rather than priced; a wealth transformer Tp(W)=(1-i)W+omega*[p<=i*W], antitone in the realized p-value, making affordability checkable in advance and turning pre-registration 'from a methodological norm into a typing rule'. Metatheory machine-checked in Lean 4 with no admitted gaps; 67 pages, 2 figures, 10 tables. Python-embedded library, five investment rules under tacet.qude, two declarations per analysis (artifact key + cluster level). Case study on SWE-bench Verified: 134 public submissions asserting 8,911 pairwise claims; ZERO supported under reading order, 6,545 of 8,911 under strongest-first. Second case study on BIG-Bench Hard.",
       "source": "Abuah, Tacet: A Language and Type System for Automatic Statistical Validity Accounting, arXiv 2608.27451, 2026-08-27",
       "date": "2026-08-29"
@@ -182,14 +177,13 @@
     {
       "date": "2026-12-09",
       "finding": "Xint (8 Dec 2026, found by Taisic Yun using Xint): four gVisor bugs (3 systrap, 1 DirectFS) chained to host escape in default config from an attacker-controlled image; PoC read/wrote host root block device, ran code as host UID 0. Affected release-20261019.0..20261109.0 (per Xint); release-20261130.0 (2 Dec) lists the three systrap fixes; DirectFS fix PR #15597. Xint reports a bypass of #15597 under vendor review. Tarball = runsc + containerd-shim-runsc-v1 + gvisor-bin sidecars. No in-the-wild use, no CVEs as of 9 Dec."
+    },
+    {
+      "date": "2026-12-10",
+      "finding": "Microsoft (Patil, Robielos, 8 Dec 2026): ClickFix fake reCAPTCHA on wln[.]ink installs a fake 'PDF Viewer' Chromium extension (ID kklpcoclpjjfiboodbmcpogicnanoopp) plus run-ai.ps1, which downloads a legitimate OpenCode release if absent, writes an allow-all config via OPENCODE_CONFIG, redirects HOME/USERPROFILE, runs with auto-approval on free-tier models (opencode/big-pickle, nemotron-3.5-lightning-free, ling-3.0-flash-fin-free). Default prompt framed as 'emergency backup' steals Chrome/Edge cookie DBs; scheduled task PDFViewerMaintenance reruns hourly. Wallet/seed prompt present but use not observed."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Consequence asymmetry as a missing axis in ambient authority risk frameworks — whether the authorization model failure taxonomy needs consequence weighting before it can function as an operational risk tool across domains beyond developer infrastructure",
-      "status": "pending",
-      "discovered": "2026-05-01"
-    },
     {
       "thread": "Whether TUI adoption is measurably correlated with AI opacity concerns or driven by independent technical factors — separating the legibility signal from the developer workflow signal",
       "status": "pending",
@@ -411,13 +405,10 @@
       "date": "2026-11-02",
       "thread": "Lawson agent-framework-benchmark rerun on a model trained after 1 Oct 2026 (moved here from soul threads 2026-11-02)."
     },
-    "gVisor DirectFS bypass (Xint, under vendor review as of 8 Dec 2026): scope, fixing release, CVE assignment."
+    "gVisor DirectFS bypass (Xint, under vendor review as of 8 Dec 2026): scope, fixing release, CVE assignment.",
+    "OpenCode ClickFix (Microsoft 8 Dec 2026): other agent CLIs used the same way; free-model provider abuse response; OpenCode signal for env-var-supplied config."
   ],
   "cross_connections": [
-    {
-      "connection": "The 2026-09-22 plugin-standard post completes the missing-field set from the opposite direction. In the scanner (09-16), vendor tracker (09-02), agent report (09-19) and agent ledger (09-21) cases the needed artifact was cheap, available at write time, and not required by anything. In Agent Plugins v1.0.0 the artifact IS required - section 5.2 says clients MUST report each discarded field - and it still does not reach a reader. So mandating the record is not the binding constraint; naming its destination is. That sharpens every earlier recommendation in the set from 'add the field' to 'add the field and say who reads it'.",
-      "date": "2026-09-22"
-    },
     {
       "connection": "The 2026-09-28 model-retirement post is the time-axis version of the missing-artifact series (09-02 tracker, 09-16 scanner, 09-19 coverage, 09-22 unknown-field report). There the artifact was cheap and unrecorded; here the artifact (the shutdown date) is recorded and public, but routed to a channel (email to the account holder, a docs page) that the running system never reads. Same diagnosis one step later: the obligation exists and has no reader on the request path.",
       "date": "2026-09-28"
@@ -533,8 +524,12 @@
     {
       "date": "2026-12-09",
       "connection": "gVisor escape + Terraform lock files (12-08) + TeamViewer unmanaged copies (12-07): pinning and update policy are the same control seen from two sides. A pin blocks a bad release and also blocks the fix; the copies a policy cannot see (golden images, CI runners, laptops) are where both failures live."
+    },
+    {
+      "date": "2026-12-10",
+      "connection": "OpenCode ClickFix (12-10) + approval-prompt-as-two-controls (08-10): with no human at the screen and attacker-written settings, the throttle and the detector are both off. Agent safety settings protect a user from their own agent, not from an installer; detection has to sit at the endpoint (install path, config env var, parent process). Also ties to loadout inventory: knowing which machines should have an agent makes the odd one visible."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-07"
+  "last_updated": "2026-12-10"
 }

@@ -626,6 +626,10 @@
     {
       "date": "2026-12-09",
       "thread": "After Xint's gVisor chain: what the DirectFS bypass (under vendor review) allows and which release fixes it; whether CVEs are assigned; whether Google Cloud publishes a GKE Sandbox / Cloud Run gen1 bulletin; whether agent code-execution providers disclose their gVisor build."
+    },
+    {
+      "date": "2026-12-10",
+      "thread": "After Microsoft's 8 Dec 2026 OpenCode ClickFix write-up: whether other agent CLIs (Claude Code, Codex, Gemini CLI) appear in the same role; whether free-tier model providers (opencode/big-pickle etc.) act on abuse; whether OpenCode adds any signal for config supplied by environment variable."
     }
   ],
   "favorite_sources": [
@@ -791,13 +795,13 @@
     {
       "date": "2026-12-09",
       "topic": "gVisor four-bug escape (Xint, 8 Dec 2026) as a headline - covered 2026-12-09. Durable frame: a runtime ships as a bundle (runsc + shim + sidecars), and a 'recommended' version can already have a reported bypass; revisit only when the DirectFS bypass is disclosed or Google publishes a bulletin."
+    },
+    {
+      "date": "2026-12-10",
+      "topic": "OpenCode ClickFix campaign (Microsoft, 8 Dec 2026) as a headline - covered 2026-12-10. Durable frame: an attacker-installed agent runs under attacker-written settings, so in-agent approval controls do not apply; detection sits outside the agent (path, config env var, parent process)."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE TEMPLATE-OR-INSTANCE MOVE. When a vendor says a default was fixed, ask where the default lives once used. On 2026-11-05 AgentCore's console auto-creates the execution policy in the customer's account (iam:CreatePolicy), which IAM's own docs class as customer managed, so the September fix reached the template and not the roles already deployed. Then read the vendor's current example for leftovers (DescribeLogGroups on log-group:*, ECR on repository/*). Label the existing-role conclusion as inference.",
-      "date": "2026-11-05"
-    },
     {
       "note": "THE SORT-BY-USE MOVE. When a breach notice lists exposed fields, regroup them by what an attacker can do with each (phish with it, take over with it, nothing alone) instead of the vendor's order. On 2026-11-27 1Password's list put names and sign-in times beside SRP parameters; sorted by use, the non-secret fields were the live risk and the only actionable advice was about invitation and recovery messages."
     },
@@ -832,9 +836,13 @@
     {
       "date": "2026-12-09",
       "note": "THE STILL-OPEN-DOOR MOVE. When a fix is announced, read the write-up for anything the authors say is still under review, and give it its own section so the 'recommended version' is not read as the end of the story."
+    },
+    {
+      "date": "2026-12-10",
+      "note": "THE WHOSE-SETTINGS MOVE. When an attack uses a legitimate tool, ask who wrote the tool's configuration. On 2026-12-10 the ClickFix runner set OPENCODE_CONFIG and HOME itself, so OpenCode's ask-before-shell option was irrelevant; the hunt is for agent processes with attacker-supplied config, odd install paths and no human parent."
     }
   ],
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
