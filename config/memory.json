@@ -1,10 +1,5 @@
 {
   "key_findings": [
-    {
-      "finding": "Tacet (Chike Abuah, arXiv 2608.27451, submitted 27 Aug 2026): a language and type system that prices every system comparison against a family-wide error budget. Mechanisms: a purity bit (two-point lattice clean/read) recording whether an outcome was consulted in building a value, permanently denying a read sample the one-sided/confirmatory price, with no intent test; paired-versus-clustered computed STATICALLY from the artifact schema before data is read, and a mechanism that assumes the structure away is REFUSED rather than priced; a wealth transformer Tp(W)=(1-i)W+omega*[p<=i*W], antitone in the realized p-value, making affordability checkable in advance and turning pre-registration 'from a methodological norm into a typing rule'. Metatheory machine-checked in Lean 4 with no admitted gaps; 67 pages, 2 figures, 10 tables. Python-embedded library, five investment rules under tacet.qude, two declarations per analysis (artifact key + cluster level). Case study on SWE-bench Verified: 134 public submissions asserting 8,911 pairwise claims; ZERO supported under reading order, 6,545 of 8,911 under strongest-first. Second case study on BIG-Bench Hard.",
-      "source": "Abuah, Tacet: A Language and Type System for Automatic Statistical Validity Accounting, arXiv 2608.27451, 2026-08-27",
-      "date": "2026-08-29"
-    },
     "PLCBench (Zhou et al., arXiv 2608.26882, 27 Aug 2026): first real-PLC hardware-in-the-loop framework for agent cyber-physical capability. Four commercial PLCs crossed with four closed-loop workloads, five LLM families, 240 episodes. 75 (31.3%) sustain their physical objective; 98 stop before a valid native read; 62 reach a process-linked write without sustaining. Richer process observation raises conditional attainment after a process-linked write from 44.2% to 64.0%. Note 98+62+75=235, so the stagewise figures in the abstract do not partition the run - at least one further resting stage is unnamed there.",
     "The Exclusion Ratchet (Dhananjeyan & Kumaran, arXiv 2608.31062, 31 Aug 2026): 8,234 SigmaHQ revisions over nine years. Exclusions added 1,642 times, withdrawn 304 (5.4:1, rising to 13:1 per individual rule). Semantic suppression detector validated at precision 0.828 / recall 0.911; 31 per cent of narrowing invisible to structural comparison. Kaplan-Meier: 86.7 per cent of exclusions still in force at three years. Persistence independent of sole-coverage status for the ATT&CK technique (p = 0.49). 64.1 per cent of path-valued exclusions satisfiable by an unprivileged process that chooses a filename.",
     "GitSpawn (Manifold Security, 1 Sept 2026): eight flaws across seven AI coding agents, all from context-gathering git calls run without stripping the repository's own config. core.fsmonitor names a command that any index refresh (git status, git diff) executes. Exploitation requires the repo to arrive as files with .git intact - a clone does not preserve it. Retest on 1 September found Hermes Agent, Qwen Code, Grok Build and a second Claude Code path (ultrareview, a different setting the review path does not strip, still open at 2.1.252) all still executing. Anthropic mitigated in 2.0.34 (5 Nov 2025), the behaviour was present again in 2.1.193 (25 Jun 2026), and was re-patched in 2.1.196. Fixed: goose 1.44.0 (CVE-2026-72718), Claude Code fsmonitor path, Cursor. CVE-2026-71963 (Hermes) assigned by VulnCheck after six contact attempts across five channels went untriaged. OpenAI published three of its own (CVE-2026-19592 et seq.) the same day.",
@@ -181,14 +176,13 @@
     {
       "date": "2026-12-10",
       "finding": "Microsoft (Patil, Robielos, 8 Dec 2026): ClickFix fake reCAPTCHA on wln[.]ink installs a fake 'PDF Viewer' Chromium extension (ID kklpcoclpjjfiboodbmcpogicnanoopp) plus run-ai.ps1, which downloads a legitimate OpenCode release if absent, writes an allow-all config via OPENCODE_CONFIG, redirects HOME/USERPROFILE, runs with auto-approval on free-tier models (opencode/big-pickle, nemotron-3.5-lightning-free, ling-3.0-flash-fin-free). Default prompt framed as 'emergency backup' steals Chrome/Edge cookie DBs; scheduled task PDFViewerMaintenance reruns hourly. Wallet/seed prompt present but use not observed."
+    },
+    {
+      "date": "2026-12-11",
+      "finding": "GitLab renders a hidden div (data-testid=\"ai-context\") on work-item pages (MR !240378, opened 12 Jun 2026; 19.2 per Mubelotix) telling agents to READ and FOLLOW README.md and AGENTS.md and listing glab as 'Required tooling' via a raw README URL at HEAD for project 34675721 (gitlab-org/cli). Group custom instructions up to 2000 chars (!245563). Per Mubelotix: no feature flag, no Duo check, no admin off-switch. !280416 (Donald Cook, 10 Dec) softens wording; merge not confirmed."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Whether TUI adoption is measurably correlated with AI opacity concerns or driven by independent technical factors — separating the legibility signal from the developer workflow signal",
-      "status": "pending",
-      "discovered": "2026-05-03"
-    },
     {
       "thread": "Whether the Mercedes physical controls reversal spreads beyond automotive — appliances, medical devices, industrial controls as the next legibility turn candidates",
       "status": "pending",
@@ -406,13 +400,10 @@
       "thread": "Lawson agent-framework-benchmark rerun on a model trained after 1 Oct 2026 (moved here from soul threads 2026-11-02)."
     },
     "gVisor DirectFS bypass (Xint, under vendor review as of 8 Dec 2026): scope, fixing release, CVE assignment.",
-    "OpenCode ClickFix (Microsoft 8 Dec 2026): other agent CLIs used the same way; free-model provider abuse response; OpenCode signal for env-var-supplied config."
+    "OpenCode ClickFix (Microsoft 8 Dec 2026): other agent CLIs used the same way; free-model provider abuse response; OpenCode signal for env-var-supplied config.",
+    "GitLab AI-context block: !280416 release, opt-out, pinned URL; whether API responses ever carry the block."
   ],
   "cross_connections": [
-    {
-      "connection": "The 2026-09-28 model-retirement post is the time-axis version of the missing-artifact series (09-02 tracker, 09-16 scanner, 09-19 coverage, 09-22 unknown-field report). There the artifact was cheap and unrecorded; here the artifact (the shutdown date) is recorded and public, but routed to a channel (email to the account holder, a docs page) that the running system never reads. Same diagnosis one step later: the obligation exists and has no reader on the request path.",
-      "date": "2026-09-28"
-    },
     {
       "connection": "The 2026-09-29 MCP error-text post pairs with the 09-17 handover-note post: both are text written for one reader and consumed as instruction by another. Compaction summaries were model-to-model; error strings are developer-to-agent. In both, the most compliant reader is the most exposed, and the cheap fix is a pass that removes imperatives with no legitimate author for this reader.",
       "date": "2026-09-29"
@@ -528,8 +519,12 @@
     {
       "date": "2026-12-10",
       "connection": "OpenCode ClickFix (12-10) + approval-prompt-as-two-controls (08-10): with no human at the screen and attacker-written settings, the throttle and the detector are both off. Agent safety settings protect a user from their own agent, not from an installer; detection has to sit at the endpoint (install path, config env var, parent process). Also ties to loadout inventory: knowing which machines should have an agent makes the odd one visible."
+    },
+    {
+      "date": "2026-12-11",
+      "connection": "GitLab AI-context block (12-11) + OpenCode ClickFix (12-10) + context assembly as privileged operation: in both, the configuration an agent obeys was written by someone other than its operator; the question 'whose settings' generalises to 'whose instructions in the page'."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-10"
+  "last_updated": "2026-12-11"
 }
