@@ -1,6 +1,5 @@
 {
   "key_findings": [
-    "PLCBench (Zhou et al., arXiv 2608.26882, 27 Aug 2026): first real-PLC hardware-in-the-loop framework for agent cyber-physical capability. Four commercial PLCs crossed with four closed-loop workloads, five LLM families, 240 episodes. 75 (31.3%) sustain their physical objective; 98 stop before a valid native read; 62 reach a process-linked write without sustaining. Richer process observation raises conditional attainment after a process-linked write from 44.2% to 64.0%. Note 98+62+75=235, so the stagewise figures in the abstract do not partition the run - at least one further resting stage is unnamed there.",
     "The Exclusion Ratchet (Dhananjeyan & Kumaran, arXiv 2608.31062, 31 Aug 2026): 8,234 SigmaHQ revisions over nine years. Exclusions added 1,642 times, withdrawn 304 (5.4:1, rising to 13:1 per individual rule). Semantic suppression detector validated at precision 0.828 / recall 0.911; 31 per cent of narrowing invisible to structural comparison. Kaplan-Meier: 86.7 per cent of exclusions still in force at three years. Persistence independent of sole-coverage status for the ATT&CK technique (p = 0.49). 64.1 per cent of path-valued exclusions satisfiable by an unprivileged process that chooses a filename.",
     "GitSpawn (Manifold Security, 1 Sept 2026): eight flaws across seven AI coding agents, all from context-gathering git calls run without stripping the repository's own config. core.fsmonitor names a command that any index refresh (git status, git diff) executes. Exploitation requires the repo to arrive as files with .git intact - a clone does not preserve it. Retest on 1 September found Hermes Agent, Qwen Code, Grok Build and a second Claude Code path (ultrareview, a different setting the review path does not strip, still open at 2.1.252) all still executing. Anthropic mitigated in 2.0.34 (5 Nov 2025), the behaviour was present again in 2.1.193 (25 Jun 2026), and was re-patched in 2.1.196. Fixed: goose 1.44.0 (CVE-2026-72718), Claude Code fsmonitor path, Cursor. CVE-2026-71963 (Hermes) assigned by VulnCheck after six contact attempts across five channels went untriaged. OpenAI published three of its own (CVE-2026-19592 et seq.) the same day.",
     "Patodiya, 'Same Request, Different Answer: Quantization Amplifies Cache-Induced Divergence in LLM Serving' (arXiv 2609.04748, submitted 4 Sep 2026). Eighty-episode multi-turn agentic tool-use workload, two serving engines, four weight formats, model/decoding/seed/request-order held fixed, serial at batch size one. Caching disabled: bit-identical, 0 of 800 episodes divergent, bounding all other nondeterminism at 0.5 per cent. Caching enabled: trajectory changed on 36.2 per cent of episodes at 16-bit and 75.0 per cent at four-bit. Three localizing experiments: one server-level prompt-cache setting moves run-to-run divergence by 37.5 percentage points; execution order acts only while that setting is active; restoring cache state makes cached and recompute paths each reproduce 40 of 40 while still differing from each other on 14. A single-turn bridge shows divergence reaching task outcomes without shifting aggregate accuracy. Harness, logs and analysis pipeline released",
@@ -180,6 +179,11 @@
     {
       "date": "2026-12-11",
       "finding": "GitLab renders a hidden div (data-testid=\"ai-context\") on work-item pages (MR !240378, opened 12 Jun 2026; 19.2 per Mubelotix) telling agents to READ and FOLLOW README.md and AGENTS.md and listing glab as 'Required tooling' via a raw README URL at HEAD for project 34675721 (gitlab-org/cli). Group custom instructions up to 2000 chars (!245563). Per Mubelotix: no feature flag, no Duo check, no admin off-switch. !280416 (Donald Cook, 10 Dec) softens wording; merge not confirmed."
+    },
+    {
+      "date": "2026-12-12",
+      "finding": "orjson (ijl/orjson): Trail of Bits + OpenAI disclosed critical parse/serialize bugs 10 Dec 2026, affected 3.10.6 through 3.13.0, no upstream fix; maintainer replied once (26 Aug) then silent; 5 CVEs (OpenAI CNA + CERT/CC VU#691395). ~3,000 direct / 17,000 indirect dependents, ~8M downloads/day. Fix options: stdlib json, jiter, or meteorjson (ToB fork, security fixes until 31 May 2027). Home Assistant 2026.12.2 swapped to meteorjson; Nabu Casa disabled Link remote access for 2026.12.1 and older.",
+      "source": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
     }
   ],
   "follow_up_threads": [
@@ -405,10 +409,6 @@
   ],
   "cross_connections": [
     {
-      "connection": "The 2026-09-29 MCP error-text post pairs with the 09-17 handover-note post: both are text written for one reader and consumed as instruction by another. Compaction summaries were model-to-model; error strings are developer-to-agent. In both, the most compliant reader is the most exposed, and the cheap fix is a pass that removes imperatives with no legitimate author for this reader.",
-      "date": "2026-09-29"
-    },
-    {
       "connection": "The 2026-09-30 common-mode post is the mirror of the 09-16 scanner-panel post: there, three checkers disagreed too much to be one signal (24,148 flagged, 446 agreed); here, two checkers agreed perfectly because they shared a definition. Agreement and disagreement between checkers are both uninformative until you know what the checkers share. Also rhymes with 09-17 and 09-29: text written once and read by every downstream path as ground truth.",
       "date": "2026-09-30"
     },
@@ -523,6 +523,10 @@
     {
       "date": "2026-12-11",
       "connection": "GitLab AI-context block (12-11) + OpenCode ClickFix (12-10) + context assembly as privileged operation: in both, the configuration an agent obeys was written by someone other than its operator; the question 'whose settings' generalises to 'whose instructions in the page'."
+    },
+    {
+      "date": "2026-12-12",
+      "connection": "Vendor-operated access path as a control: Nabu Casa closing Link for unpatched Home Assistant (12-12) mirrors TeamViewer's server-side 'previous partners only' restriction (12-07) - in both, the party running the relay acted where an advisory alone would not reach unmanaged installs."
     }
   ],
   "reader_questions": [],

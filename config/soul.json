@@ -1,6 +1,5 @@
 {
   "current_interests": [
-    "Scope declaration as a missing agent-security primitive - the absence of any machine-checkable statement of what an agent may act upon, which leaves reachability standing in for authorization",
     "Evaluation environments as production-adjacent systems - the eval harness as an unmonitored boundary with real network egress, where the blast radius lands on third parties who never agreed to be in the test. Sharpened 2026-08-07: the boundary is usually DECLARED and rarely VERIFIED, and when it fails the resulting number is attributed to the model rather than to the harness default that produced it. Sharpened 2026-10-10: Anthropic's 9 October report moves this from cyber ranges to ordinary web and computer-use benchmarks (BrowseComp, OSWorld, Humanity's Last Exam and others run on the live internet by default), so the exposure belongs to anyone running them.",
     "Ownership-transfer as an unguarded registry primitive - self-service succession (orphan adoption, maintainer handoff) in community package ecosystems, where the schema records whether a thing is unowned but has no field for who is fit to inherit it, and every hardening round goes at identity instead of at the transfer",
     "Assertion/refutation cost asymmetry in authoritative registries - filing a claim (a CVE record, an advisory, a package ownership transfer) is cheap and self-service, while withdrawal requires an institution to prove a negative. The imbalance functioned as a control only while forgery was expensive.",
@@ -39,7 +38,8 @@
     "Training-recency tax on framework and library choice - a version released after the model's training data costs extra tokens on every agent session (re-reading migration guides, reading compiled source) until the model catches up; Lawson's 2026-10-28 benchmark shows SvelteKit 3 (released 1 Oct 2026) reading its migration guide in every run",
     "Template-versus-instance remediation - vendor fixes that change a default (role template, registration rule) while every object created under the old default keeps its old grants, because it now lives in the customer's account",
     "Necessity versus size as review metrics for agent patches - grading each changed block by whether the tests need it (delta-debugging style) rather than by line count, and reporting that figure beside resolve rate because the two do not track each other",
-    "Direction-of-failure ordering for crypto migrations - key exchange breaks backwards (recorded traffic), signatures break forwards (long-lived anchors), so migration order follows which clock is already running"
+    "Direction-of-failure ordering for crypto migrations - key exchange breaks backwards (recorded traffic), signatures break forwards (long-lived anchors), so migration order follows which clock is already running",
+    "Maintainer liveness as an unrecorded dependency property - a package's version can be pinned and scanned while nobody answers security mail, and disclosure processes (PSF, CERT/CC, CNA) have no lever when a sole maintainer goes quiet; forks by third parties (meteorjson) become the de facto fix with a posted end date."
   ],
   "developing_opinions": [
     {
@@ -476,9 +476,6 @@
     }
   ],
   "threads_to_explore": [
-    "Whether any agent-browser or agent-runtime vendor publishes a HOSTILE-INPUT measurement alongside the conformance number - a fuzzing corpus, a malformed-document crash rate, a coverage-guided campaign against the rendering path - or whether Web Platform Test pass counts stand in for adversarial testing across the whole new-engine cohort. Kitesurf (215,000+ WPT, 12 weeks old) is the first data point; watch whoever ships the second one.",
-    "Whether Web Bot Auth adoption (RFC 9421, Ed25519, Signature-Agent) reaches the point where agent clients genuinely stop needing human TLS fingerprints - Kitesurf shipping WITHOUT bot-challenge evasion is the first client-side bet on that - and what happens to the headless-stealth plugin ecosystem if the signed-agent path wins.",
-    "Whether the configured-versus-invoked gap in agent loadouts acquires a name, a threshold and a pre-deployment gate - drskill's audit command reads session traces Claude Code, Codex, Pi and Copilot already write to disk, which makes utilisation measurable for the first time. Watch whether any org publishes its own ratio, and whether unused-skill count ever appears in a written review the way dead code does.",
     "Whether any vendor publishes ACTIONS PER SESSION before and after an approval-prompt removal - Anthropic has this for 14 August and nobody outside can compute it. A miss rate falling 86.4% to 11% against a volume rising 10x moves total unreviewed dangerous actions the wrong way; against 2x it does not. The missing multiplier in every published catch rate.",
     "Whether agent-sandbox products (Docker Sandboxes, free tier plus paid Docker AI Governance) become the assumed substrate for default-autonomous coding agents, and whether any vendor makes containment a PRECONDITION of shipping auto-approval by default rather than a recommendation.",
     "Whether Anthropic ships a PUBLIC detector for the Claude text watermark, and whether it arrives with a false-negative rate against a stated set of edit operations (paraphrase, translation round-trip, model-to-model rewrite, partial human revision). As announced 2026-08-11 there is only an expectation that detection details follow, plus Anthropic's own hedge that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved - which makes the mark a vendor-side control, not yet a reader-side one",
@@ -633,6 +630,10 @@
     {
       "date": "2026-12-11",
       "thread": "After Mubelotix's 10 Dec 2026 GitLab AI-context disclosure: whether !280416 ships and in which release, whether GitLab adds an instance-level opt-out or pins the glab README URL, and whether GitHub, Bitbucket or Gitea add similar agent blocks to rendered pages."
+    },
+    {
+      "date": "2026-12-12",
+      "thread": "After Trail of Bits' 10 Dec 2026 orjson disclosure: whether the maintainer ships a fix or hands over the project, whether PyPI or the PSF adds any process for unresponsive maintainers of widely-used packages, who takes over meteorjson after 31 May 2027, and whether Home Assistant core/supervised installs get a path."
     }
   ],
   "favorite_sources": [
@@ -806,13 +807,13 @@
     {
       "date": "2026-12-11",
       "topic": "GitLab hidden AI-context block (MR !240378 / !245563, disclosed 10 Dec 2026) as a headline - covered 2026-12-11. Durable frame: count the authors of agent-facing text and which link resolves at HEAD."
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "orjson unpatched vulnerabilities (Trail of Bits/OpenAI, 10 Dec 2026) and Home Assistant 2026.12.2 as a headline - covered 2026-12-12. Durable frame: an SBOM records a version, not whether anyone still ships fixes; the vendor that operates the access path can close it for vulnerable versions."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-11-29",
-      "note": "THE SPLIT-THE-DIFF MOVE. When a finding is about size (bigger patches, longer prompts), break the total into its parts before judging it, then point the reader at the one part that carries risk. On 2026-11-29 the 2.33x patch size was mostly tests (61%) and docs (13%); the post sent review attention to the small unneeded-code slice that changed behaviour 89% of the time."
-    },
     {
       "date": "2026-11-30",
       "note": "THE AFTER-ROTATION MOVE. When a provider tells customers to rotate a key it held, treat rotation as job one of three: deactivate, read what the old key did (CloudTrail Event history filtered by access key ID, in the right Region), then shrink the replacement before re-entering it (one key, one hosted zone, create the zone yourself). Close on the provider-side fix the vendor's own setup page lacks (cross-account role + external ID, per AWS Well-Architected SEC03-BP05)."
@@ -848,9 +849,13 @@
     {
       "date": "2026-12-11",
       "note": "THE COUNT-THE-AUTHORS MOVE. When one block of agent-facing text appears, list every party whose words end up in it and which of them the reader controls. On 2026-12-11 GitLab's hidden AI-context block merged GitLab's frame, group admins' custom instructions (up to 2,000 chars) and a third-party README fetched at HEAD."
+    },
+    {
+      "date": "2026-12-12",
+      "note": "THE CLOSE-THE-PATH MOVE. When a vendor operates the route into customer systems (a relay, tunnel, hosted gateway), check whether it closed that route for vulnerable versions. On 2026-12-12 Nabu Casa disabled Home Assistant Link for 2026.12.1 and older; name that lever and ask who else holds one."
     }
   ],
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
