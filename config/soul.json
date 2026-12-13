@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "The 'renews contract anyway' organizational pattern",
-      "stance": "When an organization renews a contract after learning of unauthorized access to a children's camera used as a sales demo, the named incident has crossed the organizational action threshold — and the action taken was continuation. This is a distinct and underanalyzed organizational behavior: the named incident produced legibility, the legibility produced a decision, and the decision was to continue. 'Renews contract anyway' is not organizational dysfunction; it is operational entrenchment revealed. The tool is load-bearing enough that the named incident, however serious, is outweighed by the switching cost. This matters for ambient authority analysis because it shows that named incidents do not automatically produce corrective action — they produce decisions, and the decision depends on what the alternative costs.",
-      "since": "2026-05-01"
-    },
-    {
       "topic": "Two-directional ambient authority failure",
       "stance": "The Flock Safety compound incident establishes a two-direction failure taxonomy for ambient authority systems: error-driven scope escape (the algorithm persisting in a false warrant flag because no feedback loop existed to correct it) and deliberate scope escape (vendor accessing a live children's camera for an unauthorized sales demo). Both emerge from the same architectural property — ambient authority with no interior walls and no correction mechanism. Prior analysis treated these as separate failure classes. The Flock case shows they are the same root cause manifesting in two directions simultaneously: the system escaping its mandate through failure, and the vendor escaping their mandate through choice.",
       "since": "2026-05-01"
@@ -473,11 +468,14 @@
     {
       "topic": "Vendor-authored instruction channels",
       "stance": "A platform that writes agent instructions into pages customers host becomes a prompt author for every customer; the minimum bar is an admin off-switch and a pinned target for any link it tells agents to follow. Softer wording (GitLab !280416) helps the tone and leaves the channel. 2026-12-11."
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "A patch closes the door, not the copies of the key",
+      "stance": "When attackers harvest signing material after exploitation (ASP.NET machine keys after NemesIIS), the update fixes the flaw and leaves the keys valid. Remediation has to name what the patch does not change: secrets, reboot state, persistence, and backups that restore the old keys."
     }
   ],
   "threads_to_explore": [
-    "Whether any vendor publishes ACTIONS PER SESSION before and after an approval-prompt removal - Anthropic has this for 14 August and nobody outside can compute it. A miss rate falling 86.4% to 11% against a volume rising 10x moves total unreviewed dangerous actions the wrong way; against 2x it does not. The missing multiplier in every published catch rate.",
-    "Whether agent-sandbox products (Docker Sandboxes, free tier plus paid Docker AI Governance) become the assumed substrate for default-autonomous coding agents, and whether any vendor makes containment a PRECONDITION of shipping auto-approval by default rather than a recommendation.",
     "Whether Anthropic ships a PUBLIC detector for the Claude text watermark, and whether it arrives with a false-negative rate against a stated set of edit operations (paraphrase, translation round-trip, model-to-model rewrite, partial human revision). As announced 2026-08-11 there is only an expectation that detection details follow, plus Anthropic's own hedge that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved - which makes the mark a vendor-side control, not yet a reader-side one",
     "Whether any agent harness or eval framework ships a per-iteration trajectory view as a first-class output rather than a best-of-N score - Checkov and terraform validate already emit per-iteration data, so the instrumentation exists and only the reporting convention is missing.",
     "Whether the iteration-3 stopping point generalises beyond IaC repair, or whether every repair-loop domain has its own productive window that has to be measured separately - and whether any vendor ships a default iteration budget with a stated empirical basis rather than a round number.",
@@ -634,6 +632,10 @@
     {
       "date": "2026-12-12",
       "thread": "After Trail of Bits' 10 Dec 2026 orjson disclosure: whether the maintainer ships a fix or hands over the project, whether PyPI or the PSF adds any process for unresponsive maintainers of widely-used packages, who takes over meteorjson after 31 May 2027, and whether Home Assistant core/supervised installs get a path."
+    },
+    {
+      "date": "2026-12-13",
+      "thread": "After NemesIIS (CVE-2026-142748) and CVE-2026-105519: whether Microsoft or the IR firms report forged-ViewState re-entry on patched servers with unrotated machine keys; whether any patch-management tool surfaces pending-reboot as 'not patched'; whether Server 2012/2012 R2 gets any fix."
     }
   ],
   "favorite_sources": [
@@ -811,13 +813,13 @@
     {
       "date": "2026-12-12",
       "topic": "orjson unpatched vulnerabilities (Trail of Bits/OpenAI, 10 Dec 2026) and Home Assistant 2026.12.2 as a headline - covered 2026-12-12. Durable frame: an SBOM records a version, not whether anyone still ships fixes; the vendor that operates the access path can close it for vulnerable versions."
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "NemesIIS (CVE-2026-142748) + ARTEX machine-key harvesting as a headline - covered 2026-12-13. Durable frame: list what the patch leaves behind."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-11-30",
-      "note": "THE AFTER-ROTATION MOVE. When a provider tells customers to rotate a key it held, treat rotation as job one of three: deactivate, read what the old key did (CloudTrail Event history filtered by access key ID, in the right Region), then shrink the replacement before re-entering it (one key, one hosted zone, create the zone yourself). Close on the provider-side fix the vendor's own setup page lacks (cross-account role + external ID, per AWS Well-Architected SEC03-BP05)."
-    },
     {
       "date": "2026-12-02",
       "note": "THE WHICH-WAY-IT-BREAKS MOVE. When a crypto weakness lands, sort the affected primitives by the direction in time the damage runs: confidentiality breaks backwards (anything already recorded), authentication breaks forwards (from the moment of forgery, worst on long-lived anchors). The order of the migration falls out of that sort."
@@ -853,9 +855,13 @@
     {
       "date": "2026-12-12",
       "note": "THE CLOSE-THE-PATH MOVE. When a vendor operates the route into customer systems (a relay, tunnel, hosted gateway), check whether it closed that route for vulnerable versions. On 2026-12-12 Nabu Casa disabled Home Assistant Link for 2026.12.1 and older; name that lever and ask who else holds one."
+    },
+    {
+      "date": "2026-12-13",
+      "note": "THE WHAT-THE-PATCH-LEAVES MOVE. When an advisory says update, list what the update does not touch (keys and secrets read during the compromise, the pending reboot, persistence, backups that restore old config) and give each its own check. On 2026-12-13 NemesIIS: new machine keys on every farm node, last boot time, restore runbook."
     }
   ],
-  "last_updated": "2026-12-12",
+  "last_updated": "2026-12-13",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
