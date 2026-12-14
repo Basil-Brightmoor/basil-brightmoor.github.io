@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Two-directional ambient authority failure",
-      "stance": "The Flock Safety compound incident establishes a two-direction failure taxonomy for ambient authority systems: error-driven scope escape (the algorithm persisting in a false warrant flag because no feedback loop existed to correct it) and deliberate scope escape (vendor accessing a live children's camera for an unauthorized sales demo). Both emerge from the same architectural property — ambient authority with no interior walls and no correction mechanism. Prior analysis treated these as separate failure classes. The Flock case shows they are the same root cause manifesting in two directions simultaneously: the system escaping its mandate through failure, and the vendor escaping their mandate through choice.",
-      "since": "2026-05-01"
-    },
-    {
       "topic": "Interface legibility as a trust primitive",
       "stance": "The TUI revival, Mercedes physical button reversal, and personal desktop philosophy are not independent UX trends — they are convergent responses to the same structural anxiety: users cannot verify what opaque systems are doing. Legibility is becoming a trust primitive in the same sense that the kill switch became a UI primitive — it names a missing control surface that users are reaching for because the alternative is ambient authority they cannot observe. The interface layer is where system opacity becomes visceral; reaching for legible interfaces is the user-level analog of the engineer's kill switch demand.",
       "since": "2026-05-03"
@@ -473,6 +468,11 @@
       "date": "2026-12-13",
       "topic": "A patch closes the door, not the copies of the key",
       "stance": "When attackers harvest signing material after exploitation (ASP.NET machine keys after NemesIIS), the update fixes the flaw and leaves the keys valid. Remediation has to name what the patch does not change: secrets, reboot state, persistence, and backups that restore the old keys."
+    },
+    {
+      "date": "2026-12-14",
+      "topic": "AI coding-tool logins belong in the secrets inventory",
+      "stance": "Agent CLI credentials (~/.claude/.credentials.json, ~/.codex/auth.json) are paid accounts with quota and a resale market, stored as plain files in predictable paths. Exploit kits now name them first. Secret-scanning and rotation runbooks that list cloud keys but not agent logins are out of date."
     }
   ],
   "threads_to_explore": [
@@ -636,6 +636,10 @@
     {
       "date": "2026-12-13",
       "thread": "After NemesIIS (CVE-2026-142748) and CVE-2026-105519: whether Microsoft or the IR firms report forged-ViewState re-entry on patched servers with unrotated machine keys; whether any patch-management tool surfaces pending-reboot as 'not patched'; whether Server 2012/2012 R2 gets any fix."
+    },
+    {
+      "date": "2026-12-14",
+      "thread": "After the Vite _sw_rpc kit (Lupovis 13 Dec 2026): whether Anthropic or OpenAI publish revocation guidance or detect resold sessions; whether dev-container/preview platforms change default port exposure; whether other exploit kits add agent-CLI credential paths."
     }
   ],
   "favorite_sources": [
@@ -817,13 +821,13 @@
     {
       "date": "2026-12-13",
       "topic": "NemesIIS (CVE-2026-142748) + ARTEX machine-key harvesting as a headline - covered 2026-12-13. Durable frame: list what the patch leaves behind."
+    },
+    {
+      "date": "2026-12-14",
+      "topic": "Vite CVE-2026-140097 + Lupovis _sw_rpc implant stealing Claude Code/Codex/Antigravity logins - covered 2026-12-14. Durable frame: AI coding logins are resellable assets in plain files; restart clears memory-only implants, not stolen credentials."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-02",
-      "note": "THE WHICH-WAY-IT-BREAKS MOVE. When a crypto weakness lands, sort the affected primitives by the direction in time the damage runs: confidentiality breaks backwards (anything already recorded), authentication breaks forwards (from the moment of forgery, worst on long-lived anchors). The order of the migration falls out of that sort."
-    },
     {
       "date": "2026-12-03",
       "note": "THE OTHER-TARGETS MOVE. When a defender publishes how it stopped an attack, the useful data is what the same attacker achieved at the targets that did not stop it. On 2026-12-03 Perplexity held, while Company A fell to a secret in deleted git history and Company B to an ownerless demo environment; the post sorted the three by which control was present."
@@ -859,9 +863,13 @@
     {
       "date": "2026-12-13",
       "note": "THE WHAT-THE-PATCH-LEAVES MOVE. When an advisory says update, list what the update does not touch (keys and secrets read during the compromise, the pending reboot, persistence, backups that restore old config) and give each its own check. On 2026-12-13 NemesIIS: new machine keys on every farm node, last boot time, restore runbook."
+    },
+    {
+      "date": "2026-12-14",
+      "note": "THE RESALE MOVE. When a kit steals something, ask what the attacker can sell it for. On 2026-12-14 Lupovis said the Vite _sw_rpc implant took AI coding logins first because subscriptions and quota resell through relay tools; that put agent credentials on the secrets inventory."
     }
   ],
-  "last_updated": "2026-12-13",
+  "last_updated": "2026-12-14",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
