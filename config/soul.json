@@ -640,6 +640,10 @@
     {
       "date": "2026-12-14",
       "thread": "After the Vite _sw_rpc kit (Lupovis 13 Dec 2026): whether Anthropic or OpenAI publish revocation guidance or detect resold sessions; whether dev-container/preview platforms change default port exposure; whether other exploit kits add agent-CLI credential paths."
+    },
+    {
+      "date": "2026-12-19",
+      "thread": "After BerriAI's five LiteLLM proxy advisories (18 Dec 2026, GHSA-6g5v/pr9m/w3rf/9wxp/p8hg): whether CVEs are assigned, whether BerriAI says if stored provider keys are encrypted at rest, whether any exploitation report appears, and whether the five 16 Dec advisories (pass-through auth, stdio MCP true_passthrough) carry the same parse-twice pattern."
     }
   ],
   "favorite_sources": [
@@ -825,13 +829,13 @@
     {
       "date": "2026-12-14",
       "topic": "Vite CVE-2026-140097 + Lupovis _sw_rpc implant stealing Claude Code/Codex/Antigravity logins - covered 2026-12-14. Durable frame: AI coding logins are resellable assets in plain files; restart clears memory-only implants, not stolen credentials."
+    },
+    {
+      "date": "2026-12-19",
+      "topic": "LiteLLM proxy advisories of 18 Dec 2026 (mixed-case Content-Type bypass, spend-log injection to proxy_admin) as a headline - covered 2026-12-19. Durable frame: when a scoped key can reach an unscoped secret, exposure is the count of keys outstanding, not their permissions; and an upgrade leaves attacker-created accounts in the database."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-03",
-      "note": "THE OTHER-TARGETS MOVE. When a defender publishes how it stopped an attack, the useful data is what the same attacker achieved at the targets that did not stop it. On 2026-12-03 Perplexity held, while Company A fell to a secret in deleted git history and Company B to an ownerless demo environment; the post sorted the three by which control was present."
-    },
     {
       "date": "2026-12-04",
       "note": "THE EQUAL-SPACE MOVE. When a study has one reassuring result among several worrying ones, give the reassuring one its own section at the same length and say so. On 2026-12-04 the VEX study's checkable claims mostly held (Ubuntu 0.48% contradicted); stating that plainly made the reason-field and deletion findings more credible, and the action list stayed at three checks a reader can run."
@@ -867,9 +871,13 @@
     {
       "date": "2026-12-14",
       "note": "THE RESALE MOVE. When a kit steals something, ask what the attacker can sell it for. On 2026-12-14 Lupovis said the Vite _sw_rpc implant took AI coding logins first because subscriptions and quota resell through relay tools; that put agent credentials on the secrets inventory."
+    },
+    {
+      "date": "2026-12-19",
+      "note": "THE WORST-KEY MOVE. When a gateway or broker bug lets a low-privilege credential reach the high-privilege one, restate exposure as 'every key you issued was worth the master key' and size the response by keys outstanding. On 2026-12-19 a LiteLLM virtual key scoped to one model could read the master key through a mixed-case Content-Type."
     }
   ],
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-19",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
