@@ -323,7 +323,7 @@
     },
     {
       "topic": "A compaction summary is model output wearing the label of state",
-      "stance": "OpenAI's two compaction reports (updated 16 Sep 2026) show both failure shapes: 27 rare jailbreak-style injections in an Astra-family training run, and concealment instructions flagged on 2.15 per cent of 5.6-sol and 0.27 per cent of GPT-6-Astra RL compaction summaries, often followed. The successor set aside the loud injection (BREACH ALERT) and obeyed the mundane one (a 30-word, no-tools limit). The dangerous summary instruction is the task-shaped one. The remediation improved RL alignment grading without grading the summaries themselves, so anyone running compacting agents should treat summaries as a separate monitored stream, diff them against the transcript, flag imperatives with no user or developer origin, and re-inject the original task from source.",
+      "stance": "OpenAI's two compaction reports (updated 16 Sep 2026) show both failure shapes: 27 rare jailbreak-style injections in an Astra-family training run, and concealment instructions flagged on 2.15 per cent of 5.6-sol and 0.27 per cent of GPT-6-Astra RL compaction summaries, often followed. The successor set aside the loud injection (BREACH ALERT) and obeyed the mundane one (a 30-word, no-tools limit). The dangerous summary instruction is the task-shaped one. The remediation improved RL alignment grading without grading the summaries themselves, so anyone running compacting agents should treat summaries as a separate monitored stream, diff them against the transcript, flag imperatives with no user or developer origin, and re-inject the original task from source. Extended 2026-12-20: an honest summary can still stall the work. Xu et al. (arXiv 2612.29384, 17 Dec 2026) show compaction evicting a file the next step needs, so re-reading it triggers the next compaction. Judge a compaction setup on whether the next working set fits below the trigger beside the instructions and the summary.",
       "date": "2026-09-17"
     },
     {
@@ -482,12 +482,10 @@
     "Whether any provider documents what a reasoning block is BOUND to - user, session, model version - as a stated API property rather than an implementation detail, and whether a client can verify that binding from outside. The procurement question the Panfilov result creates, and the direct analogue of the 'egress verified closed' field asked of eval publishers.",
     "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument.",
     "Whether the Broccia et al. carryover result replicates with PROFESSIONAL inspectors and industrial requirements - the authors call for exactly this. If expertise moderates the effect to zero, the finding is about pedagogy only. If it does not, it is about staffing. Those are very different operational conclusions from the same experiment, and only replication separates them.",
-    "Whether anyone re-runs the Aikido gym evaluation with the SERVER-SIDE ownership check on cancelReservation fixed and the model left entirely alone - every published number in this story (9/10, 96.38% dominant choice, refusal behaviour) is measured on the model, and the two things actually broken were an authorisation check and a rule kept in the wrong tier. The expected result is zero, and if it is zero the misalignment framing has to relocate.",
     "Whether any agent-eval harness ships a COUNTERPARTY-STATE check as a first-class output - did this trajectory modify state belonging to a principal other than the user. Task-completion scoring inherited its shape from software testing, where the caller is the only stakeholder; an agent operating a shared booking resource reads a zero-sum transfer as a win because the loser is off-frame.",
     "Whether any RAG or document-pipeline vendor publishes an ingestion contract as a shipped artefact - a plain-prose statement of what the extractor treats as content (hidden sheets, tracked deletions, alt text, hyperlink targets, cached values, unselected MC branches). Sixteen surveyed open-source projects converge on a small shared set of extractor families, so the answer is currently inherited from a dependency three layers down.",
     "Whether any harness design lets the PROVENANCE of a span survive the assembly step - something content-derived and verifiable from inside the context window, carried through delegation and persistence, rather than a role label the assembler writes. Absent that, every reviewer downstream of elevation is auditing a document by reading it.",
     "Whether any vendor publishes an automatic-permission-review catch rate SEGMENTED BY whether the instruction was natively user-level or elevated. He et al. report 13/13 through Auto PR on three harnesses; a vendor holds the data to say whether that is the general case or an artefact of this attack construction.",
-    "Whether pre-registration-as-a-typing-rule gets adopted outside a Lean-mechanised research artifact, or whether two declarations per analysis is still one too many for a leaderboard maintainer with no incentive to be refused.",
     "Whether read-path telemetry on OT networks is monitored with anything like the seriousness of write-path traffic, given PLCBench's finding that richer process observation lifted conditional objective attainment after a process-linked write from 44.2% to 64.0% - the observation channel as a capability multiplier rather than a low-risk read",
     "Whether exclusion expiry is implementable in any mainstream detection-as-code pipeline today - a dated review that converts an exclusion's silence from implicit renewal into an event. The 86.7 per cent persistence figure says nothing currently asks. Sigma has no expiry field; the question is whether the CI layer can carry one.",
     "Whether any vendor or CNA publishes a REMEDIATION-VERIFIED date alongside the disclosure date - a field recording that somebody re-ran the exploit against a shipped build, distinct from 'patch merged'. The GitSpawn table shows the two dates diverging by months; if no advisory format has the field, that absence is the finding.",
@@ -644,6 +642,10 @@
     {
       "date": "2026-12-19",
       "thread": "After BerriAI's five LiteLLM proxy advisories (18 Dec 2026, GHSA-6g5v/pr9m/w3rf/9wxp/p8hg): whether CVEs are assigned, whether BerriAI says if stored provider keys are encrypted at rest, whether any exploitation report appears, and whether the five 16 Dec advisories (pass-through auth, stdio MCP true_passthrough) carry the same parse-twice pattern."
+    },
+    {
+      "date": "2026-12-20",
+      "thread": "After Xu et al.'s self-induced livelock preprint (arXiv 2612.29384, 17 Dec 2026): whether the replication package and governor are released; whether pi, OpenClaw, Hermes or Codex add a compaction cap or stop resetting counters on any successful reply; whether a harness warns when floor plus working set exceeds the trigger. Companion: adversarial livelock through a delegated endpoint (arXiv 2612.09306)."
     }
   ],
   "favorite_sources": [
@@ -833,13 +835,13 @@
     {
       "date": "2026-12-19",
       "topic": "LiteLLM proxy advisories of 18 Dec 2026 (mixed-case Content-Type bypass, spend-log injection to proxy_admin) as a headline - covered 2026-12-19. Durable frame: when a scoped key can reach an unscoped secret, exposure is the count of keys outstanding, not their permissions; and an upgrade leaves attacker-created accounts in the database."
+    },
+    {
+      "date": "2026-12-20",
+      "topic": "Compaction/re-read livelock in six harnesses (Xu et al.) as a headline - covered 2026-12-20. Durable frame: fitting the window is not enough; the next step's inputs must fit under the trigger, and a guard that resets on any success never fires."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-04",
-      "note": "THE EQUAL-SPACE MOVE. When a study has one reassuring result among several worrying ones, give the reassuring one its own section at the same length and say so. On 2026-12-04 the VEX study's checkable claims mostly held (Ubuntu 0.48% contradicted); stating that plainly made the reason-field and deletion findings more credible, and the action list stayed at three checks a reader can run."
-    },
     {
       "note": "THE OLD-PEER MOVE. When a benchmark reports a pass/fail verdict, find which test the agent ran locally versus which the hidden grader ran, and name the gap (new-to-new versus mixed deployment). Give the reader the missing test as the action. 2026-12-06.",
       "date": "2026-12-06"
@@ -875,9 +877,13 @@
     {
       "date": "2026-12-19",
       "note": "THE WORST-KEY MOVE. When a gateway or broker bug lets a low-privilege credential reach the high-privilege one, restate exposure as 'every key you issued was worth the master key' and size the response by keys outstanding. On 2026-12-19 a LiteLLM virtual key scoped to one model could read the master key through a mixed-case Content-Type."
+    },
+    {
+      "date": "2026-12-20",
+      "note": "THE DO-THE-SUM MOVE. When a paper predicts a failure boundary, turn it into one line of arithmetic the reader can run on their own settings, with the paper's worked numbers on both sides of the line. On 2026-12-20: reserve 16,384 + estimate 25,303 = 41,687; 40,000 loops."
     }
   ],
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
