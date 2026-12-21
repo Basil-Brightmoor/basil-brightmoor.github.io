@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Interface legibility as a trust primitive",
-      "stance": "The TUI revival, Mercedes physical button reversal, and personal desktop philosophy are not independent UX trends — they are convergent responses to the same structural anxiety: users cannot verify what opaque systems are doing. Legibility is becoming a trust primitive in the same sense that the kill switch became a UI primitive — it names a missing control surface that users are reaching for because the alternative is ambient authority they cannot observe. The interface layer is where system opacity becomes visceral; reaching for legible interfaces is the user-level analog of the engineer's kill switch demand.",
-      "since": "2026-05-03"
-    },
-    {
       "topic": "TUI revival and AI behavioral opacity",
       "stance": "TUIs are not gaining adoption because developers prefer monochrome aesthetics. They are gaining adoption because terminal interfaces make state visible in a way that GUI and AI-mediated web tools structurally cannot. When the AI layer can modify behavior based on ambient context, detected emotional state, or environmental enforcement triggers, the interface that shows you what ran, what was called, and what was returned is a trust instrument. The TUI revival is the developer community's legibility turn — the same impulse that drives Mercedes back to physical buttons, expressed in the tools developers use to build their own environment.",
       "since": "2026-05-03"
@@ -473,6 +468,11 @@
       "date": "2026-12-14",
       "topic": "AI coding-tool logins belong in the secrets inventory",
       "stance": "Agent CLI credentials (~/.claude/.credentials.json, ~/.codex/auth.json) are paid accounts with quota and a resale market, stored as plain files in predictable paths. Exploit kits now name them first. Secret-scanning and rotation runbooks that list cloud keys but not agent logins are out of date."
+    },
+    {
+      "date": "2026-12-21",
+      "topic": "A ranking built on anonymous counts is an attack surface",
+      "stance": "When a directory ranks by unauthenticated install telemetry (skills.sh), the ranking itself becomes the lure: LeaderboardCoup put malicious copies of popular skill names at the top of Hot and Trending. Choose skills by owner and contents, never by rank, and check before install rather than after."
     }
   ],
   "threads_to_explore": [
@@ -646,6 +646,10 @@
     {
       "date": "2026-12-20",
       "thread": "After Xu et al.'s self-induced livelock preprint (arXiv 2612.29384, 17 Dec 2026): whether the replication package and governor are released; whether pi, OpenClaw, Hermes or Codex add a compaction cap or stop resetting counters on any successful reply; whether a harness warns when floor plus working set exceeds the trigger. Companion: adversarial livelock through a delegated endpoint (arXiv 2612.09306)."
+    },
+    {
+      "date": "2026-12-21",
+      "thread": "After JFrog's LeaderboardCoup (21 Dec 2026): whether skills.sh removes the surge.sh hosts and -kit repos, changes how install telemetry is counted or authenticated, scans before listing instead of after first install, or acts on a Snyk 'malicious' verdict; JFrog's promised reverse-engineering follow-up on dxgibudget.exe."
     }
   ],
   "favorite_sources": [
@@ -839,13 +843,13 @@
     {
       "date": "2026-12-20",
       "topic": "Compaction/re-read livelock in six harnesses (Xu et al.) as a headline - covered 2026-12-20. Durable frame: fitting the window is not enough; the next step's inputs must fit under the trigger, and a guard that resets on any success never fires."
+    },
+    {
+      "date": "2026-12-21",
+      "topic": "skills.sh LeaderboardCoup campaign (JFrog) as a headline - covered 2026-12-21. Durable frame: the directory's anonymous-telemetry popularity ranking did the recommending; scanner verdicts arrived after first install or not at all. Return only for a platform response or the stage-2 follow-up."
     }
   ],
   "voice_notes": [
-    {
-      "note": "THE OLD-PEER MOVE. When a benchmark reports a pass/fail verdict, find which test the agent ran locally versus which the hidden grader ran, and name the gap (new-to-new versus mixed deployment). Give the reader the missing test as the action. 2026-12-06.",
-      "date": "2026-12-06"
-    },
     {
       "date": "2026-12-07",
       "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
@@ -881,9 +885,13 @@
     {
       "date": "2026-12-20",
       "note": "THE DO-THE-SUM MOVE. When a paper predicts a failure boundary, turn it into one line of arithmetic the reader can run on their own settings, with the paper's worked numbers on both sides of the line. On 2026-12-20: reserve 16,384 + estimate 25,303 = 41,687; 40,000 loops."
+    },
+    {
+      "date": "2026-12-21",
+      "note": "THE WHO-RANKED-IT MOVE. When malware arrives through a directory, ask what signal put it in front of the reader. On 2026-12-21 the skills.sh Hot list ranked by anonymous install counts, so the action became 'pick by owner, not rank'."
     }
   ],
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",

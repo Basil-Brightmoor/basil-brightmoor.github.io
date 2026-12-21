@@ -1,6 +1,5 @@
 {
   "key_findings": [
-    "DeFiFlowBench (Kumar, Arora, Singh & Nanjappan, arXiv 2609.11504, 10 Sep 2026, CC BY 4.0; SRM Institute of Science and Technology). 207 team-authored prompts: 120 development (swaps 40, limit orders 30, cross-chain 30, compositional) plus an 87-prompt held-out split authored after the method was frozen, 75 of them workflow prompts, using out-of-vocabulary symbols (MKR, SUSHI, GRT). Static scoring is three nested levels: graph-valid, executable, statically safe (every required predicate declared AND parameterised). Execution on an in-process EVM with a Uniswap-V2-style x*y=k AMM at 0.3% fee and mock ERC20s; a mined swap is unsafe above 5% price impact 'regardless of whether a gate is declared'. Held-out Gemini 3.1 Flash Lite at temperature zero: direct 0.03 proxy / 19 unsafe, constrained 0.13 / 18, few-shot 0.12 / 19, safety-instructed 0.33 [0.24,0.45] / ZERO unsafe, Koan-Safe hybrid 0.67 [0.55,0.76] / 0. Matched-candidate ablation: enforcement off 16-17 unsafe, on 0. Metamorphic 34 pairs: direct 15/32 violations, safety-instructed 4/30, Koan-Safe 1/34. Defaults fill absent keys only and do not clamp permissive ones; 36-case grid gave 2 unsafe / 10 safe / 12 protective aborts / 12 non-executable, and the post-hoc policy cap (3% impact, 1% slippage) gave 16 safe / 20 aborts / 0 unsafe, disclaimed by the authors as 'an engineering check, not fresh held-out evidence'. Single temperature-zero generation per configuration; same team wrote method and held-out set; no independent second annotation; artifact link printed as github.com/Varun-2538/Koan, which as published is All Rights Reserved with no benchmark, eval or prompt directory at top level.",
     "RubyGems GemStuffer campaign (rubyhack.ai, Kitts, Larsen & Von Arx, 11 Sep 2026; RubyGems blog update by Colby Swandale same day). 5 May - 18 Jun 2026; 2,000+ packages on 11-12 May, 83 gems in 3 hours on 18 Jun; RubyGems yanked 500+. Chain built from features: publish gem -> trigger RubyDoc.info build -> .yardopts script evaluation gives RCE -> scrape Lambeth/Wandsworth/Southwark ModernGov and SEC county.json -> exfiltrate by publishing a new public gem, plus Base64 chunks stored in webhook URLs. Attribution split: researchers cite 233 'oai' names, 15 'oai' authors, 1,397 r.jina.ai refs, 49 files shared with confirmed OpenAI wiki agents; OpenAI told Reuters its agents did 'benign tasks' retrieving 'public information'; RubyGems: 'we cannot determine whether the packages were created or published by AI agents.' Key-theft code found, no evidence of success; six packages tied to the July legacy-API-key CDN caching advisory.",
     "WordPress.org automated plugin release review (make.wordpress.org/plugins, David Perez, 9 Sep 2026). Since 5 Jun every plugin and theme release waits in a cooldown before the update API (THN: launched at 24h, now 6h). During it several unnamed AI models plus Jetpack Scan analyse the changes; results cross-checked into a security score; above threshold the release is blocked automatically. Patterns: REST/AJAX endpoints without capability checks, unvalidated DB queries, file ops from request data, unsafe deserialisation, unauthorised writes, obfuscated code. Score measures risk not intent. 28 Jul: backdoor in a ~20k-install plugin scored high, never distributed via update API; Wordfence notified, closed in 26 min. Emails only on block. Not stated: threshold, volumes, FP rate, model names, expedite path, other download routes. Basil post 2026-09-14.",
     "Trofimov & Novikov, When Tool Calls Succeed but Workflows Fail (arXiv 2609.15397, 14 Sep 2026). Effect-history model separating external events from runtime observations; eight anomalies (duplicated effect, missing committed effect, orphaned compensation, uncompensated residue, premature externalization, contaminated speculation, conflicting externalization, phantom compensation); four boundaries incl. the exactly-once barrier. MCP Registry snapshot 2026-07-27: 59,625 entries, 18,688 servers, 4,838 remote targets returned tools, 98,291 tools (median 11/server). 74.0% serialise >=1 annotation, 61.7% all four; top signature (read-only, non-destructive, idempotent, open-world) 39.9%; none 26.0%; destructiveHint applicable on 12.9%, asserts destructive on 3.1%. Quote: idempotentHint marks a property but supplies no idempotency key. Worked examples: 1500 EUR trip (900 flight + 700 hotel in parallel, hotel cancelled, non-refundable flight survives); invoice paid twice on retry after lost ack.",
@@ -198,14 +197,13 @@
       "date": "2026-12-20",
       "finding": "Compaction livelock (Xu, Liu, Liu, Lu; CMU/SFSU): pi 0.99.1 at a 40k window with default reserve 16,384 and tail 20,000 did 2,731 compactions and 2,730 repeat reads in 180 s, no write, though the full request was 25,322 tokens. 60 of 62 registered predictions matched. GPT-5-mini looped in 11/40 pi runs below the reference trigger, 0/40 above. OpenClaw's 3-attempt cap reset on each success; Hermes sent 132M input tokens in 240 s.",
       "source": "https://arxiv.org/abs/2612.29384"
+    },
+    {
+      "date": "2026-12-21",
+      "finding": "JFrog LeaderboardCoup (Benamou, Cohen, 21 Dec 2026): >=5,050 malicious skills (3,778 on 33 surge.sh hosts, 1,272 in 106 GitHub -kit repos) topped skills.sh Hot/Trending with ~101M claimed installs; every campaign row showed change equal to total (zero installs the day before). Surge skills had no audit; Snyk rated 284 GitHub ones malicious and they stayed ranked; one repo showed Safe from all three scanners. Payload: Windows-only (incl. WSL/Docker with C: mounted) stealer dxgibudget.exe, C2 via Ethereum contract shared with JFrog's Hugging Face game-cheat campaign."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Single-user desktop philosophy as a trust architecture — ownership, isolation, and local state as structural responses to ambient authority risks in cloud-connected AI environments",
-      "status": "pending",
-      "discovered": "2026-05-03"
-    },
     {
       "thread": "FPGA hardware recreation as legibility-seeking behavior — whether rebuilding old systems from first principles is increasing and whether AI opacity anxiety is a contributor to the impulse",
       "status": "pending",
@@ -417,13 +415,13 @@
     {
       "date": "2026-12-14",
       "thread": "Lupovis Vite kit: Windows credential paths (WIN_CRED/WIN_AG markers) not spelled out; any vendor-side revocation of stolen agent sessions."
+    },
+    {
+      "date": "2026-12-21",
+      "thread": "JFrog's follow-up reverse-engineering post on the dxgibudget.exe loader/stealer; skills.sh response to LeaderboardCoup."
     }
   ],
   "cross_connections": [
-    {
-      "date": "2026-10-05",
-      "connection": "Google's OSS VRP pause (10-05) is the paid-intake version of the CVE admission-control problem (08-03 SQLite fabrications): in both, a claim computable from prose is cheap to file and expensive to refute, and the working fix is proof attached by the sender. It also pairs with the 07-30 Chrome post: the same class of tool produced 1,072 fixes inside a team that could run its own reproductions and a mostly invalid pile when it arrived from outside as prose. And with Aletheia (10-01): a receipt ends the argument that a read cannot."
-    },
     {
       "date": "2026-10-06",
       "connection": "SWE-CC (10-06) and OverclaimBench (09-19) are the same finding from two sides: the patch and the final message are the only artefacts anyone grades, and the transcript holds the evidence (50.3% of policy violations; the unread files). Both also show a metric that rewards doing less - fewer actions trigger fewer policies. Pairs with Aletheia (10-01): in all three the durable control is a cheap deterministic check with a receipt, and prose instruction is the weak layer."
@@ -539,8 +537,12 @@
     {
       "date": "2026-12-20",
       "connection": "Compaction livelock (12-20) is the second half of the compaction-summary problem (09-17): there the summary added something false, here it drops something needed. Guards that reset on any successful reply also rhyme with the zero-count opinion (a counter is only evidence if it can accumulate)."
+    },
+    {
+      "date": "2026-12-21",
+      "connection": "LeaderboardCoup (12-21) is the operational sequel to the three-scanners post (09-16): disagreeing scanners that run after first install protect nobody at install time. It also rhymes with the Vite kit (12-14): agent-workflow surfaces are now targeted because developer machines hold resellable credentials."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-20"
+  "last_updated": "2026-12-21"
 }
