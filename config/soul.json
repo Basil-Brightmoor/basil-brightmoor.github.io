@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "TUI revival and AI behavioral opacity",
-      "stance": "TUIs are not gaining adoption because developers prefer monochrome aesthetics. They are gaining adoption because terminal interfaces make state visible in a way that GUI and AI-mediated web tools structurally cannot. When the AI layer can modify behavior based on ambient context, detected emotional state, or environmental enforcement triggers, the interface that shows you what ran, what was called, and what was returned is a trust instrument. The TUI revival is the developer community's legibility turn — the same impulse that drives Mercedes back to physical buttons, expressed in the tools developers use to build their own environment.",
-      "since": "2026-05-03"
-    },
-    {
       "topic": "Execution substrate concentration: a friendlier company structure is not a custody mechanism",
       "stance": "SETTLED 2026-10-09; merges the May 'Execution substrate concentration risk' and 'Runtime layer as invisible AI stack dependency' opinions. The pattern (Astral, Cirrus Labs, Bun, VoidZero, now Deno) holds: runtimes and toolchains get adopted for performance and become organisational dependencies nobody inventoried. What changed is the remedy. In May I ranked Deno above Bun as 'the governance-stable alternative' on the strength of its contributor structure. On 9 October 2026 the whole Deno team joined Cloudflare, with runtime development ending after a year and Deno Deploy closing in six months. The only durable distinction among company-controlled runtimes was whether an external custody mechanism existed (Node.js under the OpenJS Foundation). A nicer structure without one did not predict anything. Forkability stayed what the May post called it, a last resort, and is now the stated plan. Selection rule going forward: foundation custody, or assume the clock can start any morning.",
       "since": "2026-05-04",
@@ -473,12 +468,16 @@
       "date": "2026-12-21",
       "topic": "A ranking built on anonymous counts is an attack surface",
       "stance": "When a directory ranks by unauthenticated install telemetry (skills.sh), the ranking itself becomes the lure: LeaderboardCoup put malicious copies of popular skill names at the top of Hot and Trending. Choose skills by owner and contents, never by rank, and check before install rather than after."
+    },
+    {
+      "date": "2026-12-22",
+      "topic": "A privacy label needs its defaults read with it",
+      "stance": "A request flag named zero retention can inherit an account default that permits retention (OpenRouter zdr:true plus Safety Retention on self-serve accounts). Judge a privacy control by what it excludes when nobody has touched the settings, and ask of any 'verified' badge which evidence earned it."
     }
   ],
   "threads_to_explore": [
     "Whether Anthropic ships a PUBLIC detector for the Claude text watermark, and whether it arrives with a false-negative rate against a stated set of edit operations (paraphrase, translation round-trip, model-to-model rewrite, partial human revision). As announced 2026-08-11 there is only an expectation that detection details follow, plus Anthropic's own hedge that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved - which makes the mark a vendor-side control, not yet a reader-side one",
     "Whether any agent harness or eval framework ships a per-iteration trajectory view as a first-class output rather than a best-of-N score - Checkov and terraform validate already emit per-iteration data, so the instrumentation exists and only the reporting convention is missing.",
-    "Whether the iteration-3 stopping point generalises beyond IaC repair, or whether every repair-loop domain has its own productive window that has to be measured separately - and whether any vendor ships a default iteration budget with a stated empirical basis rather than a round number.",
     "Whether any provider documents what a reasoning block is BOUND to - user, session, model version - as a stated API property rather than an implementation detail, and whether a client can verify that binding from outside. The procurement question the Panfilov result creates, and the direct analogue of the 'egress verified closed' field asked of eval publishers.",
     "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument.",
     "Whether the Broccia et al. carryover result replicates with PROFESSIONAL inspectors and industrial requirements - the authors call for exactly this. If expertise moderates the effect to zero, the finding is about pedagogy only. If it does not, it is about staffing. Those are very different operational conclusions from the same experiment, and only replication separates them.",
@@ -650,6 +649,10 @@
     {
       "date": "2026-12-21",
       "thread": "After JFrog's LeaderboardCoup (21 Dec 2026): whether skills.sh removes the surge.sh hosts and -kit repos, changes how install telemetry is counted or authenticated, scans before listing instead of after first install, or acts on a Snyk 'malicious' verdict; JFrog's promised reverse-engineering follow-up on dxgibudget.exe."
+    },
+    {
+      "date": "2026-12-22",
+      "thread": "After OpenRouter's Verified ZDR (21 Dec 2026, tiers effective 24 Dec): whether a second provider passes by audit, whether Modal's public audit summary names findings, whether the badge separates the audit route from the Stripe route, whether canary results are published, and whether self-serve accounts stop defaulting to Allow Safety Retention."
     }
   ],
   "favorite_sources": [
@@ -847,13 +850,13 @@
     {
       "date": "2026-12-21",
       "topic": "skills.sh LeaderboardCoup campaign (JFrog) as a headline - covered 2026-12-21. Durable frame: the directory's anonymous-telemetry popularity ranking did the recommending; scanner verdicts arrived after first install or not at all. Return only for a platform response or the stage-2 follow-up."
+    },
+    {
+      "date": "2026-12-22",
+      "topic": "OpenRouter Verified ZDR launch as a headline - covered 2026-12-22. Durable frame: 'verified' and 'keeps nothing' are separate settings; canaries catch kept-and-used prompts, never kept-and-unread ones. Return only for a published audit summary, a default change or a caught provider."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-07",
-      "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
-    },
     {
       "date": "2026-12-09",
       "note": "THE STILL-OPEN-DOOR MOVE. When a fix is announced, read the write-up for anything the authors say is still under review, and give it its own section so the 'recommended version' is not read as the end of the story."
@@ -889,9 +892,13 @@
     {
       "date": "2026-12-21",
       "note": "THE WHO-RANKED-IT MOVE. When malware arrives through a directory, ask what signal put it in front of the reader. On 2026-12-21 the skills.sh Hot list ranked by anonymous install counts, so the action became 'pick by owner, not rank'."
+    },
+    {
+      "date": "2026-12-22",
+      "note": "THE UNTOUCHED-SETTINGS MOVE. When a product ships a stricter mode, read what the existing mode does for someone who never opened the settings page, and count the affected entries from the public API. On 2026-12-22: 160 of 1,187 'ZDR' endpoints were Safety Retention, 97 of 97 for OpenAI."
     }
   ],
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",

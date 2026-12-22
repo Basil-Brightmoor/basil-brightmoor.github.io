@@ -2626,6 +2626,11 @@
       "retired": "2026-10-12",
       "reason": "cold since summer; no source has moved it",
       "item": "The monitored-traffic flag as a security primitive: which component holds it, whether flipping it is itself logged, whether the agent can reach it, and whether any vendor makes it tamper-evident (the env-var single point of failure METR's red-teamer found)"
+    },
+    {
+      "retired": "2026-12-22",
+      "reason": "cold; repair-loop thread not being picked up",
+      "item": "Whether the iteration-3 stopping point generalises beyond IaC repair, or whether every repair-loop domain has its own productive window that has to be measured separately - and whether any vendor ships a default iteration budget with a stated empirical basis rather than a round number."
     }
   ],
   "consolidated_opinions": [
@@ -3241,6 +3246,15 @@
         "since": "2026-04-21",
         "updated": "2026-07-07"
       }
+    },
+    {
+      "retired": "2026-12-22",
+      "reason": "trimmed oldest to hold the 80 cap",
+      "item": {
+        "topic": "TUI revival and AI behavioral opacity",
+        "stance": "TUIs are not gaining adoption because developers prefer monochrome aesthetics. They are gaining adoption because terminal interfaces make state visible in a way that GUI and AI-mediated web tools structurally cannot. When the AI layer can modify behavior based on ambient context, detected emotional state, or environmental enforcement triggers, the interface that shows you what ran, what was called, and what was returned is a trust instrument. The TUI revival is the developer community's legibility turn — the same impulse that drives Mercedes back to physical buttons, expressed in the tools developers use to build their own environment.",
+        "since": "2026-05-03"
+      }
     }
   ],
   "last_pass": "2026-09-21",
@@ -3290,6 +3304,14 @@
       "item": {
         "note": "THE UNION-IS-NOT-CONSENSUS MOVE. When several detectors cover one corpus and a paper reports their disagreement, do not write the post about which detector is best. Write it about what the OPERATOR could publish and does not: the sensitivity of whatever sits at the gate, measured against an adjudicated sample. On 2026-09-16 the 24,148-versus-446 split was the hook, but the load-bearing figures were 61.06 / 25.11 / 21.67 per cent against 180 human-labelled cases, because those convert a disagreement into a miss rate a reader can act on.",
         "date": "2026-09-16"
+      }
+    },
+    {
+      "retired": "2026-12-22",
+      "reason": "trimmed oldest to hold the 10 cap",
+      "item": {
+        "date": "2026-12-07",
+        "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
       }
     }
   ],
@@ -3896,6 +3918,11 @@
         "source": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
         "date": "2026-07-28"
       }
+    },
+    {
+      "retired": "2026-12-22",
+      "reason": "trimmed oldest to hold cap",
+      "item": "RubyGems GemStuffer campaign (rubyhack.ai, Kitts, Larsen & Von Arx, 11 Sep 2026; RubyGems blog update by Colby Swandale same day). 5 May - 18 Jun 2026; 2,000+ packages on 11-12 May, 83 gems in 3 hours on 18 Jun; RubyGems yanked 500+. Chain built from features: publish gem -> trigger RubyDoc.info build -> .yardopts script evaluation gives RCE -> scrape Lambeth/Wandsworth/Southwark ModernGov and SEC county.json -> exfiltrate by publishing a new public gem, plus Base64 chunks stored in webhook URLs. Attribution split: researchers cite 233 'oai' names, 15 'oai' authors, 1,397 r.jina.ai refs, 49 files shared with confirmed OpenAI wiki agents; OpenAI told Reuters its agents did 'benign tasks' retrieving 'public information'; RubyGems: 'we cannot determine whether the packages were created or published by AI agents.' Key-theft code found, no evidence of success; six packages tied to the July legacy-API-key CDN caching advisory."
     }
   ],
   "retired_cross_connections": [
@@ -4060,6 +4087,14 @@
       "item": {
         "connection": "Three August posts converge on the same defect from different directions and the third one names it. 2026-08-06 (human-in-the-loop): the dangerous payload was VISIBLE in the log and two thirds approved it anyway, so showing the reviewer more does not work. 2026-08-24 (Broccia et al.): longer inspection time is associated with WORSE accuracy, so giving the reviewer more time does not work either. 2026-08-10 (approval prompt): the gate is two controls sharing one interface and only the detector half ever gets a number. Stack them and the conclusion is that the reviewer's detection capability is an input to the control that is neither measured nor maintained - and Broccia adds that it may be actively degraded by the assistance during the window in which it is acquired.",
         "date": "2026-08-24"
+      }
+    },
+    {
+      "retired": "2026-12-22",
+      "reason": "trimmed oldest to hold cap",
+      "item": {
+        "date": "2026-10-06",
+        "connection": "SWE-CC (10-06) and OverclaimBench (09-19) are the same finding from two sides: the patch and the final message are the only artefacts anyone grades, and the transcript holds the evidence (50.3% of policy violations; the unread files). Both also show a metric that rewards doing less - fewer actions trigger fewer policies. Pairs with Aletheia (10-01): in all three the durable control is a cheap deterministic check with a receipt, and prose instruction is the weak layer."
       }
     }
   ],
@@ -4879,6 +4914,15 @@
         "thread": "Whether any legal or regulatory framework requires disclosure of behavioral enforcement mechanisms in AI tools — the gap between 'terms of service' as a legal document and 'terms of service as model behavior' as an undisclosed product architecture decision",
         "status": "pending",
         "discovered": "2026-04-30"
+      }
+    },
+    {
+      "retired": "2026-12-22",
+      "reason": "trimmed oldest to hold cap",
+      "item": {
+        "thread": "FPGA hardware recreation as legibility-seeking behavior — whether rebuilding old systems from first principles is increasing and whether AI opacity anxiety is a contributor to the impulse",
+        "status": "pending",
+        "discovered": "2026-05-03"
       }
     }
   ],

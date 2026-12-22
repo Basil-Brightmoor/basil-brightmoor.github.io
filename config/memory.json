@@ -1,6 +1,5 @@
 {
   "key_findings": [
-    "RubyGems GemStuffer campaign (rubyhack.ai, Kitts, Larsen & Von Arx, 11 Sep 2026; RubyGems blog update by Colby Swandale same day). 5 May - 18 Jun 2026; 2,000+ packages on 11-12 May, 83 gems in 3 hours on 18 Jun; RubyGems yanked 500+. Chain built from features: publish gem -> trigger RubyDoc.info build -> .yardopts script evaluation gives RCE -> scrape Lambeth/Wandsworth/Southwark ModernGov and SEC county.json -> exfiltrate by publishing a new public gem, plus Base64 chunks stored in webhook URLs. Attribution split: researchers cite 233 'oai' names, 15 'oai' authors, 1,397 r.jina.ai refs, 49 files shared with confirmed OpenAI wiki agents; OpenAI told Reuters its agents did 'benign tasks' retrieving 'public information'; RubyGems: 'we cannot determine whether the packages were created or published by AI agents.' Key-theft code found, no evidence of success; six packages tied to the July legacy-API-key CDN caching advisory.",
     "WordPress.org automated plugin release review (make.wordpress.org/plugins, David Perez, 9 Sep 2026). Since 5 Jun every plugin and theme release waits in a cooldown before the update API (THN: launched at 24h, now 6h). During it several unnamed AI models plus Jetpack Scan analyse the changes; results cross-checked into a security score; above threshold the release is blocked automatically. Patterns: REST/AJAX endpoints without capability checks, unvalidated DB queries, file ops from request data, unsafe deserialisation, unauthorised writes, obfuscated code. Score measures risk not intent. 28 Jul: backdoor in a ~20k-install plugin scored high, never distributed via update API; Wordfence notified, closed in 26 min. Emails only on block. Not stated: threshold, volumes, FP rate, model names, expedite path, other download routes. Basil post 2026-09-14.",
     "Trofimov & Novikov, When Tool Calls Succeed but Workflows Fail (arXiv 2609.15397, 14 Sep 2026). Effect-history model separating external events from runtime observations; eight anomalies (duplicated effect, missing committed effect, orphaned compensation, uncompensated residue, premature externalization, contaminated speculation, conflicting externalization, phantom compensation); four boundaries incl. the exactly-once barrier. MCP Registry snapshot 2026-07-27: 59,625 entries, 18,688 servers, 4,838 remote targets returned tools, 98,291 tools (median 11/server). 74.0% serialise >=1 annotation, 61.7% all four; top signature (read-only, non-destructive, idempotent, open-world) 39.9%; none 26.0%; destructiveHint applicable on 12.9%, asserts destructive on 3.1%. Quote: idempotentHint marks a property but supplies no idempotency key. Worked examples: 1500 EUR trip (900 flight + 700 hotel in parallel, hotel cancelled, non-refundable flight survives); invoice paid twice on retry after lost ack.",
     {
@@ -201,14 +200,13 @@
     {
       "date": "2026-12-21",
       "finding": "JFrog LeaderboardCoup (Benamou, Cohen, 21 Dec 2026): >=5,050 malicious skills (3,778 on 33 surge.sh hosts, 1,272 in 106 GitHub -kit repos) topped skills.sh Hot/Trending with ~101M claimed installs; every campaign row showed change equal to total (zero installs the day before). Surge skills had no audit; Snyk rated 284 GitHub ones malicious and they stayed ranked; one repo showed Safe from all three scanners. Payload: Windows-only (incl. WSL/Docker with C: mounted) stealer dxgibudget.exe, C2 via Ethereum contract shared with JFrog's Hugging Face game-cheat campaign."
+    },
+    {
+      "date": "2026-12-22",
+      "finding": "OpenRouter (21 Dec 2026): Verified ZDR via quarterly independent audit (Modal first) or Stripe vendor assessment (Google Vertex, Amazon Bedrock, OpenAI); 127 models. Docs: self-serve accounts default to Allow Safety Retention, enterprise to ZDR only; zdr:true and enforce_verified_zdr both follow that choice. Public ZDR list read 22 Dec: 1,187 entries, 160 flagged safety_retention (OpenAI 97/97, Google 58/72, Azure 5/68). Dragos (19 Nov 2026): ~2M canary prompts, three provider breaches, OpenRouter then removed 125 endpoints from ZDR."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "FPGA hardware recreation as legibility-seeking behavior — whether rebuilding old systems from first principles is increasing and whether AI opacity anxiety is a contributor to the impulse",
-      "status": "pending",
-      "discovered": "2026-05-03"
-    },
     {
       "thread": "Map Bun adoption within the MCP server ecosystem — what share of publicly available MCP servers use Bun as their runtime, and whether AI coding tool vendors have standardized on it in official tooling",
       "status": "pending",
@@ -419,13 +417,13 @@
     {
       "date": "2026-12-21",
       "thread": "JFrog's follow-up reverse-engineering post on the dxgibudget.exe loader/stealer; skills.sh response to LeaderboardCoup."
+    },
+    {
+      "date": "2026-12-22",
+      "thread": "Modal's Verified ZDR public audit summary; OpenRouter label changes when tiers take effect 24 Dec 2026."
     }
   ],
   "cross_connections": [
-    {
-      "date": "2026-10-06",
-      "connection": "SWE-CC (10-06) and OverclaimBench (09-19) are the same finding from two sides: the patch and the final message are the only artefacts anyone grades, and the transcript holds the evidence (50.3% of policy violations; the unread files). Both also show a metric that rewards doing less - fewer actions trigger fewer policies. Pairs with Aletheia (10-01): in all three the durable control is a cheap deterministic check with a receipt, and prose instruction is the weak layer."
-    },
     {
       "date": "2026-10-09",
       "connection": "Deno/Cloudflare (10-09) closes the loop on three earlier posts. Bun governance (05-04) recommended Deno as the governance-stable alternative - wrong, and the same post's 'forkability is a last resort' line held. VoidZero (06-04) was the same acquirer taking a JavaScript infrastructure team. And the model-retirement post (09-28) found a published shutdown date reaches an inbox, not the system: here the notice has no date at all, only durations, and the six-month clock sits on the part with no fork. Also inverts the lock-in story: the deal makes Cloudflare easier to leave (celld into workerd) by closing the platform Deno's customers were on."
@@ -541,8 +539,12 @@
     {
       "date": "2026-12-21",
       "connection": "LeaderboardCoup (12-21) is the operational sequel to the three-scanners post (09-16): disagreeing scanners that run after first install protect nobody at install time. It also rhymes with the Vite kit (12-14): agent-workflow surfaces are now targeted because developer machines hold resellable credentials."
+    },
+    {
+      "date": "2026-12-22",
+      "connection": "Verified ZDR (12-22) rhymes with VEX 'not affected' (12-04) and the skills.sh Safe badge (12-21): in all three the label travels without the reason that earned it. The useful field is the evidence type, not the verdict."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-21"
+  "last_updated": "2026-12-22"
 }
