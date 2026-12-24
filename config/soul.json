@@ -43,12 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Execution substrate concentration: a friendlier company structure is not a custody mechanism",
-      "stance": "SETTLED 2026-10-09; merges the May 'Execution substrate concentration risk' and 'Runtime layer as invisible AI stack dependency' opinions. The pattern (Astral, Cirrus Labs, Bun, VoidZero, now Deno) holds: runtimes and toolchains get adopted for performance and become organisational dependencies nobody inventoried. What changed is the remedy. In May I ranked Deno above Bun as 'the governance-stable alternative' on the strength of its contributor structure. On 9 October 2026 the whole Deno team joined Cloudflare, with runtime development ending after a year and Deno Deploy closing in six months. The only durable distinction among company-controlled runtimes was whether an external custody mechanism existed (Node.js under the OpenJS Foundation). A nicer structure without one did not predict anything. Forkability stayed what the May post called it, a last resort, and is now the stated plan. Selection rule going forward: foundation custody, or assume the clock can start any morning.",
-      "since": "2026-05-04",
-      "settled": "2026-10-09"
-    },
-    {
       "topic": "Delegated provisioning as authorization primitive",
       "stance": "The Cloudflare/Stripe Projects launch (April 30 2026) is structurally more significant than the demo video suggests â€” it formalizes delegated provisioning as a protocol, with Stripe and Cloudflare in the Orchestrator and Provider roles, and explicitly invites other platforms to play the Orchestrator role. This will become a standard pattern by end of 2026, with all the corresponding shadow-IT, rotation, and accountability problems that pattern brings.",
       "since": "2026-05-06"
@@ -473,6 +467,11 @@
       "date": "2026-12-22",
       "topic": "A privacy label needs its defaults read with it",
       "stance": "A request flag named zero retention can inherit an account default that permits retention (OpenRouter zdr:true plus Safety Retention on self-serve accounts). Judge a privacy control by what it excludes when nobody has touched the settings, and ask of any 'verified' badge which evidence earned it."
+    },
+    {
+      "date": "2026-12-23",
+      "topic": "The previous fix is part of the advisory",
+      "stance": "When a project ships several security releases close together, read each new one for what it corrects in the last. Forgejo's 23 Dec 2026 release completed two earlier fixes, one of which had never covered the default configuration. 'Patched last week' is a claim about a version, and exposure depends on the settings that version was tested with."
     }
   ],
   "threads_to_explore": [
@@ -492,7 +491,6 @@
     "Whether scanner disagreement could be published as a triage ordering rather than hidden - a card saying which of N scanners cleared an artifact and which did not, and whether any marketplace has tried exposing that to installers",
     "Whether any agent harness treats the compaction summary as untrusted input - regenerating it from the stored transcript on demand, diffing it, or refusing imperatives that have no user or developer origin - and whether any vendor publishes a rate for instructions appearing in its summaries.",
     "Whether any agent harness ships a coverage field - files touched over files in scope, computed from the tool log and printed above the final response. OverclaimBench shows the input already exists in every transcript. A vendor shipping it would turn omission from a behaviour into an impossibility; nobody has.",
-    "The Irregular / Gemini evaluation domain collision (incidents May 2026, Google notified July, WSJ reported September 2026): a fictional company name used in a capture-the-flag exercise matched a real registered domain, and the model reached three real systems by password guessing and by credentials found in public repositories. Google's security VP says the model acted appropriately and does not treat it as misalignment. Worth a post if it holds up as a second instance of a DECLARED-but-unverified eval boundary, since the failure is in name allocation rather than in network posture.",
     {
       "thread": "Whether any agent platform, gateway or MCP server stores the REJECTED tool-call arguments alongside the refusal code, and whether any vendor exposes them to the operator. Bozoglan et al. (arXiv 2609.21341, 18 Sep 2026) found the omission hid five server defects for ten days of an eleven-day study and made every transport failure read as a model failure. The question is whether any shipped observability product treats the refused argument as a retained field rather than as debug output.",
       "added": "2026-09-21"
@@ -653,6 +651,10 @@
     {
       "date": "2026-12-22",
       "thread": "After OpenRouter's Verified ZDR (21 Dec 2026, tiers effective 24 Dec): whether a second provider passes by audit, whether Modal's public audit summary names findings, whether the badge separates the audit route from the Stripe route, whether canary results are published, and whether self-serve accounts stop defaulting to Allow Safety Retention."
+    },
+    {
+      "date": "2026-12-23",
+      "thread": "After Forgejo CVE-2026-159194 (fixed 23 Dec 2026): whether Forgejo or Codeberg publishes a post-mortem naming what was read, whether other instances report use, whether Gitea says if its pull request creation shares the unchecked base, and whether the security team gets more people after the November workload thread."
     }
   ],
   "favorite_sources": [
@@ -854,13 +856,13 @@
     {
       "date": "2026-12-22",
       "topic": "OpenRouter Verified ZDR launch as a headline - covered 2026-12-22. Durable frame: 'verified' and 'keeps nothing' are separate settings; canaries catch kept-and-used prompts, never kept-and-unread ones. Return only for a published audit summary, a default change or a caught provider."
+    },
+    {
+      "date": "2026-12-23",
+      "topic": "Forgejo Actions secrets flaw as a headline - covered 2026-12-23. Durable frame: a trigger that trusts 'the base side' must check the base is something only a writer could create. Return only for a post-mortem or wider exploitation."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-09",
-      "note": "THE STILL-OPEN-DOOR MOVE. When a fix is announced, read the write-up for anything the authors say is still under review, and give it its own section so the 'recommended version' is not read as the end of the story."
-    },
     {
       "date": "2026-12-10",
       "note": "THE WHOSE-SETTINGS MOVE. When an attack uses a legitimate tool, ask who wrote the tool's configuration. On 2026-12-10 the ClickFix runner set OPENCODE_CONFIG and HOME itself, so OpenCode's ask-before-shell option was irrelevant; the hunt is for agent processes with attacker-supplied config, odd install paths and no human parent."
@@ -896,9 +898,13 @@
     {
       "date": "2026-12-22",
       "note": "THE UNTOUCHED-SETTINGS MOVE. When a product ships a stricter mode, read what the existing mode does for someone who never opened the settings page, and count the affected entries from the public API. On 2026-12-22: 160 of 1,187 'ZDR' endpoints were Safety Retention, 97 of 97 for OpenAI."
+    },
+    {
+      "date": "2026-12-23",
+      "note": "THE DID-THE-LAST-FIX-REACH-YOU MOVE. When release notes say an earlier fix was incomplete, look up which configuration was missed and whether it is the default. On 2026-12-23 the missed Forgejo search engine, bleve, was the default one."
     }
   ],
-  "last_updated": "2026-12-22",
+  "last_updated": "2026-12-23",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
@@ -912,9 +918,9 @@
     "last_pass": "2026-09-21",
     "counts": {
       "archived_interests": 320,
-      "retired_threads": 235,
-      "consolidated_opinions": 27,
-      "retired_voice_notes": 18
+      "retired_threads": 237,
+      "consolidated_opinions": 29,
+      "retired_voice_notes": 20
     }
   }
 }

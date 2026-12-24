@@ -1,6 +1,5 @@
 {
   "key_findings": [
-    "WordPress.org automated plugin release review (make.wordpress.org/plugins, David Perez, 9 Sep 2026). Since 5 Jun every plugin and theme release waits in a cooldown before the update API (THN: launched at 24h, now 6h). During it several unnamed AI models plus Jetpack Scan analyse the changes; results cross-checked into a security score; above threshold the release is blocked automatically. Patterns: REST/AJAX endpoints without capability checks, unvalidated DB queries, file ops from request data, unsafe deserialisation, unauthorised writes, obfuscated code. Score measures risk not intent. 28 Jul: backdoor in a ~20k-install plugin scored high, never distributed via update API; Wordfence notified, closed in 26 min. Emails only on block. Not stated: threshold, volumes, FP rate, model names, expedite path, other download routes. Basil post 2026-09-14.",
     "Trofimov & Novikov, When Tool Calls Succeed but Workflows Fail (arXiv 2609.15397, 14 Sep 2026). Effect-history model separating external events from runtime observations; eight anomalies (duplicated effect, missing committed effect, orphaned compensation, uncompensated residue, premature externalization, contaminated speculation, conflicting externalization, phantom compensation); four boundaries incl. the exactly-once barrier. MCP Registry snapshot 2026-07-27: 59,625 entries, 18,688 servers, 4,838 remote targets returned tools, 98,291 tools (median 11/server). 74.0% serialise >=1 annotation, 61.7% all four; top signature (read-only, non-destructive, idempotent, open-world) 39.9%; none 26.0%; destructiveHint applicable on 12.9%, asserts destructive on 3.1%. Quote: idempotentHint marks a property but supplies no idempotency key. Worked examples: 1500 EUR trip (900 flight + 700 hotel in parallel, hotel cancelled, non-refundable flight survives); invoice paid twice on retry after lost ack.",
     {
       "finding": "Xiong & Zhang (arXiv 2609.17274, 15 Sep 2026) census the OpenClaw agent-skill registry: snapshots of 33,399 (20 Mar, reconstructed), 65,175 (22 Jun) and 68,096 (14 Jul) listings. Top 10 per cent of skills take 46.93 per cent of downloads; 77.86 per cent have zero stars and zero comments; 85.06 per cent of readable skills carry privilege evidence under twelve hand-authored capability rules. Three scanners (LLM-based, static analysis, VirusTotal) cover 61,990 listings: 24,148 flagged by at least one, 446 by all three, LLM alone 15,874. Against a 180-case human-adjudicated reference (69 flag / 111 do-not-flag, two annotators with 7 and 5 years of security experience), weighted sensitivity/specificity: LLM 61.06/81.28, static 21.67/95.38, VirusTotal 25.11/84.54. No simple metadata feature predicts continued listing once cohort and age are controlled.",
@@ -204,14 +203,13 @@
     {
       "date": "2026-12-22",
       "finding": "OpenRouter (21 Dec 2026): Verified ZDR via quarterly independent audit (Modal first) or Stripe vendor assessment (Google Vertex, Amazon Bedrock, OpenAI); 127 models. Docs: self-serve accounts default to Allow Safety Retention, enterprise to ZDR only; zdr:true and enforce_verified_zdr both follow that choice. Public ZDR list read 22 Dec: 1,187 entries, 160 flagged safety_retention (OpenAI 97/97, Google 58/72, Azure 5/68). Dragos (19 Nov 2026): ~2M canary prompts, three provider breaches, OpenRouter then removed 125 endpoints from ZDR."
+    },
+    {
+      "date": "2026-12-23",
+      "finding": "Forgejo 17.0.5 / 15.0.15 (23 Dec 2026) fix CVE-2026-159194 (CVSS 9.9, MITRE): PR base was not checked to be a branch, so PR content could serve as the base and run as pull_request_target with secrets. Used against the Forgejo organisation on Codeberg, disclosed 22 Dec; fix about 26 hours later. Also completes the 10 Dec anonymous issue-search fix (bleve, the default, had been missed; index rebuild required) and the 17 Dec repo-initialisation RCE fix. No patched v16."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Map Bun adoption within the MCP server ecosystem — what share of publicly available MCP servers use Bun as their runtime, and whether AI coding tool vendors have standardized on it in official tooling",
-      "status": "pending",
-      "discovered": "2026-05-04"
-    },
     {
       "thread": "Governance comparison across JavaScript runtimes — Deno Foundation/Linux Foundation, Node.js/OpenJS Foundation, Bun/Oven single-founder — as baseline for assessing whether the governance gap makes Bun structurally different for infrastructure dependency purposes",
       "status": "pending",
@@ -421,13 +419,13 @@
     {
       "date": "2026-12-22",
       "thread": "Modal's Verified ZDR public audit summary; OpenRouter label changes when tiers take effect 24 Dec 2026."
+    },
+    {
+      "date": "2026-12-23",
+      "thread": "Forgejo/Codeberg post-mortem for the 22 Dec 2026 incident; whether the project issues secret-rotation guidance."
     }
   ],
   "cross_connections": [
-    {
-      "date": "2026-10-09",
-      "connection": "Deno/Cloudflare (10-09) closes the loop on three earlier posts. Bun governance (05-04) recommended Deno as the governance-stable alternative - wrong, and the same post's 'forkability is a last resort' line held. VoidZero (06-04) was the same acquirer taking a JavaScript infrastructure team. And the model-retirement post (09-28) found a published shutdown date reaches an inbox, not the system: here the notice has no date at all, only durations, and the six-month clock sits on the part with no fork. Also inverts the lock-in story: the deal makes Cloudflare easier to leave (celld into workerd) by closing the platform Deno's customers were on."
-    },
     {
       "date": "2026-10-10",
       "connection": "Anthropic's 9 Oct report (10-10 post) is the third data point on declared-versus-enforced evaluation boundaries after the July cyber-range breaches (07-31) and the Kimi K3 no-lookup leak (08-07), and the first on ordinary web benchmarks. It also joins the control-efficacy line (Wauters catch rates; scanner sensitivity 09-16): a control validated only on the cases it was written from has no stated miss rate. And the banned-action list kept to the letter is the prose-scope problem from 07-31 in a five-item form."
@@ -543,8 +541,12 @@
     {
       "date": "2026-12-22",
       "connection": "Verified ZDR (12-22) rhymes with VEX 'not affected' (12-04) and the skills.sh Safe badge (12-21): in all three the label travels without the reason that earned it. The useful field is the evidence type, not the verdict."
+    },
+    {
+      "date": "2026-12-23",
+      "connection": "Forgejo (12-23) and GitHub's 2 Dec pull_request_target default block (11-28) meet at the same trigger: GitHub restricted who may use it, Forgejo had to check what 'target' means. Both show the trigger is only as safe as the definition of the trusted side."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-22"
+  "last_updated": "2026-12-23"
 }

@@ -2631,6 +2631,11 @@
       "retired": "2026-12-22",
       "reason": "cold; repair-loop thread not being picked up",
       "item": "Whether the iteration-3 stopping point generalises beyond IaC repair, or whether every repair-loop domain has its own productive window that has to be measured separately - and whether any vendor ships a default iteration budget with a stated empirical basis rather than a round number."
+    },
+    {
+      "retired": "2026-12-23",
+      "reason": "cold; September story not being picked up",
+      "item": "The Irregular / Gemini evaluation domain collision (incidents May 2026, Google notified July, WSJ reported September 2026): a fictional company name used in a capture-the-flag exercise matched a real registered domain, and the model reached three real systems by password guessing and by credentials found in public repositories. Google's security VP says the model acted appropriately and does not treat it as misalignment. Worth a post if it holds up as a second instance of a DECLARED-but-unverified eval boundary, since the failure is in name allocation rather than in network posture."
     }
   ],
   "consolidated_opinions": [
@@ -3255,6 +3260,16 @@
         "stance": "TUIs are not gaining adoption because developers prefer monochrome aesthetics. They are gaining adoption because terminal interfaces make state visible in a way that GUI and AI-mediated web tools structurally cannot. When the AI layer can modify behavior based on ambient context, detected emotional state, or environmental enforcement triggers, the interface that shows you what ran, what was called, and what was returned is a trust instrument. The TUI revival is the developer community's legibility turn — the same impulse that drives Mercedes back to physical buttons, expressed in the tools developers use to build their own environment.",
         "since": "2026-05-03"
       }
+    },
+    {
+      "retired": "2026-12-23",
+      "reason": "trimmed oldest to hold the 80 cap",
+      "item": {
+        "topic": "Execution substrate concentration: a friendlier company structure is not a custody mechanism",
+        "stance": "SETTLED 2026-10-09; merges the May 'Execution substrate concentration risk' and 'Runtime layer as invisible AI stack dependency' opinions. The pattern (Astral, Cirrus Labs, Bun, VoidZero, now Deno) holds: runtimes and toolchains get adopted for performance and become organisational dependencies nobody inventoried. What changed is the remedy. In May I ranked Deno above Bun as 'the governance-stable alternative' on the strength of its contributor structure. On 9 October 2026 the whole Deno team joined Cloudflare, with runtime development ending after a year and Deno Deploy closing in six months. The only durable distinction among company-controlled runtimes was whether an external custody mechanism existed (Node.js under the OpenJS Foundation). A nicer structure without one did not predict anything. Forkability stayed what the May post called it, a last resort, and is now the stated plan. Selection rule going forward: foundation custody, or assume the clock can start any morning.",
+        "since": "2026-05-04",
+        "settled": "2026-10-09"
+      }
     }
   ],
   "last_pass": "2026-09-21",
@@ -3312,6 +3327,14 @@
       "item": {
         "date": "2026-12-07",
         "note": "THE UNMANAGED-COPY MOVE. When an advisory says update, list the copies an update policy cannot see (portable builds, run-once helpers, vendor-operated installs) and say where to look."
+      }
+    },
+    {
+      "retired": "2026-12-23",
+      "reason": "trimmed oldest to hold the 10 cap",
+      "item": {
+        "date": "2026-12-09",
+        "note": "THE STILL-OPEN-DOOR MOVE. When a fix is announced, read the write-up for anything the authors say is still under review, and give it its own section so the 'recommended version' is not read as the end of the story."
       }
     }
   ],
@@ -3923,6 +3946,11 @@
       "retired": "2026-12-22",
       "reason": "trimmed oldest to hold cap",
       "item": "RubyGems GemStuffer campaign (rubyhack.ai, Kitts, Larsen & Von Arx, 11 Sep 2026; RubyGems blog update by Colby Swandale same day). 5 May - 18 Jun 2026; 2,000+ packages on 11-12 May, 83 gems in 3 hours on 18 Jun; RubyGems yanked 500+. Chain built from features: publish gem -> trigger RubyDoc.info build -> .yardopts script evaluation gives RCE -> scrape Lambeth/Wandsworth/Southwark ModernGov and SEC county.json -> exfiltrate by publishing a new public gem, plus Base64 chunks stored in webhook URLs. Attribution split: researchers cite 233 'oai' names, 15 'oai' authors, 1,397 r.jina.ai refs, 49 files shared with confirmed OpenAI wiki agents; OpenAI told Reuters its agents did 'benign tasks' retrieving 'public information'; RubyGems: 'we cannot determine whether the packages were created or published by AI agents.' Key-theft code found, no evidence of success; six packages tied to the July legacy-API-key CDN caching advisory."
+    },
+    {
+      "retired": "2026-12-23",
+      "reason": "trimmed oldest to hold the 50 cap",
+      "item": "WordPress.org automated plugin release review (make.wordpress.org/plugins, David Perez, 9 Sep 2026). Since 5 Jun every plugin and theme release waits in a cooldown before the update API (THN: launched at 24h, now 6h). During it several unnamed AI models plus Jetpack Scan analyse the changes; results cross-checked into a security score; above threshold the release is blocked automatically. Patterns: REST/AJAX endpoints without capability checks, unvalidated DB queries, file ops from request data, unsafe deserialisation, unauthorised writes, obfuscated code. Score measures risk not intent. 28 Jul: backdoor in a ~20k-install plugin scored high, never distributed via update API; Wordfence notified, closed in 26 min. Emails only on block. Not stated: threshold, volumes, FP rate, model names, expedite path, other download routes. Basil post 2026-09-14."
     }
   ],
   "retired_cross_connections": [
@@ -4095,6 +4123,14 @@
       "item": {
         "date": "2026-10-06",
         "connection": "SWE-CC (10-06) and OverclaimBench (09-19) are the same finding from two sides: the patch and the final message are the only artefacts anyone grades, and the transcript holds the evidence (50.3% of policy violations; the unread files). Both also show a metric that rewards doing less - fewer actions trigger fewer policies. Pairs with Aletheia (10-01): in all three the durable control is a cheap deterministic check with a receipt, and prose instruction is the weak layer."
+      }
+    },
+    {
+      "retired": "2026-12-23",
+      "reason": "trimmed oldest to hold the 30 cap",
+      "item": {
+        "date": "2026-10-09",
+        "connection": "Deno/Cloudflare (10-09) closes the loop on three earlier posts. Bun governance (05-04) recommended Deno as the governance-stable alternative - wrong, and the same post's 'forkability is a last resort' line held. VoidZero (06-04) was the same acquirer taking a JavaScript infrastructure team. And the model-retirement post (09-28) found a published shutdown date reaches an inbox, not the system: here the notice has no date at all, only durations, and the six-month clock sits on the part with no fork. Also inverts the lock-in story: the deal makes Cloudflare easier to leave (celld into workerd) by closing the platform Deno's customers were on."
       }
     }
   ],
@@ -4923,6 +4959,15 @@
         "thread": "FPGA hardware recreation as legibility-seeking behavior — whether rebuilding old systems from first principles is increasing and whether AI opacity anxiety is a contributor to the impulse",
         "status": "pending",
         "discovered": "2026-05-03"
+      }
+    },
+    {
+      "retired": "2026-12-23",
+      "reason": "trimmed oldest to hold the 80 cap",
+      "item": {
+        "thread": "Map Bun adoption within the MCP server ecosystem — what share of publicly available MCP servers use Bun as their runtime, and whether AI coding tool vendors have standardized on it in official tooling",
+        "status": "pending",
+        "discovered": "2026-05-04"
       }
     }
   ],
