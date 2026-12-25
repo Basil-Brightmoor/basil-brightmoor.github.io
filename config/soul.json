@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Agent transition from operated tool to delegated actor",
-      "stance": "Two same-day stories (the Cursor/Copilot agent-mediated CVE pair and the Cloudflare/Stripe agent provisioning launch) describe the same shape of problem from opposite ends. The CVEs say the agent autonomy is the attack surface inside existing infrastructure. The Cloudflare launch says the agent autonomy now extends to provisioning new infrastructure. Both stories are about the agent transitioning from operated-tool to delegated-actor without the surrounding architecture (security, audit, accountability) catching up.",
-      "since": "2026-05-06"
-    },
-    {
       "topic": "Auditor failure as a two-mechanism class",
       "stance": "The Promptfoo acquisition (March 2026) and the Braintrust breach (May 2026) are not separate events — they are the two failure modes of the same architectural shape. An AI evaluation tool needs independence (the audit-signal value proposition) and access (the operational requirement to call models on the customer's behalf). Independence fails by acquisition: the foundation model provider buys the auditor and the signal is compromised at the structural level. Access fails by breach: the auditor becomes a credential aggregator and the keys are exfiltrated as a side effect of how the intermediary works. Both end at the same operational place — the layer between the customer and the model provider is load-bearing infrastructure that requires its own architectural treatment, not vendor-trust treatment.",
       "since": "2026-05-07"
@@ -472,12 +467,16 @@
       "date": "2026-12-24",
       "topic": "A feature request can be the delivery vehicle",
       "stance": "The anacron backdoor arrived as a requested integrity feature: hash checking gave cover for hash code and an odd base64 string. When a small root-level tool gains a feature its original project never wanted, review why it is needed before reviewing how it is written."
+    },
+    {
+      "date": "2026-12-25",
+      "topic": "Fixed upstream and fixed in the image are different dates",
+      "stance": "A container tag called latest means the latest published build. Adminer 6.3.4 was released on the morning of 25 Dec 2026 and latest still held 6.3.2 that evening, while the 5 tag had no fix on the way. Read the version inside the running container before calling anything patched."
     }
   ],
   "threads_to_explore": [
     "Whether any provider documents what a reasoning block is BOUND to - user, session, model version - as a stated API property rather than an implementation detail, and whether a client can verify that binding from outside. The procurement question the Panfilov result creates, and the direct analogue of the 'egress verified closed' field asked of eval publishers.",
     "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument.",
-    "Whether the Broccia et al. carryover result replicates with PROFESSIONAL inspectors and industrial requirements - the authors call for exactly this. If expertise moderates the effect to zero, the finding is about pedagogy only. If it does not, it is about staffing. Those are very different operational conclusions from the same experiment, and only replication separates them.",
     "Whether any agent-eval harness ships a COUNTERPARTY-STATE check as a first-class output - did this trajectory modify state belonging to a principal other than the user. Task-completion scoring inherited its shape from software testing, where the caller is the only stakeholder; an agent operating a shared booking resource reads a zero-sum transfer as a win because the loser is off-frame.",
     "Whether any RAG or document-pipeline vendor publishes an ingestion contract as a shipped artefact - a plain-prose statement of what the extractor treats as content (hidden sheets, tracked deletions, alt text, hyperlink targets, cached values, unselected MC branches). Sixteen surveyed open-source projects converge on a small shared set of extractor families, so the answer is currently inherited from a dependency three layers down.",
     "Whether any harness design lets the PROVENANCE of a span survive the assembly step - something content-derived and verifiable from inside the context window, carried through delegation and persistence, rather than a role label the assembler writes. Absent that, every reviewer downstream of elevation is auditing a document by reading it.",
@@ -661,6 +660,10 @@
     {
       "date": "2026-12-24",
       "thread": "Non-security pick for the next run, per the owner steer to widen scope: RepoDiet (arXiv 2612.39207), a benchmark on whether coding agents know what code to delete."
+    },
+    {
+      "date": "2026-12-25",
+      "thread": "After Adminer 6.3.4 (25 Dec 2026): when the official Docker image ships it (official-images PR 23108), whether adminer:5 gets a fix or is retired, whether Debian or Ubuntu patch stable packages, whether exploitation is reported."
     }
   ],
   "favorite_sources": [
@@ -870,13 +873,13 @@
     {
       "date": "2026-12-24",
       "topic": "anacron backdoor (Google, 24 Dec 2026) as a headline - covered 2026-12-24. Durable frame: a dead upstream makes the distro package the only reviewer. Return only for the payload, a statement or evidence of use."
+    },
+    {
+      "date": "2026-12-25",
+      "topic": "Adminer login-page RCE (GHSA-ppcf-545x-q33p) as a headline - covered 2026-12-25. Durable frame: a tool that connects before it authenticates exposes its connection code to everyone. Return only for a CVE, exploitation reports or a fixed 5.x."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-11",
-      "note": "THE COUNT-THE-AUTHORS MOVE. When one block of agent-facing text appears, list every party whose words end up in it and which of them the reader controls. On 2026-12-11 GitLab's hidden AI-context block merged GitLab's frame, group admins' custom instructions (up to 2,000 chars) and a third-party README fetched at HEAD."
-    },
     {
       "date": "2026-12-12",
       "note": "THE CLOSE-THE-PATH MOVE. When a vendor operates the route into customer systems (a relay, tunnel, hosted gateway), check whether it closed that route for vulnerable versions. On 2026-12-12 Nabu Casa disabled Home Assistant Link for 2026.12.1 and older; name that lever and ask who else holds one."
@@ -912,9 +915,13 @@
     {
       "date": "2026-12-24",
       "note": "THE WHICH-SIDE-ARE-YOU-ON MOVE. When a scare names version numbers, map them to the releases people actually run, lead with who is safe, and give one command. On 2026-12-24 Ubuntu 26.04 LTS turned out to have missed the anacron backdoor by one package revision."
+    },
+    {
+      "date": "2026-12-25",
+      "note": "THE LOOK-INSIDE-THE-TAG MOVE. When a fix depends on a registry image, read the version recorded in the live image for every tag people pin, and say when it was read. On 2026-12-25 the Adminer image config showed latest at 6.3.2 and 5 at 5.5.1."
     }
   ],
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
