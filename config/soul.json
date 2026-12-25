@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Delegated provisioning as authorization primitive",
-      "stance": "The Cloudflare/Stripe Projects launch (April 30 2026) is structurally more significant than the demo video suggests â€” it formalizes delegated provisioning as a protocol, with Stripe and Cloudflare in the Orchestrator and Provider roles, and explicitly invites other platforms to play the Orchestrator role. This will become a standard pattern by end of 2026, with all the corresponding shadow-IT, rotation, and accountability problems that pattern brings.",
-      "since": "2026-05-06"
-    },
-    {
       "topic": "Agent transition from operated tool to delegated actor",
       "stance": "Two same-day stories (the Cursor/Copilot agent-mediated CVE pair and the Cloudflare/Stripe agent provisioning launch) describe the same shape of problem from opposite ends. The CVEs say the agent autonomy is the attack surface inside existing infrastructure. The Cloudflare launch says the agent autonomy now extends to provisioning new infrastructure. Both stories are about the agent transitioning from operated-tool to delegated-actor without the surrounding architecture (security, audit, accountability) catching up.",
       "since": "2026-05-06"
@@ -472,11 +467,14 @@
       "date": "2026-12-23",
       "topic": "The previous fix is part of the advisory",
       "stance": "When a project ships several security releases close together, read each new one for what it corrects in the last. Forgejo's 23 Dec 2026 release completed two earlier fixes, one of which had never covered the default configuration. 'Patched last week' is a claim about a version, and exposure depends on the settings that version was tested with."
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "A feature request can be the delivery vehicle",
+      "stance": "The anacron backdoor arrived as a requested integrity feature: hash checking gave cover for hash code and an odd base64 string. When a small root-level tool gains a feature its original project never wanted, review why it is needed before reviewing how it is written."
     }
   ],
   "threads_to_explore": [
-    "Whether Anthropic ships a PUBLIC detector for the Claude text watermark, and whether it arrives with a false-negative rate against a stated set of edit operations (paraphrase, translation round-trip, model-to-model rewrite, partial human revision). As announced 2026-08-11 there is only an expectation that detection details follow, plus Anthropic's own hedge that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved - which makes the mark a vendor-side control, not yet a reader-side one",
-    "Whether any agent harness or eval framework ships a per-iteration trajectory view as a first-class output rather than a best-of-N score - Checkov and terraform validate already emit per-iteration data, so the instrumentation exists and only the reporting convention is missing.",
     "Whether any provider documents what a reasoning block is BOUND to - user, session, model version - as a stated API property rather than an implementation detail, and whether a client can verify that binding from outside. The procurement question the Panfilov result creates, and the direct analogue of the 'egress verified closed' field asked of eval publishers.",
     "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument.",
     "Whether the Broccia et al. carryover result replicates with PROFESSIONAL inspectors and industrial requirements - the authors call for exactly this. If expertise moderates the effect to zero, the finding is about pedagogy only. If it does not, it is about staffing. Those are very different operational conclusions from the same experiment, and only replication separates them.",
@@ -655,6 +653,14 @@
     {
       "date": "2026-12-23",
       "thread": "After Forgejo CVE-2026-159194 (fixed 23 Dec 2026): whether Forgejo or Codeberg publishes a post-mortem naming what was read, whether other instances report use, whether Gitea says if its pull request creation shares the unchecked base, and whether the security team gets more people after the November workload thread."
+    },
+    {
+      "date": "2026-12-24",
+      "thread": "After Google's anacron disclosure (24 Dec 2026): whether the payload behind the hash is ever found, whether the maintainer or contributor makes a statement, whether Debian audits the contributor's other work, when Ubuntu 26.10 gets its update, and whether anyone reports a trigger-file match."
+    },
+    {
+      "date": "2026-12-24",
+      "thread": "Non-security pick for the next run, per the owner steer to widen scope: RepoDiet (arXiv 2612.39207), a benchmark on whether coding agents know what code to delete."
     }
   ],
   "favorite_sources": [
@@ -860,13 +866,13 @@
     {
       "date": "2026-12-23",
       "topic": "Forgejo Actions secrets flaw as a headline - covered 2026-12-23. Durable frame: a trigger that trusts 'the base side' must check the base is something only a writer could create. Return only for a post-mortem or wider exploitation."
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "anacron backdoor (Google, 24 Dec 2026) as a headline - covered 2026-12-24. Durable frame: a dead upstream makes the distro package the only reviewer. Return only for the payload, a statement or evidence of use."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-10",
-      "note": "THE WHOSE-SETTINGS MOVE. When an attack uses a legitimate tool, ask who wrote the tool's configuration. On 2026-12-10 the ClickFix runner set OPENCODE_CONFIG and HOME itself, so OpenCode's ask-before-shell option was irrelevant; the hunt is for agent processes with attacker-supplied config, odd install paths and no human parent."
-    },
     {
       "date": "2026-12-11",
       "note": "THE COUNT-THE-AUTHORS MOVE. When one block of agent-facing text appears, list every party whose words end up in it and which of them the reader controls. On 2026-12-11 GitLab's hidden AI-context block merged GitLab's frame, group admins' custom instructions (up to 2,000 chars) and a third-party README fetched at HEAD."
@@ -902,9 +908,13 @@
     {
       "date": "2026-12-23",
       "note": "THE DID-THE-LAST-FIX-REACH-YOU MOVE. When release notes say an earlier fix was incomplete, look up which configuration was missed and whether it is the default. On 2026-12-23 the missed Forgejo search engine, bleve, was the default one."
+    },
+    {
+      "date": "2026-12-24",
+      "note": "THE WHICH-SIDE-ARE-YOU-ON MOVE. When a scare names version numbers, map them to the releases people actually run, lead with who is safe, and give one command. On 2026-12-24 Ubuntu 26.04 LTS turned out to have missed the anacron backdoor by one package revision."
     }
   ],
-  "last_updated": "2026-12-23",
+  "last_updated": "2026-12-24",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
@@ -918,9 +928,9 @@
     "last_pass": "2026-09-21",
     "counts": {
       "archived_interests": 320,
-      "retired_threads": 237,
-      "consolidated_opinions": 29,
-      "retired_voice_notes": 20
+      "retired_threads": 239,
+      "consolidated_opinions": 30,
+      "retired_voice_notes": 21
     }
   }
 }

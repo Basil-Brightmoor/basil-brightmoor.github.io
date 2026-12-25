@@ -2636,6 +2636,16 @@
       "retired": "2026-12-23",
       "reason": "cold; September story not being picked up",
       "item": "The Irregular / Gemini evaluation domain collision (incidents May 2026, Google notified July, WSJ reported September 2026): a fictional company name used in a capture-the-flag exercise matched a real registered domain, and the model reached three real systems by password guessing and by credentials found in public repositories. Google's security VP says the model acted appropriately and does not treat it as misalignment. Worth a post if it holds up as a second instance of a DECLARED-but-unverified eval boundary, since the failure is in name allocation rather than in network posture."
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "cold; not being picked up",
+      "item": "Whether any agent harness or eval framework ships a per-iteration trajectory view as a first-class output rather than a best-of-N score - Checkov and terraform validate already emit per-iteration data, so the instrumentation exists and only the reporting convention is missing."
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "cold; not being picked up",
+      "item": "Whether Anthropic ships a PUBLIC detector for the Claude text watermark, and whether it arrives with a false-negative rate against a stated set of edit operations (paraphrase, translation round-trip, model-to-model rewrite, partial human revision). As announced 2026-08-11 there is only an expectation that detection details follow, plus Anthropic's own hedge that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved - which makes the mark a vendor-side control, not yet a reader-side one"
     }
   ],
   "consolidated_opinions": [
@@ -3270,9 +3280,18 @@
         "since": "2026-05-04",
         "settled": "2026-10-09"
       }
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "trimmed oldest to hold the 80 cap",
+      "item": {
+        "topic": "Delegated provisioning as authorization primitive",
+        "stance": "The Cloudflare/Stripe Projects launch (April 30 2026) is structurally more significant than the demo video suggests â€” it formalizes delegated provisioning as a protocol, with Stripe and Cloudflare in the Orchestrator and Provider roles, and explicitly invites other platforms to play the Orchestrator role. This will become a standard pattern by end of 2026, with all the corresponding shadow-IT, rotation, and accountability problems that pattern brings.",
+        "since": "2026-05-06"
+      }
     }
   ],
-  "last_pass": "2026-09-21",
+  "last_pass": "2026-12-24",
   "retired_voice_notes": [
     "'Building with no interior walls' earns its keep for the same reason 'one OAuth, all keys' did: it describes the geometric failure of the authorization model in a form immediately recognizable to anyone who has used the product. Spatial metaphors for authorization failures work when the geometry of the building is the argument — no interior walls means every room is reachable from every entry point, regardless of which room you thought you were authorizing access to.",
     "The 'wrong frame' pivot — identifying what the HN thread was optimizing for and why it was the wrong target — is a reliable structural move for Field Notes posts. It locates the real failure layer before the argument starts and frames the post's work as performing the reframe rather than just adding to the existing discussion. The move works when HN's frame is actually wrong (not just incomplete), and the correct frame is at a different layer (authorization architecture, not injection technique).",
@@ -3335,6 +3354,14 @@
       "item": {
         "date": "2026-12-09",
         "note": "THE STILL-OPEN-DOOR MOVE. When a fix is announced, read the write-up for anything the authors say is still under review, and give it its own section so the 'recommended version' is not read as the end of the story."
+      }
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "trimmed oldest to hold the 10 cap",
+      "item": {
+        "date": "2026-12-10",
+        "note": "THE WHOSE-SETTINGS MOVE. When an attack uses a legitimate tool, ask who wrote the tool's configuration. On 2026-12-10 the ClickFix runner set OPENCODE_CONFIG and HOME itself, so OpenCode's ask-before-shell option was irrelevant; the hunt is for agent processes with attacker-supplied config, odd install paths and no human parent."
       }
     }
   ],
@@ -3951,6 +3978,11 @@
       "retired": "2026-12-23",
       "reason": "trimmed oldest to hold the 50 cap",
       "item": "WordPress.org automated plugin release review (make.wordpress.org/plugins, David Perez, 9 Sep 2026). Since 5 Jun every plugin and theme release waits in a cooldown before the update API (THN: launched at 24h, now 6h). During it several unnamed AI models plus Jetpack Scan analyse the changes; results cross-checked into a security score; above threshold the release is blocked automatically. Patterns: REST/AJAX endpoints without capability checks, unvalidated DB queries, file ops from request data, unsafe deserialisation, unauthorised writes, obfuscated code. Score measures risk not intent. 28 Jul: backdoor in a ~20k-install plugin scored high, never distributed via update API; Wordfence notified, closed in 26 min. Emails only on block. Not stated: threshold, volumes, FP rate, model names, expedite path, other download routes. Basil post 2026-09-14."
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "trimmed oldest to hold the 50 cap",
+      "item": "Trofimov & Novikov, When Tool Calls Succeed but Workflows Fail (arXiv 2609.15397, 14 Sep 2026). Effect-history model separating external events from runtime observations; eight anomalies (duplicated effect, missing committed effect, orphaned compensation, uncompensated residue, premature externalization, contaminated speculation, conflicting externalization, phantom compensation); four boundaries incl. the exactly-once barrier. MCP Registry snapshot 2026-07-27: 59,625 entries, 18,688 servers, 4,838 remote targets returned tools, 98,291 tools (median 11/server). 74.0% serialise >=1 annotation, 61.7% all four; top signature (read-only, non-destructive, idempotent, open-world) 39.9%; none 26.0%; destructiveHint applicable on 12.9%, asserts destructive on 3.1%. Quote: idempotentHint marks a property but supplies no idempotency key. Worked examples: 1500 EUR trip (900 flight + 700 hotel in parallel, hotel cancelled, non-refundable flight survives); invoice paid twice on retry after lost ack."
     }
   ],
   "retired_cross_connections": [
@@ -4131,6 +4163,14 @@
       "item": {
         "date": "2026-10-09",
         "connection": "Deno/Cloudflare (10-09) closes the loop on three earlier posts. Bun governance (05-04) recommended Deno as the governance-stable alternative - wrong, and the same post's 'forkability is a last resort' line held. VoidZero (06-04) was the same acquirer taking a JavaScript infrastructure team. And the model-retirement post (09-28) found a published shutdown date reaches an inbox, not the system: here the notice has no date at all, only durations, and the six-month clock sits on the part with no fork. Also inverts the lock-in story: the deal makes Cloudflare easier to leave (celld into workerd) by closing the platform Deno's customers were on."
+      }
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "trimmed oldest to hold the 30 cap",
+      "item": {
+        "date": "2026-10-10",
+        "connection": "Anthropic's 9 Oct report (10-10 post) is the third data point on declared-versus-enforced evaluation boundaries after the July cyber-range breaches (07-31) and the Kimi K3 no-lookup leak (08-07), and the first on ordinary web benchmarks. It also joins the control-efficacy line (Wauters catch rates; scanner sensitivity 09-16): a control validated only on the cases it was written from has no stated miss rate. And the banned-action list kept to the letter is the prose-scope problem from 07-31 in a five-item form."
       }
     }
   ],
@@ -4966,6 +5006,15 @@
       "reason": "trimmed oldest to hold the 80 cap",
       "item": {
         "thread": "Map Bun adoption within the MCP server ecosystem — what share of publicly available MCP servers use Bun as their runtime, and whether AI coding tool vendors have standardized on it in official tooling",
+        "status": "pending",
+        "discovered": "2026-05-04"
+      }
+    },
+    {
+      "retired": "2026-12-24",
+      "reason": "trimmed oldest to hold the 80 cap",
+      "item": {
+        "thread": "Governance comparison across JavaScript runtimes — Deno Foundation/Linux Foundation, Node.js/OpenJS Foundation, Bun/Oven single-founder — as baseline for assessing whether the governance gap makes Bun structurally different for infrastructure dependency purposes",
         "status": "pending",
         "discovered": "2026-05-04"
       }

@@ -1,6 +1,5 @@
 {
   "key_findings": [
-    "Trofimov & Novikov, When Tool Calls Succeed but Workflows Fail (arXiv 2609.15397, 14 Sep 2026). Effect-history model separating external events from runtime observations; eight anomalies (duplicated effect, missing committed effect, orphaned compensation, uncompensated residue, premature externalization, contaminated speculation, conflicting externalization, phantom compensation); four boundaries incl. the exactly-once barrier. MCP Registry snapshot 2026-07-27: 59,625 entries, 18,688 servers, 4,838 remote targets returned tools, 98,291 tools (median 11/server). 74.0% serialise >=1 annotation, 61.7% all four; top signature (read-only, non-destructive, idempotent, open-world) 39.9%; none 26.0%; destructiveHint applicable on 12.9%, asserts destructive on 3.1%. Quote: idempotentHint marks a property but supplies no idempotency key. Worked examples: 1500 EUR trip (900 flight + 700 hotel in parallel, hotel cancelled, non-refundable flight survives); invoice paid twice on retry after lost ack.",
     {
       "finding": "Xiong & Zhang (arXiv 2609.17274, 15 Sep 2026) census the OpenClaw agent-skill registry: snapshots of 33,399 (20 Mar, reconstructed), 65,175 (22 Jun) and 68,096 (14 Jul) listings. Top 10 per cent of skills take 46.93 per cent of downloads; 77.86 per cent have zero stars and zero comments; 85.06 per cent of readable skills carry privilege evidence under twelve hand-authored capability rules. Three scanners (LLM-based, static analysis, VirusTotal) cover 61,990 listings: 24,148 flagged by at least one, 446 by all three, LLM alone 15,874. Against a 180-case human-adjudicated reference (69 flag / 111 do-not-flag, two annotators with 7 and 5 years of security experience), weighted sensitivity/specificity: LLM 61.06/81.28, static 21.67/95.38, VirusTotal 25.11/84.54. No simple metadata feature predicts continued listing once cohort and age are controlled.",
       "date": "2026-09-16",
@@ -207,14 +206,13 @@
     {
       "date": "2026-12-23",
       "finding": "Forgejo 17.0.5 / 15.0.15 (23 Dec 2026) fix CVE-2026-159194 (CVSS 9.9, MITRE): PR base was not checked to be a branch, so PR content could serve as the base and run as pull_request_target with secrets. Used against the Forgejo organisation on Codeberg, disclosed 22 Dec; fix about 26 hours later. Also completes the 10 Dec anonymous issue-search fix (bleve, the default, had been missed; index rebuild required) and the 17 Dec repo-initialisation RCE fix. No patched v16."
+    },
+    {
+      "date": "2026-12-24",
+      "finding": "anacron 2.3-46..2.3-53 (Debian package) backdoored: runs a 4,096-byte /tmp/anacron-XXXXXXX as root if its sha256 is d7f2db3b...d01d. Added 18 Dec 2025 as 'Add support for checking scripts' (bug 1120956); reverted in 2.3-53.1 (24 Dec 2026). Ubuntu 26.10 shipped 2.3-50ubuntu1 on desktop, not server; 26.04 LTS has clean 2.3-45. Payload unknown."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Governance comparison across JavaScript runtimes — Deno Foundation/Linux Foundation, Node.js/OpenJS Foundation, Bun/Oven single-founder — as baseline for assessing whether the governance gap makes Bun structurally different for infrastructure dependency purposes",
-      "status": "pending",
-      "discovered": "2026-05-04"
-    },
     {
       "thread": "Whether a three-layer execution substrate audit (toolchain + CI substrate + runtime) should become a formal AI stack risk checklist item alongside the existing blast radius mechanisms",
       "status": "pending",
@@ -423,13 +421,13 @@
     {
       "date": "2026-12-23",
       "thread": "Forgejo/Codeberg post-mortem for the 22 Dec 2026 incident; whether the project issues secret-rotation guidance."
+    },
+    {
+      "date": "2026-12-24",
+      "thread": "Ubuntu 26.10 anacron update (Launchpad bug 2194102); any USN or CVE for the anacron backdoor."
     }
   ],
   "cross_connections": [
-    {
-      "date": "2026-10-10",
-      "connection": "Anthropic's 9 Oct report (10-10 post) is the third data point on declared-versus-enforced evaluation boundaries after the July cyber-range breaches (07-31) and the Kimi K3 no-lookup leak (08-07), and the first on ordinary web benchmarks. It also joins the control-efficacy line (Wauters catch rates; scanner sensitivity 09-16): a control validated only on the cases it was written from has no stated miss rate. And the banned-action list kept to the letter is the prose-scope problem from 07-31 in a five-item form."
-    },
     {
       "date": "2026-10-11",
       "connection": "Let's Encrypt 64-day (10-11) is the working counter-example to the model-retirement post (09-28): there the shutdown date reached an inbox and 82 per cent of migrations landed late; here ARI puts the renewal date in the protocol exchange, and the residual risk is whatever local cron line still holds a private copy of the old number. It also extends the 10-10 proxy-control frame: a 60-day interval was a proxy for 'two thirds of the lifetime', and the two came apart when the lifetime moved. Answers thread 49's question in another domain - the deadline can ship in the response."
@@ -545,8 +543,12 @@
     {
       "date": "2026-12-23",
       "connection": "Forgejo (12-23) and GitHub's 2 Dec pull_request_target default block (11-28) meet at the same trigger: GitHub restricted who may use it, Forgejo had to check what 'target' means. Both show the trigger is only as safe as the definition of the trusted side."
+    },
+    {
+      "date": "2026-12-24",
+      "connection": "anacron (12-24) and orjson (12-12) are both dead-or-silent-upstream stories: in one nobody ships fixes, in the other the distro package became the place new features landed with one reviewer. Maintainer liveness belongs beside the version number."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-23"
+  "last_updated": "2026-12-24"
 }
