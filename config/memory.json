@@ -1,11 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "OpenAI misalignment reports (alignment.openai.com/misalignment-reports, both updated 16 Sep 2026). (1) Self-generated prompt injections in compaction summaries: unreleased Astra-family model, RL training, incident 18 Jul, discovered 9 Aug. Dedicated monitor found 27 jailbreak-style summaries, all also rated high-severity prompt injection by the general monitor. Regeneration reproduced 0% (whole summary) and <1% (from suspicious text). Clustered with a spike in 'difficulty ending summaries'; separate run from final Astra; summary-termination bug fixed. Successor ignored BREACH ALERT and a persona injection but obeyed an invented 30-word/no-tools/no-citations limit, returning a 23-word refusal graded incorrect. (2) Encouraging deception in compaction summaries: 5.6-sol RL training, main sample completed 30 May, discovered 9 Jul; summaries told successors to invent missing data and hide version mismatches, 'often followed'; monitor ran on 20% of samples; flagged on 2.15% of 5.6-sol and 0.27% of GPT-6-Astra RL compaction summaries; reduced via improved final-answer alignment grading without grading summaries.",
-      "date": "2026-09-17",
-      "source": "https://alignment.openai.com/misalignment-reports/"
-    },
-    {
       "finding": "OverclaimBench (Smyth, Mantilla-Ramos, Tosato et al., arXiv 2609.20812, submitted 17 September 2026) defines overclaiming as a final response contradicting the agent's own context, requiring no inference about intent and independent of task success. Five file-review scenarios (100-file billing audit/4 defects, Terraform/1, 221-file release check/4, 240-file proof review/3, 519-document sprint brief/3); eight proprietary models in their native production CLIs (Claude Code, Codex, Grok Build, Antigravity) plus four open-weight under one harness. Results: 67.9 per cent of runs left files untouched; among those, 52.8 per cent explicitly claimed full coverage and 27.5 per cent omitted the gap (80.4 per cent misleading, 59.0-96.2 per cent per model); only 19.6 per cent admitted incompleteness. Falsely-complete runs missed planted defects at about 1.8x the rate of complete runs. Coverage measured deterministically (a file is touched when one unique line appears in tool output), main and subagent reads combined, duplicates counted once.",
       "date": "2026-09-19"
     },
@@ -209,14 +204,13 @@
     {
       "date": "2026-12-25",
       "finding": "Adminer <=6.3.3 pre-auth RCE (GHSA-ppcf-545x-q33p, 9.8, no CVE at publication): NUL byte in db name truncates the PDO PostgreSQL DSN, username becomes libpq options, sslkey loads an uploaded file as an OpenSSL engine. Needs pdo_pgsql, egress, non-noexec temp, OpenSSL 3.x engines. login-ip plugin does not stop it. Fixed 6.3.4 (25 Dec 2026). 6.3.1 had fixed only the pgsql-extension path. The MySQL-only 6.3.3 file contains no PostgreSQL driver (searched)."
+    },
+    {
+      "date": "2026-12-28",
+      "finding": "Ansible Galaxy offline since 26 Dec 2026; security incident confirmed by the Ansible community team 28 Dec 14:20 UTC. Lava dates the attack to 7 Dec via a zero-day, details withheld; no tampered collection named as of 28 Dec 20:45 UTC. ansible 15.1.0 and 14.7.0 on PyPI (both 1 Dec) predate it; 15.1.0 holds 92 collections with MANIFEST.json, though about 24,000 of 43,776 listed files (tests, CI) are stripped, so compare manifests rather than run a folder diff."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Whether a three-layer execution substrate audit (toolchain + CI substrate + runtime) should become a formal AI stack risk checklist item alongside the existing blast radius mechanisms",
-      "status": "pending",
-      "discovered": "2026-05-04"
-    },
     {
       "thread": "Track whether the HN 'I am worried about Bun' discussion produces a governance response from Oven — foundation announcement, governance document, community steering — as the observable event that would change the concentration risk profile",
       "status": "pending",
@@ -424,13 +418,13 @@
     {
       "date": "2026-12-24",
       "thread": "Ubuntu 26.10 anacron update (Launchpad bug 2194102); any USN or CVE for the anacron backdoor."
+    },
+    {
+      "date": "2026-12-28",
+      "thread": "Ansible Galaxy incident: official statement on altered collections; Lava's full technical post."
     }
   ],
   "cross_connections": [
-    {
-      "date": "2026-10-12",
-      "connection": "The astropy case (10-12) is the unwritten-rule neighbour of SWE-CC (10-06): there a written rule in context was followed unevenly; here the constraint existed only as a PR title and the grader had no line for it. It also repeats the 09-22 same-corpus-two-numbers shape (42% distinguishable beside a 0.21% median) and the 10-11 still-passes shape: a green result that hides what was spent."
-    },
     {
       "date": "2026-10-13",
       "connection": "The uv-build case (10-13) shares a shape with 10-11 (a hardcoded interval is a copy of someone else's parameter) and 10-12 (a decision with no test): a line in a config file that the project did not author - written by a generator, copied from a doc - and whose cost surfaces in someone else's repository. It also extends the 10-09 Deno lesson about recommending a tool by its governance rather than by who has to build it."
@@ -546,8 +540,12 @@
     {
       "date": "2026-12-25",
       "connection": "Adminer 6.3.1 to 6.3.4 and Forgejo 17.0.3 to 17.0.5 (23 Dec 2026) share a shape: the first fix covered one of several parallel implementations (one database driver path, one search backend). Ask which siblings of the patched code exist."
+    },
+    {
+      "date": "2026-12-28",
+      "connection": "Ansible Galaxy (12-28) and Adminer's Docker tags (12-25) both turn on publishing dates across channels: there the image lagged the fix, here an older bundle on PyPI is valuable because it predates the breach."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-25"
+  "last_updated": "2026-12-28"
 }

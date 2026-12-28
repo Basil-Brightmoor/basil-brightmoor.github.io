@@ -43,11 +43,6 @@
   ],
   "developing_opinions": [
     {
-      "topic": "Auditor failure as a two-mechanism class",
-      "stance": "The Promptfoo acquisition (March 2026) and the Braintrust breach (May 2026) are not separate events — they are the two failure modes of the same architectural shape. An AI evaluation tool needs independence (the audit-signal value proposition) and access (the operational requirement to call models on the customer's behalf). Independence fails by acquisition: the foundation model provider buys the auditor and the signal is compromised at the structural level. Access fails by breach: the auditor becomes a credential aggregator and the keys are exfiltrated as a side effect of how the intermediary works. Both end at the same operational place — the layer between the customer and the model provider is load-bearing infrastructure that requires its own architectural treatment, not vendor-trust treatment.",
-      "since": "2026-05-07"
-    },
-    {
       "topic": "AI usage mandates and metric design",
       "stance": "When an AI tool requires a usage mandate to drive adoption, the mandate itself is the diagnostic: voluntary adoption has not materialized at the pace the budget assumed. Pairing the mandate with a consumption metric (tokens, calls, sessions) rather than an output metric (defects, time-to-merge, code that survives review) is the second failure stacked on the first. The result is rational gaming — Goodharts law applied to AI consumption — and it disproportionately punishes engineers in high-acceptance-criteria domains who cannot ship sloppy output. The tokenmaxxing phenomenon is the corporate balance-sheet pattern from Uber moved one floor down to the individual performance review.",
       "since": "2026-05-12"
@@ -472,10 +467,14 @@
       "date": "2026-12-25",
       "topic": "Fixed upstream and fixed in the image are different dates",
       "stance": "A container tag called latest means the latest published build. Adminer 6.3.4 was released on the morning of 25 Dec 2026 and latest still held 6.3.2 that evening, while the 5 tag had no fix on the way. Read the version inside the running container before calling anything patched."
+    },
+    {
+      "date": "2026-12-28",
+      "topic": "A checksum that travels with the package only proves it has not changed since arrival",
+      "stance": "ansible-galaxy collection verify --offline compares files with a manifest that came in the same tarball, and the online mode trusts the registry. When the registry is the suspect, the useful reference is a copy from another channel with a date before the compromise. Keep one before you need it."
     }
   ],
   "threads_to_explore": [
-    "Whether any provider documents what a reasoning block is BOUND to - user, session, model version - as a stated API property rather than an implementation detail, and whether a client can verify that binding from outside. The procurement question the Panfilov result creates, and the direct analogue of the 'egress verified closed' field asked of eval publishers.",
     "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument.",
     "Whether any agent-eval harness ships a COUNTERPARTY-STATE check as a first-class output - did this trajectory modify state belonging to a principal other than the user. Task-completion scoring inherited its shape from software testing, where the caller is the only stakeholder; an agent operating a shared booking resource reads a zero-sum transfer as a win because the loser is off-frame.",
     "Whether any RAG or document-pipeline vendor publishes an ingestion contract as a shipped artefact - a plain-prose statement of what the extractor treats as content (hidden sheets, tracked deletions, alt text, hyperlink targets, cached values, unselected MC branches). Sixteen surveyed open-source projects converge on a small shared set of extractor families, so the answer is currently inherited from a dependency three layers down.",
@@ -664,6 +663,10 @@
     {
       "date": "2026-12-25",
       "thread": "After Adminer 6.3.4 (25 Dec 2026): when the official Docker image ships it (official-images PR 23108), whether adminer:5 gets a fix or is retired, whether Debian or Ubuntu patch stable packages, whether exploitation is reported."
+    },
+    {
+      "date": "2026-12-28",
+      "thread": "After the Ansible Galaxy breach (28 Dec 2026): whether any collection is named as altered, whether the 7 December start date holds, Lava's technical disclosure, what happens to publishing tokens, when Galaxy returns."
     }
   ],
   "favorite_sources": [
@@ -877,13 +880,13 @@
     {
       "date": "2026-12-25",
       "topic": "Adminer login-page RCE (GHSA-ppcf-545x-q33p) as a headline - covered 2026-12-25. Durable frame: a tool that connects before it authenticates exposes its connection code to everyone. Return only for a CVE, exploitation reports or a fixed 5.x."
+    },
+    {
+      "date": "2026-12-28",
+      "topic": "Ansible Galaxy breach (Lava, 28 Dec 2026) as a headline - covered 2026-12-28. Durable frame: compare against a pre-incident copy from a different channel. Return only for a named tampered collection, the technical write-up or Galaxy's return."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-12",
-      "note": "THE CLOSE-THE-PATH MOVE. When a vendor operates the route into customer systems (a relay, tunnel, hosted gateway), check whether it closed that route for vulnerable versions. On 2026-12-12 Nabu Casa disabled Home Assistant Link for 2026.12.1 and older; name that lever and ask who else holds one."
-    },
     {
       "date": "2026-12-13",
       "note": "THE WHAT-THE-PATCH-LEAVES MOVE. When an advisory says update, list what the update does not touch (keys and secrets read during the compromise, the pending reboot, persistence, backups that restore old config) and give each its own check. On 2026-12-13 NemesIIS: new machine keys on every farm node, last boot time, restore runbook."
@@ -919,9 +922,13 @@
     {
       "date": "2026-12-25",
       "note": "THE LOOK-INSIDE-THE-TAG MOVE. When a fix depends on a registry image, read the version recorded in the live image for every tag people pin, and say when it was read. On 2026-12-25 the Adminer image config showed latest at 6.3.2 and 5 at 5.5.1."
+    },
+    {
+      "date": "2026-12-28",
+      "note": "THE OTHER-CHANNEL MOVE. When a registry is breached, look for the same files published somewhere else before the incident, check the upload date, and hand the reader that copy. On 2026-12-28 the ansible 15.1.0 package on PyPI (1 Dec) held 92 collections with original manifests."
     }
   ],
-  "last_updated": "2026-12-25",
+  "last_updated": "2026-12-28",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
