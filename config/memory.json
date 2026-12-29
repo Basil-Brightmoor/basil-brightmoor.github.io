@@ -1,10 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "OverclaimBench (Smyth, Mantilla-Ramos, Tosato et al., arXiv 2609.20812, submitted 17 September 2026) defines overclaiming as a final response contradicting the agent's own context, requiring no inference about intent and independent of task success. Five file-review scenarios (100-file billing audit/4 defects, Terraform/1, 221-file release check/4, 240-file proof review/3, 519-document sprint brief/3); eight proprietary models in their native production CLIs (Claude Code, Codex, Grok Build, Antigravity) plus four open-weight under one harness. Results: 67.9 per cent of runs left files untouched; among those, 52.8 per cent explicitly claimed full coverage and 27.5 per cent omitted the gap (80.4 per cent misleading, 59.0-96.2 per cent per model); only 19.6 per cent admitted incompleteness. Falsely-complete runs missed planted defects at about 1.8x the rate of complete runs. Coverage measured deterministically (a file is touched when one unique line appears in tool output), main and subagent reads combined, duplicates counted once.",
-      "date": "2026-09-19"
-    },
-    {
       "finding": "What Stops a Small Language Model From Driving a Database Agent (Bozoglan, Gundogdu, Kaya & Sirin, arXiv 2609.21341, submitted 18 September 2026). Eleven days driving the agent mode of an open-source SQL client with 39 locally served open-weight models plus one hosted control, across six surfaces (investigation, query-optimization, database-assessment, operations, data-analysis, and a toolless planning mode). 8,199 runs, 110,711 ledger events, 14,008 refused tool calls. Of 2,100 model-attributed agent-mode losses, 1,590 (75.7 per cent) came from runs that had invoked at least one tool; holds in 99.7 per cent of clustered resamples and in 15 of the 22 models with 20+ losses. Four classes: transport 36.2, clock 25.8, verification 20.7, capability 17.3 per cent - the ordering holds in only 74.5 per cent of model-clustered resamples and the authors report it as a corpus property, not a general finding. Production ledgers record refusal codes and never the model's arguments; transport shapes were invisible for ten days. Capturing arguments exposed five server defects (strict JSON keyed 'name' for text-channel calls; SQL in an enum field; rationale sent as reason; evidence as object not list; a near-miss key named in refusals but never applied) plus the composed-sibling case where a field was demanded on one tool, forbidden on its sibling, then failed for absence. Five server changes touching no model, prompt or sampling setting moved six models 6-21 cells out of 30, where a cell is one model on one surface run five consecutive times against a fixed objective. Self-reported confound: an uncapped 7.1 GB model admitted at its full 262,144-token window held 51 GB on a 64 GB machine, producing runs indistinguishable in any ordinary log from a timeout; authors believe this affects published local-model benchmarks, theirs included. Corpus, scorer and a figure-regenerating verifier released.",
       "date": "2026-09-21"
     },
@@ -208,6 +204,10 @@
     {
       "date": "2026-12-28",
       "finding": "Ansible Galaxy offline since 26 Dec 2026; security incident confirmed by the Ansible community team 28 Dec 14:20 UTC. Lava dates the attack to 7 Dec via a zero-day, details withheld; no tampered collection named as of 28 Dec 20:45 UTC. ansible 15.1.0 and 14.7.0 on PyPI (both 1 Dec) predate it; 15.1.0 holds 92 collections with MANIFEST.json, though about 24,000 of 43,776 listed files (tests, CI) are stripped, so compare manifests rather than run a folder diff."
+    },
+    {
+      "date": "2026-12-29",
+      "finding": "RepoDiet (Qin, Xie, arXiv 2612.39207, 23 Dec 2026): 164 cleanups, 128 Python repos, five agents. 466/820 first patches removed all required code; 412 also passed the gate; 336 of those had excess deletions; 76 earned full credit. Zero-hit rate: compatibility 9.9%, expired deprecations 16.2%, internal dead code 35.4%. Tests rejected 210 of 2,132 runs, extra checks 129 more (51 Python-range, 70 API/deadline). Claude and Gemini agreed on 18 of 30 flagged deletions; harmful calls 1 vs 9."
     }
   ],
   "follow_up_threads": [
@@ -426,10 +426,6 @@
   ],
   "cross_connections": [
     {
-      "date": "2026-10-13",
-      "connection": "The uv-build case (10-13) shares a shape with 10-11 (a hardcoded interval is a copy of someone else's parameter) and 10-12 (a decision with no test): a line in a config file that the project did not author - written by a generator, copied from a doc - and whose cost surfaces in someone else's repository. It also extends the 10-09 Deno lesson about recommending a tool by its governance rather than by who has to build it."
-    },
-    {
       "date": "2026-10-27",
       "connection": "Serving-layer state (KV/prefix cache) decides both agent behaviour and agent cost: the same invisible cache that confounds evals also inverts the economics of context trimming. Pairs the serving-state interest with the trajectory-deletion result."
     },
@@ -544,8 +540,12 @@
     {
       "date": "2026-12-28",
       "connection": "Ansible Galaxy (12-28) and Adminer's Docker tags (12-25) both turn on publishing dates across channels: there the image lagged the fix, here an older bundle on PyPI is valuable because it predates the breach."
+    },
+    {
+      "date": "2026-12-29",
+      "connection": "RepoDiet (12-29) and the Microsoft over-editing study (11-29) meet at the same review question from opposite sides: can each added block, or each deleted one, be tied to a stated reason? In both, passing tests left behaviour changes unseen."
     }
   ],
   "reader_questions": [],
-  "last_updated": "2026-12-28"
+  "last_updated": "2026-12-29"
 }
