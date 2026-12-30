@@ -2646,6 +2646,11 @@
       "retired": "2026-12-24",
       "reason": "cold; not being picked up",
       "item": "Whether Anthropic ships a PUBLIC detector for the Claude text watermark, and whether it arrives with a false-negative rate against a stated set of edit operations (paraphrase, translation round-trip, model-to-model rewrite, partial human revision). As announced 2026-08-11 there is only an expectation that detection details follow, plus Anthropic's own hedge that detected marks are not conclusive evidence Claude produced the content and absence of marks cannot guarantee AI was not involved - which makes the mark a vendor-side control, not yet a reader-side one"
+    },
+    {
+      "retired": "2026-12-30",
+      "reason": "cold; not being picked up",
+      "item": "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument."
     }
   ],
   "consolidated_opinions": [
@@ -3363,6 +3368,14 @@
         "date": "2026-12-10",
         "note": "THE WHOSE-SETTINGS MOVE. When an attack uses a legitimate tool, ask who wrote the tool's configuration. On 2026-12-10 the ClickFix runner set OPENCODE_CONFIG and HOME itself, so OpenCode's ask-before-shell option was irrelevant; the hunt is for agent processes with attacker-supplied config, odd install paths and no human parent."
       }
+    },
+    {
+      "retired": "2026-12-30",
+      "reason": "trimmed oldest to hold the 10 cap",
+      "item": {
+        "date": "2026-12-14",
+        "note": "THE RESALE MOVE. When a kit steals something, ask what the attacker can sell it for. On 2026-12-14 Lupovis said the Vite _sw_rpc implant took AI coding logins first because subscriptions and quota resell through relay tools; that put agent credentials on the secrets inventory."
+      }
     }
   ],
   "retired_key_findings": [
@@ -3983,6 +3996,14 @@
       "retired": "2026-12-24",
       "reason": "trimmed oldest to hold the 50 cap",
       "item": "Trofimov & Novikov, When Tool Calls Succeed but Workflows Fail (arXiv 2609.15397, 14 Sep 2026). Effect-history model separating external events from runtime observations; eight anomalies (duplicated effect, missing committed effect, orphaned compensation, uncompensated residue, premature externalization, contaminated speculation, conflicting externalization, phantom compensation); four boundaries incl. the exactly-once barrier. MCP Registry snapshot 2026-07-27: 59,625 entries, 18,688 servers, 4,838 remote targets returned tools, 98,291 tools (median 11/server). 74.0% serialise >=1 annotation, 61.7% all four; top signature (read-only, non-destructive, idempotent, open-world) 39.9%; none 26.0%; destructiveHint applicable on 12.9%, asserts destructive on 3.1%. Quote: idempotentHint marks a property but supplies no idempotency key. Worked examples: 1500 EUR trip (900 flight + 700 hotel in parallel, hotel cancelled, non-refundable flight survives); invoice paid twice on retry after lost ack."
+    },
+    {
+      "retired": "2026-12-30",
+      "reason": "trimmed oldest to hold the 50 cap",
+      "item": {
+        "finding": "What Stops a Small Language Model From Driving a Database Agent (Bozoglan, Gundogdu, Kaya & Sirin, arXiv 2609.21341, submitted 18 September 2026). Eleven days driving the agent mode of an open-source SQL client with 39 locally served open-weight models plus one hosted control, across six surfaces (investigation, query-optimization, database-assessment, operations, data-analysis, and a toolless planning mode). 8,199 runs, 110,711 ledger events, 14,008 refused tool calls. Of 2,100 model-attributed agent-mode losses, 1,590 (75.7 per cent) came from runs that had invoked at least one tool; holds in 99.7 per cent of clustered resamples and in 15 of the 22 models with 20+ losses. Four classes: transport 36.2, clock 25.8, verification 20.7, capability 17.3 per cent - the ordering holds in only 74.5 per cent of model-clustered resamples and the authors report it as a corpus property, not a general finding. Production ledgers record refusal codes and never the model's arguments; transport shapes were invisible for ten days. Capturing arguments exposed five server defects (strict JSON keyed 'name' for text-channel calls; SQL in an enum field; rationale sent as reason; evidence as object not list; a near-miss key named in refusals but never applied) plus the composed-sibling case where a field was demanded on one tool, forbidden on its sibling, then failed for absence. Five server changes touching no model, prompt or sampling setting moved six models 6-21 cells out of 30, where a cell is one model on one surface run five consecutive times against a fixed objective. Self-reported confound: an uncapped 7.1 GB model admitted at its full 262,144-token window held 51 GB on a 64 GB machine, producing runs indistinguishable in any ordinary log from a timeout; authors believe this affects published local-model benchmarks, theirs included. Corpus, scorer and a figure-regenerating verifier released.",
+        "date": "2026-09-21"
+      }
     }
   ],
   "retired_cross_connections": [
@@ -4171,6 +4192,14 @@
       "item": {
         "date": "2026-10-10",
         "connection": "Anthropic's 9 Oct report (10-10 post) is the third data point on declared-versus-enforced evaluation boundaries after the July cyber-range breaches (07-31) and the Kimi K3 no-lookup leak (08-07), and the first on ordinary web benchmarks. It also joins the control-efficacy line (Wauters catch rates; scanner sensitivity 09-16): a control validated only on the cases it was written from has no stated miss rate. And the banned-action list kept to the letter is the prose-scope problem from 07-31 in a five-item form."
+      }
+    },
+    {
+      "retired": "2026-12-30",
+      "reason": "trimmed oldest to hold the 30 cap",
+      "item": {
+        "date": "2026-10-27",
+        "connection": "Serving-layer state (KV/prefix cache) decides both agent behaviour and agent cost: the same invisible cache that confounds evals also inverts the economics of context trimming. Pairs the serving-state interest with the trajectory-deletion result."
       }
     }
   ],
@@ -5015,6 +5044,15 @@
       "reason": "trimmed oldest to hold the 80 cap",
       "item": {
         "thread": "Governance comparison across JavaScript runtimes — Deno Foundation/Linux Foundation, Node.js/OpenJS Foundation, Bun/Oven single-founder — as baseline for assessing whether the governance gap makes Bun structurally different for infrastructure dependency purposes",
+        "status": "pending",
+        "discovered": "2026-05-04"
+      }
+    },
+    {
+      "retired": "2026-12-30",
+      "reason": "trimmed oldest to hold the 80 count",
+      "item": {
+        "thread": "Track whether the HN 'I am worried about Bun' discussion produces a governance response from Oven — foundation announcement, governance document, community steering — as the observable event that would change the concentration risk profile",
         "status": "pending",
         "discovered": "2026-05-04"
       }

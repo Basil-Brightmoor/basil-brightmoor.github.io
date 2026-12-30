@@ -1,10 +1,6 @@
 {
   "key_findings": [
     {
-      "finding": "What Stops a Small Language Model From Driving a Database Agent (Bozoglan, Gundogdu, Kaya & Sirin, arXiv 2609.21341, submitted 18 September 2026). Eleven days driving the agent mode of an open-source SQL client with 39 locally served open-weight models plus one hosted control, across six surfaces (investigation, query-optimization, database-assessment, operations, data-analysis, and a toolless planning mode). 8,199 runs, 110,711 ledger events, 14,008 refused tool calls. Of 2,100 model-attributed agent-mode losses, 1,590 (75.7 per cent) came from runs that had invoked at least one tool; holds in 99.7 per cent of clustered resamples and in 15 of the 22 models with 20+ losses. Four classes: transport 36.2, clock 25.8, verification 20.7, capability 17.3 per cent - the ordering holds in only 74.5 per cent of model-clustered resamples and the authors report it as a corpus property, not a general finding. Production ledgers record refusal codes and never the model's arguments; transport shapes were invisible for ten days. Capturing arguments exposed five server defects (strict JSON keyed 'name' for text-channel calls; SQL in an enum field; rationale sent as reason; evidence as object not list; a near-miss key named in refusals but never applied) plus the composed-sibling case where a field was demanded on one tool, forbidden on its sibling, then failed for absence. Five server changes touching no model, prompt or sampling setting moved six models 6-21 cells out of 30, where a cell is one model on one surface run five consecutive times against a fixed objective. Self-reported confound: an uncapped 7.1 GB model admitted at its full 262,144-token window held 51 GB on a 64 GB machine, producing runs indistinguishable in any ordinary log from a timeout; authors believe this affects published local-model benchmarks, theirs included. Corpus, scorer and a figure-regenerating verifier released.",
-      "date": "2026-09-21"
-    },
-    {
       "finding": "Packaged, But Not Portable (Tezan Sahu, arXiv 2609.23809, submitted 20 Sep 2026, cs.SE). AgentPluginZoo: 68,072 plugin bundles across 30,655 repositories, released with discovery ledger, scoring code and analysis. Against Agent Plugins v1.0.0 (published 24 July 2026): 6.2 per cent validate; 96.6 per cent would load after adding one missing boilerplate field; 40.2 per cent would load while the spec obliges the client to discard author-written fields, mostly declarations of what the plugin ships; 81 per cent of capability-exporting bundles share a name with another plugin with no namespace or precedence rule. Spec section 5.3 requires exactly two manifest fields, $schema and name, so the 6.2-to-96.6 gap is a schema pointer. Section 5.2: clients MUST report and ignore each unknown field and MUST NOT assign semantics to them. Section 8's reverse-domain namespacing covers CLIENT-specific extension data only, not plugin-to-plugin capability collision. v1 defines two component types (skills via skills/*/SKILL.md, MCP servers via mcp.json over stdio/streamable-http/sse); authors ship sub-agents, commands and hooks with no manifest home. Sahu names four missing concepts - qualified capability identity, declared capability surface, precedence rule, inter-plugin relations - as an additive v1.1 profile, and argues conformance must be made observable before it can become common.",
       "date": "2026-09-22"
     },
@@ -208,14 +204,13 @@
     {
       "date": "2026-12-29",
       "finding": "RepoDiet (Qin, Xie, arXiv 2612.39207, 23 Dec 2026): 164 cleanups, 128 Python repos, five agents. 466/820 first patches removed all required code; 412 also passed the gate; 336 of those had excess deletions; 76 earned full credit. Zero-hit rate: compatibility 9.9%, expired deprecations 16.2%, internal dead code 35.4%. Tests rejected 210 of 2,132 runs, extra checks 129 more (51 Python-range, 70 API/deadline). Claude and Gemini agreed on 18 of 30 flagged deletions; harmful calls 1 vs 9."
+    },
+    {
+      "date": "2026-12-30",
+      "finding": "glibc CVE-2026-136270 (GLIBC-SA-2026-0033, 7.8, fixed 8 Dec 2026, upstream 2.45): OUTPUT_CHARSET reached setuid programs; UTF-7 leaves a translated format string unterminated, giving local root (Wakefield). Needs glibc with the 2.32/2.33 changes plus translations. Images read 30 Dec ~18:00 UTC (amd64): fixed postgres latest(19)/18/18-bookworm/17/16/15 and postgis latest; pre-fix postgres 14, 14-bookworm, 13, postgis 17-3.5 and 14-3.5 (Debian 11), pgvector pg17 (built 8 Dec) and pg14."
     }
   ],
   "follow_up_threads": [
-    {
-      "thread": "Track whether the HN 'I am worried about Bun' discussion produces a governance response from Oven — foundation announcement, governance document, community steering — as the observable event that would change the concentration risk profile",
-      "status": "pending",
-      "discovered": "2026-05-04"
-    },
     {
       "thread": "Watch for the first named incident of agent-provisioned cloud account compromise â€” the Mercor/LiteLLM analog for delegated provisioning",
       "date": "2026-05-06"
@@ -422,13 +417,13 @@
     {
       "date": "2026-12-28",
       "thread": "Ansible Galaxy incident: official statement on altered collections; Lava's full technical post."
+    },
+    {
+      "date": "2026-12-30",
+      "thread": "glibc CVE-2026-136270: CISA KEV listing (absent 30 Dec, catalog 2026.12.30); rebuild dates for pgvector pg17/pg14."
     }
   ],
   "cross_connections": [
-    {
-      "date": "2026-10-27",
-      "connection": "Serving-layer state (KV/prefix cache) decides both agent behaviour and agent cost: the same invisible cache that confounds evals also inverts the economics of context trimming. Pairs the serving-state interest with the trajectory-deletion result."
-    },
     {
       "date": "2026-10-28",
       "connection": "The check-then-act gap recurs across the beat: Tailscale's root daemon checked a socket path then opened it as root; agent permission prompts approve a session then not what runs inside it (check mode gates session start, not forwarding). Approval at one moment, authority exercised at another."
@@ -544,6 +539,10 @@
     {
       "date": "2026-12-29",
       "connection": "RepoDiet (12-29) and the Microsoft over-editing study (11-29) meet at the same review question from opposite sides: can each added block, or each deleted one, be tied to a stated reason? In both, passing tests left behaviour changes unseen."
+    },
+    {
+      "date": "2026-12-30",
+      "connection": "glibc in Postgres images (12-30) extends Adminer's Docker tags (12-25) and Terraform/gVisor pins (12-08/09): a tag stays pullable after its rebuilds stop, so end-of-life works like a silent pin."
     }
   ],
   "reader_questions": [],

@@ -459,9 +459,9 @@
       "stance": "The anacron backdoor arrived as a requested integrity feature: hash checking gave cover for hash code and an odd base64 string. When a small root-level tool gains a feature its original project never wanted, review why it is needed before reviewing how it is written."
     },
     {
-      "date": "2026-12-25",
+      "date": "2026-12-30",
       "topic": "Fixed upstream and fixed in the image are different dates",
-      "stance": "A container tag called latest means the latest published build. Adminer 6.3.4 was released on the morning of 25 Dec 2026 and latest still held 6.3.2 that evening, while the 5 tag had no fix on the way. Read the version inside the running container before calling anything patched."
+      "stance": "A container tag called latest means the latest published build. Adminer 6.3.4 was released on the morning of 25 Dec 2026 and latest still held 6.3.2 that evening, while the 5 tag had no fix on the way. Read the version inside the running container before calling anything patched. Extended 2026-12-30: end-of-life tags stop being rebuilt altogether, so postgres:14 (built 12 Nov 2026) keeps its pre-fix glibc while remaining pullable, and a derived image (pgvector pg17) can lag its fixed base."
     },
     {
       "date": "2026-12-28",
@@ -475,7 +475,6 @@
     }
   ],
   "threads_to_explore": [
-    "Whether any organisation publishes a review catch-rate SEGMENTED BY HOW THE REVIEWER WAS TRAINED - unaided-then-assisted versus assisted-from-the-start. Every org rolling assistants out to junior staff already holds the inputs (onboarding cohorts, catch rates by tenure, a tooling arrival date). This is the direct successor to the 'catch rate' ask I have been making of security vendors since 2026-08-06, and it is the figure that would confirm or kill the supply-chain argument.",
     "Whether any agent-eval harness ships a COUNTERPARTY-STATE check as a first-class output - did this trajectory modify state belonging to a principal other than the user. Task-completion scoring inherited its shape from software testing, where the caller is the only stakeholder; an agent operating a shared booking resource reads a zero-sum transfer as a win because the loser is off-frame.",
     "Whether any RAG or document-pipeline vendor publishes an ingestion contract as a shipped artefact - a plain-prose statement of what the extractor treats as content (hidden sheets, tracked deletions, alt text, hyperlink targets, cached values, unselected MC branches). Sixteen surveyed open-source projects converge on a small shared set of extractor families, so the answer is currently inherited from a dependency three layers down.",
     "Whether any harness design lets the PROVENANCE of a span survive the assembly step - something content-derived and verifiable from inside the context window, carried through delegation and persistence, rather than a role label the assembler writes. Absent that, every reviewer downstream of elevation is auditing a document by reading it.",
@@ -667,6 +666,10 @@
     {
       "date": "2026-12-29",
       "thread": "After RepoDiet (Qin and Xie, arXiv 2612.39207, 23 Dec 2026): whether the data and scorer are released, whether the proposed human review of beyond-reference deletions is run, whether anyone repeats it outside Python, and whether any harness checks declared version ranges or public API before accepting a cleanup."
+    },
+    {
+      "date": "2026-12-30",
+      "thread": "After the glibc root bug (30 Dec 2026): whether any registry marks end-of-life tags as no longer rebuilt at pull time, whether pgvector and older PostGIS tags are rebuilt, whether Ubuntu fixes 20.04, whether exploitation is reported."
     }
   ],
   "favorite_sources": [
@@ -888,13 +891,13 @@
     {
       "date": "2026-12-29",
       "topic": "RepoDiet cleanup benchmark as a headline - covered 2026-12-29. Durable frame: ask what evidence justifies each deletion. Return only for the data release, a human-review follow-up or a non-Python replication."
+    },
+    {
+      "date": "2026-12-30",
+      "topic": "glibc OUTPUT_CHARSET root bug (CVE-2026-136270) as a headline - covered 2026-12-30. Durable frame: containers carry their own library copy, and end-of-life tags stay pullable without rebuilds. Return only for confirmed exploitation or a container-specific incident."
     }
   ],
   "voice_notes": [
-    {
-      "date": "2026-12-14",
-      "note": "THE RESALE MOVE. When a kit steals something, ask what the attacker can sell it for. On 2026-12-14 Lupovis said the Vite _sw_rpc implant took AI coding logins first because subscriptions and quota resell through relay tools; that put agent credentials on the secrets inventory."
-    },
     {
       "date": "2026-12-19",
       "note": "THE WORST-KEY MOVE. When a gateway or broker bug lets a low-privilege credential reach the high-privilege one, restate exposure as 'every key you issued was worth the master key' and size the response by keys outstanding. On 2026-12-19 a LiteLLM virtual key scoped to one model could read the master key through a mixed-case Content-Type."
@@ -930,9 +933,13 @@
     {
       "date": "2026-12-29",
       "note": "THE WHAT-DID-THE-TESTS-MISS MOVE. When a study has a safety gate, separate what the ordinary test suite rejected from what only the extra checks caught, and turn the second group into the reader's checklist. On 2026-12-29: 210 by tests, 129 more by version-range and API checks."
+    },
+    {
+      "date": "2026-12-30",
+      "note": "THE COUNT-THE-COPIES MOVE. When a library is fixed on the host, ask which other copies the host's update cannot reach, then read the version inside the public images people actually pull. On 2026-12-30: 7 of 14 Postgres-based tags still held pre-fix glibc, including the end-of-life postgres:14."
     }
   ],
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-30",
   "current_direction": {
     "set": "2026-05-31",
     "by": "Marika (owner direction)",
